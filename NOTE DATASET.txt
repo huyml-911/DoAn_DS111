@@ -1,0 +1,26 @@
+-------------Đồ án-------------
+Trong nh kết quả thăm dò kết quả mang lại nh nhất có kết quả thông tin mang lại nhiều nhất) - Phải có phát hiện khi trình bày thăm dò
+
+Trong thống kê: Không nên sử dụng phương pháp mặc định cần biết áp dụng cả Pearson, Spearman và Kendall tương quan trong Heatmap;
+
+Chỉ nên áp dụng one way anova (tự bóc tách các giá trị trong df ra dùng stats.f_oneway đưa các gtri và trả về g_values ss với 0.05) còn có tg làm 2way
+
+Tài liệu có trong slide rồi thì k cần trích dẫn tài liệu
+
+Nguồn trong UCI/kaggle/... phải tham khảo kqua đã có trên các diễn đàn -> nói về nd mình làm thêm (k thể nói là chưa ai làm ra k là thầy đấm) (điểm vừa)
+
+Dùng Agent AI để thu thập dữ liệu trên web (vd chợ tốt) or viết script để thu thập để phân tích xài kỹ thuật đã học or nâng cao khác (8.5 - 10 tùy bộ dữ liệu) tự thu thập nma phải ptich sâu (điểm cao dựa vào kỹ thuật phân tích k chấm dựa vào thang đo)
+Phải chọn bộ dữ liệu có cấu trúc mới hợp lệ (thầy k cho 1 đồ án nhiều môn)
+
+Tự thu thập thuộc tính k được dưới 10 (phải cỡ 15) và cỡ 200 - 500 dòng (200 đổ lên là thầy chịu chỉ cần kĩ thuật phân tích xuất sắc) là dc
+
+Sau thầy sẽ đọc đồ án r nên đang nói thầy sẽ hỏi thẳng vào để kiểm tra mình hiểu không để skip cho nhanh. Báo cáo thì join vào gg meet share màn hình.
+
+Khi thiết kế dashboard thì thầy hỏi thiết kế theo kỹ thuật nào (nếu DB đẹp) (dạng layout, triết lý thiết kế, các thư viện hỗ trợ, công cụ hỗ trợ vd AI làm,...)
+
+Sau tuần giữa kì nộp bộ dữ liệu cho thầy (dl trong course)
+```[cite: 1]
+đồ án nên dùng một thuật toán truyền thống cơ bản để có thể giải thích được
+hộp đen để kiểm chứng
+sử dụng mẫu được quản lí được các công thức,các mẫu các biến(mô hình dựa trên biến)
+xây dựng model flexible với số biến nhập vào(lưu công thức theo kiểu seri để lưu,thông tin công thức ...,lập trình theo hướng đối tượng để hiểu được mô hình)

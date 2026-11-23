@@ -1,0 +1,8 @@
+# Hồ sơ Chrome của scraper (chứa cookie, phiên đăng nhập) - không bao giờ đẩy lên
+scraper/chrome_profile/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Không thuộc đồ án DS111 / tài liệu của thầy
+PIPELINE_DO_AN_ML.md
+*.pdf
