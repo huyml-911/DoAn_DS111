@@ -1,6 +1,6 @@
 # Pipeline đồ án DS111 – Phân tích dữ liệu tai nghe Bluetooth trên Lazada
 
-Cập nhật: 22/11/2026. Căn cứ: slide Bài 01–05, Bài giảng TH 01 và ghi chú yêu cầu của thầy (`NOTE DATASET.txt`).
+Cập nhật: 27/11/2026 (chốt bộ dữ liệu mở rộng, làm lại GĐ2–GĐ4). Căn cứ: slide Bài 01–05, Bài giảng TH 01 và ghi chú yêu cầu của thầy (`NOTE DATASET.txt`).
 
 Ký hiệu trạng thái: ✅ đã xong · 🟡 đã làm một phần / cần cập nhật · ⬜ chưa làm
 
@@ -38,11 +38,11 @@ CRISP-DM là chu trình lặp: khi có dữ liệu mở rộng (~900–1500 dòn
 | GĐ | Nội dung | Đầu ra | Trạng thái |
 |---|---|---|---|
 | 0 | Xác định bài toán, câu hỏi phân tích | Mục "Đặt vấn đề" trong báo cáo, câu hỏi Q1–Q6 trong notebook 02 | 🟡 có câu hỏi, chưa viết thành mục đặt vấn đề |
-| 1 | Thu thập dữ liệu Lazada | `data/raw/lazada_tai_nghe.csv` (444 × 72), `scraper/` | ✅ (đang mở rộng lên ~1500) |
-| 2 | Hiểu dữ liệu, đánh giá chất lượng | Mục 0 và 9 của notebook 01, từ điển dữ liệu | ✅ |
-| 3 | Làm sạch, đặc trưng | `notebooks/01_lam_sach_du_lieu.ipynb`, `data/clean/lazada_tai_nghe_clean.csv` (444 × 49) | ✅ (cần chạy lại khi gộp dữ liệu mới) |
-| 4 | EDA | `notebooks/02_eda.ipynb`, 9 phát hiện | ✅ |
-| 5 | Tương quan + ANOVA | `notebooks/03_tuong_quan_anova.ipynb` | ✅ |
+| 1 | Thu thập dữ liệu Lazada | `data/raw/lazada_tai_nghe_1500.csv` (1550 × 73, 2 đợt; 1059 dòng có chi tiết), `scraper/` | ✅ đã chốt bộ mở rộng (27/11) |
+| 2 | Hiểu dữ liệu, đánh giá chất lượng | Phần A + mục B.13–B.14 của notebook 01 (6 tiêu chí, trước/sau, từ điển dữ liệu) | ✅ làm lại (27/11) |
+| 3 | Làm sạch, đặc trưng | `notebooks/01_lam_sach_du_lieu.ipynb`, `data/clean/lazada_tai_nghe_clean.csv` (1058 × 66) | ✅ làm lại (27/11) |
+| 4 | EDA | `notebooks/02_eda.ipynb`: 8 câu hỏi, 9 phát hiện, kiểm tra độ vững theo đợt | ✅ làm lại (27/11) |
+| 5 | Tương quan + ANOVA | `notebooks/03_tuong_quan_anova.ipynb` | 🟡 viết cho bộ 444 dòng, **cần làm lại** trên tập sạch mới |
 | 6 | Dự đoán giá | `notebooks/04_du_doan_gia.ipynb` | ⬜ |
 | 7 | Dashboard | file `.pbix` (hoặc Looker Studio) | ⬜ |
 | 8 | Báo cáo + vấn đáp | file báo cáo, slide trình bày | ⬜ |
@@ -71,7 +71,7 @@ CRISP-DM là chu trình lặp: khi có dữ liệu mở rộng (~900–1500 dòn
 
 - Kết quả: 444 dòng × 72 cột, vượt yêu cầu tối thiểu ~15 thuộc tính và 200–500 dòng.
 - Minh chứng: `scraper/README.md` + log + JSON thô trong `data/raw/details_dom/`.
-- 🟡 **Đang làm:** mở rộng lên ~1500 dòng (913 dòng đã có chi tiết). Cần chốt dùng bộ nào và **ghi lý do vượt 500 dòng** (mô hình dự đoán cần nhiều mẫu hơn, ANOVA có ô đủ lớn), vì thầy chỉ gợi ý 200–500.
+- ✅ **Đã chốt bộ mở rộng (27/11):** 1550 sản phẩm listing (đợt 1 ngày 13/11: 444; đợt 2 ngày 19/11: 1106, 5 từ khóa), trong đó 1059 dòng có trang chi tiết. 424 dòng đợt 2 chưa kịp lấy chi tiết vì captcha. Báo cáo cần **ghi lý do vượt 500 dòng** (mô hình dự đoán cần nhiều mẫu, ANOVA có ô đủ lớn), vì thầy chỉ gợi ý 200–500.
 - Nên nói được khi vấn đáp: vì sao Playwright bị captcha, vì sao nghỉ 8–20 giây/sản phẩm (tôn trọng máy chủ, không vượt chống bot).
 
 ### GĐ2. Hiểu dữ liệu và đánh giá chất lượng (Bài 01 "Phương pháp hiểu bộ dữ liệu", Bài 04 "Thăm dò cấu trúc") – ✅
@@ -101,8 +101,15 @@ Phần **mã hóa (One-hot/Ordinal) và chuẩn hóa (StandardScaler)** của B�
 - Đơn biến: mean/median/mode, IQR, phương sai, skew, kurtosis; histogram + KDE, boxplot, violin, countplot.
 - Hai biến: scatter, boxplot theo nhóm, groupby.
 - Nhiều biến: giá × thương hiệu × lượt bán, ma trận phân tán.
-- **9 phát hiện có số liệu** (đúng yêu cầu "phải có phát hiện khi trình bày thăm dò"), ví dụ: giá gần như không liên quan tới lượt bán (Spearman 0,02); thương hiệu lớn đắt ~5,9 lần nhưng bán không kém; 64% sản phẩm có dưới 10 đánh giá đạt 5,0 sao; top 10% sản phẩm chiếm 81% lượt bán.
-- Đầu ra: `notebooks/02_eda.ipynb` (có mục Tổng hợp phát hiện, Giả thuyết, Hạn chế).
+- **9 phát hiện có số liệu** trên tập 1058 dòng (đúng yêu cầu "phải có phát hiện khi trình bày thăm dò"). Ví dụ:
+  - giá chỉ có quan hệ âm rất yếu với lượt bán (Spearman −0,125), vùng 92–208 nghìn bán tốt nhất;
+  - thương hiệu lớn đắt khoảng 4,5 lần nhưng lượt bán trung vị thấp nhất;
+  - với thương hiệu lớn, LazMall bán gấp khoảng 3 lần shop thường cùng giá;
+  - 73% sản phẩm có 1–9 đánh giá đạt 5,0 sao;
+  - top 10% sản phẩm chiếm 82,5% lượt bán;
+  - khai đủ thông số đi kèm bán tốt hơn ở hàng không/ít thương hiệu.
+- Thêm Q7 (tính năng quảng cáo: ANC, AI dịch…), Q8 (hàng mượn tên hãng lớn) và mục **kiểm tra độ vững** theo từng đợt và khi bỏ giá ngoại lai.
+- Đầu ra: `notebooks/02_eda.ipynb` (có mục Tổng hợp phát hiện, Giả thuyết cho notebook 03, Hạn chế). Bản cũ 444 dòng còn trong git.
 
 ### GĐ5. Kiểm định thống kê (Bài 04: tương quan, ANOVA) – ✅
 
@@ -126,6 +133,7 @@ Tùy chọn cộng điểm (Bài 02 liệt kê trong chọn lọc đặc trưng)
 |---|---|---|---|
 | 6.1 | Tạo ABT cho mô hình: chọn đặc trưng, bỏ biến rò rỉ | Chọn theo kết quả tương quan/ANOVA ở GĐ5; **không** dùng giá gốc, số đánh giá, lượt bán | Bài 01 (ABT), Bài 02 (loại đặc trưng) |
 | 6.2 | Mã hóa biến phân loại | `OneHotEncoder` + `ColumnTransformer` (thương hiệu, loại tai nghe, nơi gửi); `OrdinalEncoder` cho biến có thứ tự (mức chống nước) | Bài 02 |
+| 6.2b | Xử lý khuyết | `SimpleImputer` (trung vị) **bên trong Pipeline**, chỉ học trên tập train, kèm các cờ `has_*`. **Không** điền trong file sạch (xem quy tắc kỹ thuật ở mục 7) | Bài 02, Bài 05 |
 | 6.3 | Chia dữ liệu | `train_test_split(test_size=0.3, random_state=0)` | Bài 05 |
 | 6.4 | Hồi quy tuyến tính đơn | `LinearRegression` với 1 biến (ví dụ nhóm thương hiệu hoặc phiên bản Bluetooth); đọc `intercept_`, `coef_` | Bài 05 |
 | 6.5 | Hồi quy tuyến tính đa biến | Nhiều đặc trưng; diễn giải hệ số (đặc trưng nào làm giá tăng/giảm) | Bài 05 |
@@ -200,12 +208,39 @@ Theo NOTE: tài liệu đã có trong slide thì không cần trích dẫn.
 
 ## 5. Thứ tự làm tiếp đề xuất
 
-1. **Chốt bộ dữ liệu** (444 dòng hay bộ mở rộng ~900 dòng). Nếu dùng bộ mở rộng: lọc hàng không phải tai nghe, chạy lại notebook 01–03, sửa số liệu trong phần chữ.
+1. ✅ **Chốt bộ dữ liệu** (27/11): bộ mở rộng, tập sạch 1058 dòng. Notebook 01, 02 đã làm lại. Còn notebook 03.
 2. **GĐ6:** làm `notebooks/04_du_doan_gia.ipynb`.
 3. **GĐ7:** dựng dashboard Power BI 2 trang.
 4. **GĐ0 + GĐ8:** viết báo cáo (gồm mục đặt vấn đề và khuyến nghị), làm slide, ôn câu hỏi vấn đáp.
 
-## 6. Cấu trúc thư mục cuối cùng (giữ ít file)
+## 6. Lộ trình (roadmap)
+
+Thứ tự bắt buộc: mỗi mốc chỉ bắt đầu khi mốc trước đạt tiêu chí "xong". Ngày hạn: **điền khi biết lịch nộp của thầy** (chưa có thông tin, không tự đặt).
+
+| Mốc | Nội dung | Tiêu chí "xong" (kiểm được) | Trạng thái | Hạn |
+|---|---|---|---|---|
+| M1 | Dữ liệu: thu thập + chốt bộ | `lazada_tai_nghe_1500.csv` cố định, README scraper đúng số liệu | ✅ 27/11 | |
+| M2 | Làm sạch + chất lượng (GĐ2–3) | notebook 01 chạy hết, 16 kiểm tra tự động đạt | ✅ 27/11 | |
+| M3 | EDA (GĐ4) | notebook 02 chạy hết, mọi nhận xét có số từ output, có kiểm tra độ vững | ✅ 27/11 | |
+| M4 | Kiểm định (GĐ5) | notebook 03 làm lại trên tập mới: 3 hệ số tương quan + p-value, ANOVA 1 yếu tố (+Tukey), ANOVA 2 yếu tố | ⬜ việc tiếp theo | |
+| M5 | Dự đoán giá (GĐ6) | notebook 04: hồi quy đơn/đa biến/đa thức, Pipeline + SimpleImputer, CV 5-fold, R²/MSE train-test | ⬜ | |
+| M6 | Dashboard (GĐ7) | file .pbix 2 trang + đoạn giải thích kỹ thuật thiết kế | ⬜ | |
+| M7 | Báo cáo + slide (GĐ8) | báo cáo 10 mục, khuyến nghị, hạn chế; số liệu khớp notebook | ⬜ | |
+| M8 | Ôn vấn đáp | tự trả lời được danh sách câu hỏi ở GĐ8 | ⬜ | |
+
+Sau mỗi mốc: chạy `python tools/kiem_tra_tien_do.py`, cập nhật bảng này, `../HANDOFF.md` và `../WORKLOG.md`.
+
+## 7. Quy tắc kỹ thuật đã chốt (không làm ngược khi chưa hỏi nhóm)
+
+1. **Xử lý khuyết – khi nào mới điền?** File sạch **cố ý giữ NaN** (19/66 cột) và có cờ `has_*`. Chỉ điền ở **GĐ6 (mô hình dự đoán giá)**, vì `LinearRegression` không chạy được với NaN. Lúc đó điền **bên trong Pipeline** bằng `SimpleImputer`, **học từ tập train rồi áp sang tập test**, đi kèm các cờ `has_*`. Điền sẵn trong file sạch sẽ **làm rò rỉ thông tin từ tập test vào tập train**, và **làm sai các phân tích mô tả ở GĐ4** (méo phân phối, tương quan).
+2. **EDA/kiểm định không điền khuyết:** mỗi phép tính chỉ dùng dòng có dữ liệu và ghi rõ n. Câu hỏi về lượt bán dùng tập `has_sold == 1` (n = 832).
+3. **Rò rỉ:** không dùng `review_count`, `log_reviews`, `search_page` để giải thích/dự đoán lượt bán. Không dùng giá gốc, lượt bán, số đánh giá để dự đoán giá.
+4. **Đa cộng tuyến:** `is_lazmall` và `is_authentic_guarantee` trùng nhau hoàn toàn, nên không đưa cả hai vào một mô hình.
+5. **Thương hiệu** là thông tin shop khai. Không suy từ tên sản phẩm, vì phần lớn tên có hãng lớn mà không khai thương hiệu là hàng mượn tên.
+6. **Độ vững:** kết luận quan trọng phải kiểm tra theo `dot_thu_thap` và khi bỏ `price_outlier == 1`.
+7. Dùng `log_price`, `log_sold`, `log_reviews` (log10(1+x)) và tương quan hạng cho biến lệch phải / bị làm tròn.
+
+## 8. Cấu trúc thư mục cuối cùng (giữ ít file)
 
 ```
 DoAn_DS111/
@@ -214,10 +249,11 @@ DoAn_DS111/
 │  ├─ raw/                       dữ liệu thô + từ điển dữ liệu
 │  └─ clean/lazada_tai_nghe_clean.csv
 ├─ scraper/                      code cào dữ liệu (minh chứng)
+├─ tools/kiem_tra_tien_do.py     harness: kiểm tra notebook lỗi/cũ, đầu ra còn thiếu
 ├─ notebooks/
 │  ├─ 01_lam_sach_du_lieu.ipynb  ✅
 │  ├─ 02_eda.ipynb               ✅
-│  ├─ 03_tuong_quan_anova.ipynb  ✅
+│  ├─ 03_tuong_quan_anova.ipynb  🟡 cần làm lại
 │  └─ 04_du_doan_gia.ipynb       ⬜
 ├─ dashboard/ (1 file .pbix)     ⬜
 └─ bao_cao/ (báo cáo + slide)    ⬜
