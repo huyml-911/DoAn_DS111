@@ -37,7 +37,8 @@ Nguyên tắc: mỗi người **sở hữu riêng** notebook/file của mình (t
 |---|---|---|
 | Đọc Bài 05; **tự xây khung mô hình hướng đối tượng**: `BienSo` (khai báo biến: loại, biến đổi, nhóm tham chiếu, xử lý thiếu), `MauCongThuc` (công thức với số biến tùy ý, lưu/tải JSON, có phiên bản), `KhoCongThuc` (quản lý các công thức), lớp cơ sở `MoHinhGia` → OLS (mô hình chính, giải thích được) và Random Forest (hộp đen kiểm chứng); mỗi lần chạy tự ghi 1 dòng vào bảng thí nghiệm; thử trên dữ liệu giả | – | `src/mo_hinh_gia.py` |
 | EDA phần "giá phụ thuộc vào gì" (log giá theo từng đặc điểm) để chuẩn bị biến cho mô hình | KB-E8 | 1 mục trong notebook 02, góp vào **bàn giao ②** |
-| **Chỉ sau họp chốt biến (★):** khai báo biến và công thức theo danh sách đã chốt, **bỏ biến rò rỉ** (giá gốc, % giảm, lượt bán, số đánh giá); chia train/test cố định | KB-M0 → M3 | `notebooks/04_mo_hinh.ipynb` |
+| ✅ 05/12: bảng đặc trưng theo góc nhìn người mua (chỉ loại giá gốc), chia train/test cố định (cột `tap`) | – | `notebooks/04_chuan_bi_dac_trung.ipynb`, `src/dac_trung.py` |
+| Khai báo công thức trên bảng đặc trưng, huấn luyện, đánh giá | KB-M0 → M3 | `notebooks/05_mo_hinh.ipynb` |
 | OLS: mốc → cơ sở → đầy đủ → tương tác; bảng hệ số, p-value, % thay đổi giá (e^b − 1), VIF, kiểm tra phần dư; R², MAPE, cross-validation | KB-M0 → M3 | notebook 04 |
 | Hộp đen kiểm chứng (Random Forest cùng biến): so chỉ số và thứ hạng biến; nếu hộp đen hơn rõ → thử biến đổi/tương tác, lưu phiên bản công thức mới | KB-M4 | notebook 04 |
 | Chọn công thức cuối, huấn luyện lại toàn bộ, lưu JSON, dự đoán thử; xuất kết quả cho dashboard | KB-M5 | `models/` (kho công thức, bảng thí nghiệm, mô hình), `data/clean/ket_qua_du_doan.csv` = **bàn giao ④** |
