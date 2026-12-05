@@ -1,0 +1,178 @@
+[
+  {
+    "ten": "M0_moc",
+    "phien_ban": 1,
+    "mo_ta": "Mốc: chỉ hệ số chặn",
+    "nguoi_tao": "TV2 (demo)",
+    "ngay_tao": "2026-11-26",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log",
+    "danh_sach_bien": [],
+    "tuong_tac": [],
+    "cong_thuc": "np.log(price) ~ 1"
+  },
+  {
+    "ten": "M1_co_so",
+    "phien_ban": 1,
+    "mo_ta": "Cơ sở: nhóm thương hiệu",
+    "nguoi_tao": "TV2 (demo)",
+    "ngay_tao": "2026-11-26",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log",
+    "danh_sach_bien": [
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu'))"
+  },
+  {
+    "ten": "M2_day_du",
+    "phien_ban": 1,
+    "mo_ta": "Đầy đủ các biến đặc điểm sản phẩm/shop",
+    "nguoi_tao": "TV2 (demo)",
+    "ngay_tao": "2026-11-26",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log",
+    "danh_sach_bien": [
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "is_lazmall",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Shop LazMall (0/1)"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "TP.HCM",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Khai báo chống nước"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth (thiếu → trung vị)"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "log1p",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (log)"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + is_lazmall + C(location_group, Treatment('TP.HCM')) + C(waterproof_group, Treatment('Không khai báo')) + bluetooth_version_num + np.log1p(n_variants_capped)"
+  },
+  {
+    "ten": "M3_tuong_tac",
+    "phien_ban": 1,
+    "mo_ta": "M2 + tương tác thương hiệu × LazMall",
+    "nguoi_tao": "TV2 (demo)",
+    "ngay_tao": "2026-11-26",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log",
+    "danh_sach_bien": [
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "is_lazmall",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Shop LazMall (0/1)"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "TP.HCM",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Khai báo chống nước"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth (thiếu → trung vị)"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "log1p",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (log)"
+      }
+    ],
+    "tuong_tac": [
+      [
+        "brand_group",
+        "is_lazmall"
+      ]
+    ],
+    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + is_lazmall + C(location_group, Treatment('TP.HCM')) + C(waterproof_group, Treatment('Không khai báo')) + bluetooth_version_num + np.log1p(n_variants_capped) + C(brand_group, Treatment('Không thương hiệu')):is_lazmall"
+  }
+]
