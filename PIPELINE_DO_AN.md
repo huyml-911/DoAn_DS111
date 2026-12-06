@@ -126,7 +126,7 @@ Kết quả chính (05/12, n = 1499):
 ### ★ Họp chốt danh sách biến
 Từ ② + ③: chốt biến đầu vào, biến đổi (log), cách xử lý thiếu, biến bị loại. **Đã chốt 05/12:** góc nhìn người mua → mọi thông tin hiện trên trang sản phẩm đều dùng được; chỉ loại giá gốc (giá = giá gốc × (1 − % giảm)).
 
-### GĐ6. Mô hình dự đoán giá (Bài 05) – 🟡
+### GĐ6. Mô hình dự đoán giá (Bài 05) – ✅
 
 **Hướng làm theo NOTE của thầy:**
 - **Mô hình chính, giải thích được:** hồi quy tuyến tính OLS (statsmodels) trên log giá; diễn giải hệ số thành % thay đổi giá (e^b − 1), kèm p-value, khoảng tin cậy, VIF, kiểm tra phần dư.
@@ -139,12 +139,12 @@ Từ ② + ③: chốt biến đầu vào, biến đổi (log), cách xử lý t
 | 6.1 | Xây khung OOP, thử trên dữ liệu giả (làm trong lúc chờ dữ liệu sạch) | `src/mo_hinh_gia.py` | – |
 | 6.2 | ✅ Chuẩn bị đặc trưng (notebook 04): 28 đặc trưng theo góc nhìn người mua, nhóm bảo hành, cờ khuyết, bảng `data/data_model/lazada_tai_nghe_abt.csv` + từ điển. Bổ sung 06/12: kiểm tra giá trị đáng nghi (A.2), bảng chọn đặc trưng chỉ trên train, `has_rating` thay `has_reviews`, bảng R² độ vững, sai số theo nhóm (xem `GOP_Y_NOTEBOOK_04.md`). Chạy không cần notebook: `python src/tao_abt.py` (có kiểm tra tự động trước khi ghi) | `src/dac_trung.py`, `src/tao_abt.py` | Bài 01 (ABT), Bài 02 |
 | 6.3 | ✅ Chia dữ liệu cố định: cột `tap` 80/20, phân tầng thương hiệu × đợt, `random_state = 42`. Thêm 06/12: cột `tap_shop` (shop ở test không có ở train) và `dt.cv_theo_shop` (CV theo shop lặp 10 lần) | `train_test_split`, `StratifiedGroupKFold` | Bài 05 |
-| 6.4 | Hồi quy mốc → 1 biến → đa biến → có tương tác | OLS, đọc hệ số | Bài 05 |
-| 6.5 | Đánh giá | R², MSE/RMSE, MAPE, distribution plot, cross-validation | Bài 05 |
-| 6.6 | Kiểm chứng bằng hộp đen | Random Forest, permutation importance | – |
-| 6.7 | Chọn mô hình, huấn luyện lại toàn bộ, lưu JSON | "khi đánh giá xong dùng lại tất cả dữ liệu" | Bài 05 |
-| 6.8 | Ứng dụng: dự đoán giá cho vài sản phẩm | hàm dự đoán từ mô hình đã lưu | Bài 05 |
-| 6.9 | Xử lý khuyết | `SimpleImputer` (trung vị) **bên trong Pipeline**, chỉ học trên train, kèm cờ `has_*` (xem mục 7) | Bài 02, Bài 05 |
+| 6.4 | ✅ Hồi quy mốc → 1 biến → đa biến → gọn → tương tác → đa thức (notebook 05, 06/12); chọn **M2c** (19 biến, phí ship chặn 100 nghìn) bằng CV trên train: R² 0,618, theo shop 0,575 | OLS, đọc hệ số (HC3) | Bài 05 |
+| 6.5 | ✅ Đánh giá một lần trên test: R² 0,551 (`tap`), 0,523 (`tap_shop`); sai số trung vị 46,2% / 37,5% giá; mốc M0: R² −0,001, 87,7% | R², RMSE, MAPE, sai số trung vị %, distribution plot, CV | Bài 05 |
+| 6.6 | ✅ Hộp đen: hơn OLS khi chia ngẫu nhiên (CV 0,700) nhưng không hơn với shop mới (CV theo shop 0,569; test `tap_shop` 0,488) → giữ OLS; thứ hạng biến ρ = 0,74 | Random Forest, permutation importance | – |
+| 6.7 | ✅ Huấn luyện lại trên 1499 dòng, lưu `models/ols_M2c_gon_chan_ship_v1.json`, tải lại khớp | "khi đánh giá xong dùng lại tất cả dữ liệu" | Bài 05 |
+| 6.8 | ✅ Giá dự đoán ngoài mẫu (5-fold) cho cả 1499 tin, nhãn đắt/rẻ (tỉ số ≥ 2 / ≤ 0,5) → `data/clean/ket_qua_du_doan.csv` = **bàn giao ④** | hàm dự đoán từ mô hình đã lưu | Bài 05 |
+| 6.9 | ✅ Xử lý khuyết: trung vị học từ phần train của từng lần huấn luyện / từng fold (`BienSo(xu_ly_thieu='trung_vi')`), kèm cờ `has_*` (xem mục 7) | Bài 02, Bài 05 |
 | 6.10 | Cập nhật mô hình khi có dữ liệu mới | So sánh bộ 444 dòng và bộ mở rộng; cào lại định kỳ rồi huấn luyện lại | Bài 05 mục 5 |
 
 Đầu ra: `src/dac_trung.py`, `notebooks/04_chuan_bi_dac_trung.ipynb`, `data/data_model/`, `src/mo_hinh_gia.py`, `notebooks/05_mo_hinh.ipynb`, `models/` (kho công thức, bảng thí nghiệm, mô hình), **bàn giao ④** `data/clean/ket_qua_du_doan.csv`.
@@ -190,7 +190,7 @@ Chuẩn bị vấn đáp (Google Meet, chia sẻ màn hình), mỗi người t�
 
 1. ✅ GĐ1–GĐ4: raw đã sửa 29/11, tập sạch 1499 dòng, notebook 01, 02 đã chạy lại và sửa phần chữ (05/12).
 2. ✅ GĐ5: notebook 03 chạy lại trên tập 1499 dòng, có bàn giao ③ (05/12) → **họp chốt biến**.
-3. GĐ6: ✅ chuẩn bị đặc trưng (notebook 04, 05/12) → mô hình (notebook 05) trên bảng đặc trưng → bàn giao ④.
+3. GĐ6: ✅ chuẩn bị đặc trưng (notebook 04, 05/12) → ✅ mô hình (notebook 05, 06/12) trên bảng đặc trưng → ✅ bàn giao ④.
 4. GĐ7: dashboard (trang 1 dùng kết quả EDA, trang 2 sau mô hình).
 5. GĐ0 + GĐ8: báo cáo (đặt vấn đề, khuyến nghị), slide, tập vấn đáp.
 
@@ -204,7 +204,7 @@ Thứ tự bắt buộc: mỗi mốc chỉ bắt đầu khi mốc trước đạ
 | M2 | Làm sạch + chất lượng (GĐ2–3) | notebook 01 chạy hết, 16 kiểm tra tự động đạt | ✅ 05/12 | |
 | M3 | EDA (GĐ4) | notebook 02 chạy hết, mọi nhận xét có số từ output, có kiểm tra độ vững | ✅ 05/12 | |
 | M4 | Kiểm định (GĐ5) | notebook 03 làm lại trên tập mới: 3 hệ số tương quan + p-value, ANOVA 1 yếu tố (+Tukey), ANOVA 2 yếu tố | ✅ 05/12 | |
-| M5 | Dự đoán giá (GĐ6) | notebook 04: hồi quy đơn/đa biến/đa thức, Pipeline + SimpleImputer, CV 5-fold, R²/MSE train-test | ⬜ | |
+| M5 | Dự đoán giá (GĐ6) | notebook 05: hồi quy đơn/đa biến/đa thức, điền trung vị học từ train, CV 5-fold (ngẫu nhiên + theo shop), R²/sai số trên test | ✅ | |
 | M6 | Dashboard (GĐ7) | file .pbix 2 trang + đoạn giải thích kỹ thuật thiết kế | ⬜ | |
 | M7 | Báo cáo + slide (GĐ8) | báo cáo 10 mục, khuyến nghị, hạn chế; số liệu khớp notebook | ⬜ | |
 | M8 | Ôn vấn đáp | tự trả lời được danh sách câu hỏi ở GĐ8 | ⬜ | |

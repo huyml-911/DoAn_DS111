@@ -12,7 +12,7 @@ Cập nhật: 26/11/2026. Đi kèm `PIPELINE_DO_AN.md` (giai đoạn GĐ0 → G�
 | 3 | Làm sạch, tạo đặc trưng | ⬜ chưa làm |
 | 4 | EDA | ⬜ chưa làm |
 | 5 | Tương quan + ANOVA | ⬜ chưa làm |
-| 6 | Mô hình dự đoán giá | ⬜ chưa làm |
+| 6 | Mô hình dự đoán giá | ✅ notebook 05 (06/12) |
 | 7 | Dashboard | ⬜ chưa làm |
 | 8 | Báo cáo, slide, vấn đáp | ⬜ chưa làm |
 

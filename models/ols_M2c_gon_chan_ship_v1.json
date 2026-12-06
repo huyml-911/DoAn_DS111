@@ -1,0 +1,309 @@
+{
+  "loai_mo_hinh": "OLS",
+  "cong_thuc": {
+    "ten": "M2c_gon_chan_ship",
+    "phien_ban": 1,
+    "mo_ta": "M2b với phí vận chuyển chặn trên ở 100 nghìn",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log10",
+    "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_chan",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng), chặn trên ở 100 nghìn"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Nước ngoài",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Thông tin chống nước"
+      },
+      {
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_chan + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
+  },
+  "phuong_trinh": "np.log10(price) = 2.312 + 0.367·[C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]] + 0.055·[C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]] + 0.063·[C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]] − 0.069·[C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]] + 0.062·[C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]] − 0.082·[C(location_group, Treatment('Nước ngoài'))[T.Hà Nội]] + 0.117·[C(location_group, Treatment('Nước ngoài'))[T.TP.HCM]] − 0.177·[C(location_group, Treatment('Nước ngoài'))[T.Tỉnh khác]] − 0.024·[C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]] + 0.046·[C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]] − 0.015·[C(warranty_group, Treatment('Không bảo hành'))[T.1–11 tháng]] + 0.419·[C(warranty_group, Treatment('Không bảo hành'))[T.Không rõ]] + 0.216·[C(warranty_group, Treatment('Không bảo hành'))[T.≥ 12 tháng]] + 0.033·[positive_seller_rating] − 0.007·[ship_on_time_rate] + 0.064·[bluetooth_version_num] − 0.004·[discount_pct] − 0.031·[log_sold] − 0.005·[n_variants_capped] + 0.612·[phi_ship_chan] + 0.087·[kw_anc] − 0.044·[kw_man_hinh_led] + 0.330·[name_mentions_big_brand] + 0.056·[has_battery] − 0.030·[has_bluetooth] + 0.111·[has_ship_rate] − 0.030·[has_sold]",
+  "he_so": {
+    "Intercept": 2.3118708729713533,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]": 0.36707316243295124,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]": 0.05451311538699599,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]": 0.06278496090955227,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]": -0.06866501346428046,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]": 0.062174085449717795,
+    "C(location_group, Treatment('Nước ngoài'))[T.Hà Nội]": -0.0824960849486874,
+    "C(location_group, Treatment('Nước ngoài'))[T.TP.HCM]": 0.11676170203876701,
+    "C(location_group, Treatment('Nước ngoài'))[T.Tỉnh khác]": -0.1773077263540739,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]": -0.024425501062616168,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]": 0.046150035971354614,
+    "C(warranty_group, Treatment('Không bảo hành'))[T.1–11 tháng]": -0.014746526814307687,
+    "C(warranty_group, Treatment('Không bảo hành'))[T.Không rõ]": 0.419102701283561,
+    "C(warranty_group, Treatment('Không bảo hành'))[T.≥ 12 tháng]": 0.21555094734860678,
+    "positive_seller_rating": 0.03286227285032869,
+    "ship_on_time_rate": -0.007011821705273291,
+    "bluetooth_version_num": 0.06365381336696803,
+    "discount_pct": -0.003817063786401049,
+    "log_sold": -0.030634898175354815,
+    "n_variants_capped": -0.004554820910861311,
+    "phi_ship_chan": 0.611758559895924,
+    "kw_anc": 0.08734505604073561,
+    "kw_man_hinh_led": -0.04442486186337683,
+    "name_mentions_big_brand": 0.32957868690005365,
+    "has_battery": 0.05550217652323286,
+    "has_bluetooth": -0.030316532778454537,
+    "has_ship_rate": 0.11070923146694177,
+    "has_sold": -0.02971933740935163
+  },
+  "p_value": {
+    "Intercept": 7.539324515643138e-14,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]": 6.448952390853035e-60,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]": 0.007457601943891788,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]": 0.008960562143113122,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]": 0.07710898940266797,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]": 0.01852994120252915,
+    "C(location_group, Treatment('Nước ngoài'))[T.Hà Nội]": 0.0013857141525359668,
+    "C(location_group, Treatment('Nước ngoài'))[T.TP.HCM]": 1.8400212668089198e-07,
+    "C(location_group, Treatment('Nước ngoài'))[T.Tỉnh khác]": 1.4141885781315381e-05,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]": 0.12654558172694633,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]": 0.06629224856283812,
+    "C(warranty_group, Treatment('Không bảo hành'))[T.1–11 tháng]": 0.5284573509132585,
+    "C(warranty_group, Treatment('Không bảo hành'))[T.Không rõ]": 7.191296392108943e-09,
+    "C(warranty_group, Treatment('Không bảo hành'))[T.≥ 12 tháng]": 3.8064332589478e-12,
+    "positive_seller_rating": 6.79015512433747e-29,
+    "ship_on_time_rate": 2.1512811432523552e-08,
+    "bluetooth_version_num": 0.025098957627229905,
+    "discount_pct": 9.358670792764109e-18,
+    "log_sold": 5.5578234522493414e-05,
+    "n_variants_capped": 0.03757619652899367,
+    "phi_ship_chan": 2.5362919294701356e-41,
+    "kw_anc": 5.351480418837905e-05,
+    "kw_man_hinh_led": 0.037864120579773876,
+    "name_mentions_big_brand": 3.639889875398041e-16,
+    "has_battery": 0.0012632718492284222,
+    "has_bluetooth": 0.15682626866418678,
+    "has_ship_rate": 1.5042775673232729e-06,
+    "has_sold": 0.262914266966502
+  },
+  "ten_cot_thiet_ke": [
+    "Intercept",
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]",
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]",
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]",
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]",
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]",
+    "C(location_group, Treatment('Nước ngoài'))[T.Hà Nội]",
+    "C(location_group, Treatment('Nước ngoài'))[T.TP.HCM]",
+    "C(location_group, Treatment('Nước ngoài'))[T.Tỉnh khác]",
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]",
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]",
+    "C(warranty_group, Treatment('Không bảo hành'))[T.1–11 tháng]",
+    "C(warranty_group, Treatment('Không bảo hành'))[T.Không rõ]",
+    "C(warranty_group, Treatment('Không bảo hành'))[T.≥ 12 tháng]",
+    "positive_seller_rating",
+    "ship_on_time_rate",
+    "bluetooth_version_num",
+    "discount_pct",
+    "log_sold",
+    "n_variants_capped",
+    "phi_ship_chan",
+    "kw_anc",
+    "kw_man_hinh_led",
+    "name_mentions_big_brand",
+    "has_battery",
+    "has_bluetooth",
+    "has_ship_rate",
+    "has_sold"
+  ],
+  "trung_vi_dien_thieu": {
+    "positive_seller_rating": 96.0,
+    "ship_on_time_rate": 98.0,
+    "bluetooth_version_num": 5.3,
+    "discount_pct": 27.0,
+    "log_sold": 1.414973347970818,
+    "n_variants_capped": 3.0,
+    "phi_ship_chan": 0.327
+  },
+  "danh_gia": {
+    "test_tap": {
+      "r2_gia": 0.2887529076526587,
+      "rmse": 575800.0565875582,
+      "mae": 219505.60325731395,
+      "mape": 55.54290342037107,
+      "sai_so_trung_vi_pct": 46.208371835714466,
+      "r2_log": 0.5513320300458473,
+      "so_dong_test": 300,
+      "so_dong_train": 1199,
+      "r2_train_log": 0.644969250448051,
+      "r2_hieu_chinh_train": 0.6367832297495859
+    },
+    "test_tap_shop": {
+      "r2_gia": 0.007015037137505731,
+      "rmse": 4333437.209652638,
+      "mae": 463658.07470335154,
+      "mape": 54.83026942374154,
+      "sai_so_trung_vi_pct": 37.46142301990156,
+      "r2_log": 0.5229488095080472,
+      "so_dong_test": 329,
+      "so_dong_train": 1170,
+      "r2_train_log": 0.6429849112826846,
+      "r2_hieu_chinh_train": 0.6345440992026781
+    },
+    "cv_train": {
+      "so_dong_train": 1199,
+      "cv_r2_log": 0.6184684381654318,
+      "cv_r2_log_nhom": 0.5751016651391503,
+      "cv_nhom_thap_nhat": 0.5427302336023339,
+      "cv_nhom_cao_nhat": 0.5957834410625006,
+      "so_fold_bo": 0,
+      "r2_train_log": 0.644969250448051,
+      "r2_hieu_chinh_train": 0.6367832297495859,
+      "so_bien": 19
+    },
+    "so_dong_huan_luyen_cuoi": 1499
+  },
+  "kich_ban": "KB-M5",
+  "nguoi_chay": "nhóm DS111",
+  "ngay_huan_luyen": "2026-12-06 18:01"
+}

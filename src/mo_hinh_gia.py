@@ -20,9 +20,17 @@ Theo định hướng của thầy:
   * Mỗi lần huấn luyện tự ghi 1 dòng vào models/bang_thi_nghiem.csv (nhật ký thí nghiệm) để thấy
     nhóm đã thử những công thức nào, kết quả ra sao.
 
-Biến mục tiêu mặc định: log tự nhiên của giá, nên hệ số b của OLS đọc là: "khi biến tăng 1 đơn vị
-(hoặc thuộc nhóm này thay vì nhóm tham chiếu) thì giá thay đổi khoảng (e^b − 1) × 100 %".
-Các chỉ số đánh giá (RMSE, MAE, MAPE, R² giá) tính trên THANG GIÁ GỐC (đồng) sau khi lấy e^dự đoán.
+Biến mục tiêu: log của giá. Notebook 05 dùng 'log10' (cùng thang với cột log_price của bảng ABT);
+'log' (log tự nhiên) vẫn dùng được. Hệ số b của OLS đọc là: "khi biến tăng 1 đơn vị (hoặc thuộc nhóm này
+thay vì nhóm tham chiếu) thì giá thay đổi khoảng (10^b − 1) × 100 %" (với log tự nhiên: (e^b − 1) × 100 %).
+Các chỉ số đánh giá (RMSE, MAE, MAPE, R² giá) tính trên THANG GIÁ GỐC (đồng) sau khi đổi ngược từ log.
+
+Cập nhật 06/12 (notebook 05 trên bảng ABT):
+  * thêm bien_doi_muc_tieu = 'log10';
+  * cross-validation không còn điền trung vị trên cả tập train trước khi chia fold (mỗi fold tự học trung vị
+    của phần train của fold đó), thêm CV theo shop (lặp nhiều lần) và đếm số fold bị bỏ;
+  * chỉ số thêm sai số trung vị theo % giá (cùng định nghĩa với notebook 04);
+  * bảng hệ số có thể dùng sai số chuẩn vững HC3 khi phương sai phần dư không đồng nhất.
 """
 from __future__ import annotations
 
@@ -43,6 +51,9 @@ FILE_NHAT_KY = os.path.join(THU_MUC_MODELS, "bang_thi_nghiem.csv")
 FILE_KHO = os.path.join(THU_MUC_MODELS, "kho_cong_thuc.json")
 # Môi trường cho patsy: công thức được phép dùng np.log, np.log1p (không phụ thuộc nơi gọi hàm)
 _MOI_TRUONG = patsy.EvalEnvironment([{"np": np}])
+# Biến đổi biến mục tiêu: tên → (hàm log, hàm ngược, tên trong công thức patsy)
+_LOG = {"log": (np.log, np.exp, "np.log"),
+        "log10": (np.log10, lambda x: np.power(10.0, x), "np.log10")}
 
 
 # ============================================================================
@@ -103,7 +114,7 @@ class MauCongThuc:
     ten: str
     danh_sach_bien: list[BienSo]
     bien_muc_tieu: str = "price"
-    bien_doi_muc_tieu: str = "log"          # 'log' (log tự nhiên) hoặc 'none'
+    bien_doi_muc_tieu: str = "log"          # 'log' (log tự nhiên), 'log10' hoặc 'none'
     tuong_tac: list[tuple[str, str]] = field(default_factory=list)
     mo_ta: str = ""
     nguoi_tao: str = ""
@@ -112,7 +123,9 @@ class MauCongThuc:
 
     # ---- sinh công thức ----
     def ve_trai(self) -> str:
-        return f"np.log({self.bien_muc_tieu})" if self.bien_doi_muc_tieu == "log" else self.bien_muc_tieu
+        if self.bien_doi_muc_tieu in _LOG:
+            return f"{_LOG[self.bien_doi_muc_tieu][2]}({self.bien_muc_tieu})"
+        return self.bien_muc_tieu
 
     def ve_phai(self) -> str:
         if not self.danh_sach_bien:
@@ -148,7 +161,7 @@ class MauCongThuc:
                     trung_vi[b.ten] = float(d[b.ten].median())
                 d[b.ten] = d[b.ten].fillna(trung_vi[b.ten])
         d = d.dropna()
-        if self.bien_doi_muc_tieu == "log":
+        if self.bien_doi_muc_tieu in _LOG:
             d = d[d[self.bien_muc_tieu] > 0]
         return d, trung_vi
 
@@ -243,7 +256,9 @@ def chi_so(y_gia_that: np.ndarray, y_gia_du_doan: np.ndarray,
     kq = {"r2_gia": 1 - ss_res / ss_tot if ss_tot > 0 else np.nan,
           "rmse": float(np.sqrt(np.mean((y - p) ** 2))),
           "mae": float(np.mean(np.abs(y - p))),
-          "mape": float(np.mean(np.abs((y - p) / y)) * 100)}
+          "mape": float(np.mean(np.abs((y - p) / y)) * 100),
+          # sai số theo chiều lớn hơn: max(thật/dự đoán, dự đoán/thật) − 1 (như notebook 04)
+          "sai_so_trung_vi_pct": float(np.median(np.maximum(y / p, p / y) - 1) * 100)}
     if y_log_that is not None:
         a, b = np.asarray(y_log_that, float), np.asarray(y_log_du_doan, float)
         st = np.sum((a - a.mean()) ** 2)
@@ -281,12 +296,13 @@ class MoHinhGia(ABC):
             self.ten_cot = list(X.columns)
             return y.iloc[:, 0], X, d
         X = patsy.build_design_matrices([self.thiet_ke], d, return_type="dataframe")[0]
-        y = np.log(d[self.cong_thuc.bien_muc_tieu]) if self.cong_thuc.bien_doi_muc_tieu == "log" \
-            else d[self.cong_thuc.bien_muc_tieu]
+        bd = self.cong_thuc.bien_doi_muc_tieu
+        y = _LOG[bd][0](d[self.cong_thuc.bien_muc_tieu]) if bd in _LOG else d[self.cong_thuc.bien_muc_tieu]
         return y, X, d
 
     def _ve_gia(self, y_du_doan) -> np.ndarray:
-        return np.exp(y_du_doan) if self.cong_thuc.bien_doi_muc_tieu == "log" else np.asarray(y_du_doan)
+        bd = self.cong_thuc.bien_doi_muc_tieu
+        return np.asarray(_LOG[bd][1](np.asarray(y_du_doan, float))) if bd in _LOG else np.asarray(y_du_doan)
 
     # ---- giao diện chung ----
     def huan_luyen(self, df: pd.DataFrame) -> "MoHinhGia":
@@ -301,8 +317,10 @@ class MoHinhGia(ABC):
         return pd.Series(self._ve_gia(self._predict(X)), index=d.index, name="gia_du_doan")
 
     def danh_gia(self, df_test: pd.DataFrame, df_train: pd.DataFrame | None = None,
-                 k_fold: int = 5, ghi_nhat_ky: bool = True, ghi_chu: str = "") -> dict:
-        """Chỉ số trên tập test (thang giá gốc) + R² cross-validation k-fold trên tập train (thang log)."""
+                 k_fold: int = 5, ghi_nhat_ky: bool = True, ghi_chu: str = "",
+                 nhom_cv: str | None = None, so_lan_cv: int = 10) -> dict:
+        """Chỉ số trên tập test (thang giá gốc) + R² cross-validation k-fold trên tập train (thang log).
+        nhom_cv = tên cột (vd 'seller_name'): thêm CV theo nhóm, lặp so_lan_cv lần → cv_r2_log_nhom."""
         y_log, X, d = self._ma_tran(df_test, huan_luyen=False)
         p_log = self._predict(X)
         kq = chi_so(self._ve_gia(y_log), self._ve_gia(p_log), y_log, p_log)
@@ -310,27 +328,67 @@ class MoHinhGia(ABC):
         kq["so_dong_train"] = int(getattr(self, "so_dong_train", 0))
         kq.update(self._chi_so_rieng())
         if df_train is not None and k_fold:
-            kq["cv_r2_log"] = self._cross_validation(df_train, k_fold)
+            kq["cv_r2_log"] = self.cross_validation(df_train, k_fold)["cv_r2_log"]
+            if nhom_cv:
+                kq["cv_r2_log_nhom"] = self.cross_validation(df_train, k_fold, nhom_cv, so_lan_cv)["cv_r2_log"]
         self.ket_qua = kq
         if ghi_nhat_ky:
             self._ghi_nhat_ky(kq, ghi_chu)
         return kq
 
-    def _cross_validation(self, df: pd.DataFrame, k: int) -> float:
+    def danh_gia_cv(self, df_train: pd.DataFrame, k: int = 5, nhom_cv: str | None = "seller_name",
+                    so_lan_cv: int = 10, ghi_nhat_ky: bool = True, ghi_chu: str = "") -> dict:
+        """Đánh giá CHỈ trên tập train (dùng để chọn công thức, không đụng tập test):
+        huấn luyện trên toàn bộ train (R², R² hiệu chỉnh) + R² KFold + R² CV theo nhóm (lặp so_lan_cv lần)."""
+        self.huan_luyen(df_train)
+        a = self.cross_validation(df_train, k)
+        b = self.cross_validation(df_train, k, nhom_cv, so_lan_cv) if nhom_cv else {}
+        kq = {"so_dong_train": int(self.so_dong_train), "cv_r2_log": a["cv_r2_log"],
+              "cv_r2_log_nhom": b.get("cv_r2_log"), "cv_nhom_thap_nhat": b.get("cv_thap_nhat"),
+              "cv_nhom_cao_nhat": b.get("cv_cao_nhat"), "so_fold_bo": a["so_fold_bo"] + b.get("so_fold_bo", 0)}
+        kq.update(self._chi_so_rieng())
+        self.ket_qua = kq
+        if ghi_nhat_ky:
+            self._ghi_nhat_ky(kq, ghi_chu or "chọn công thức: chỉ cross-validation trên train")
+        return kq
+
+    def cross_validation(self, df: pd.DataFrame, k: int = 5, nhom: str | None = None, so_lan: int = 1) -> dict:
+        """R² (thang log) k-fold trên df. Mỗi fold huấn luyện một bản sao mới: trung vị điền thiếu,
+        chuẩn hóa, mã hóa đều học từ phần train của fold đó (không nhìn phần kiểm tra).
+
+        nhom = None : KFold ngẫu nhiên (random_state = 42), so_lan lần với random_state 42, 43, …
+        nhom = cột  : cả nhóm (vd cả shop) vào cùng một fold; lặp so_lan lần với các cách xếp nhóm khác nhau.
+        Fold có nhóm phân loại mà phần train chưa từng thấy thì không dự đoán được → bỏ và đếm (so_fold_bo)."""
         from sklearn.model_selection import KFold
-        d, _ = self.cong_thuc.chuan_bi(df)
-        diem = []
-        for tr, te in KFold(n_splits=k, shuffle=True, random_state=42).split(d):
-            m = self.__class__(self.cong_thuc, self.kich_ban, self.nguoi_chay)
-            m._tham_so_tu(self)
-            try:
-                m.huan_luyen(d.iloc[tr])
-                y, X, _ = m._ma_tran(d.iloc[te], huan_luyen=False)
-                p = m._predict(X)
-                diem.append(1 - np.sum((y - p) ** 2) / np.sum((y - y.mean()) ** 2))
-            except Exception:          # nhóm phân loại hiếm không có trong fold train
-                continue
-        return float(np.mean(diem)) if diem else float("nan")
+        d = df.reset_index(drop=True)
+        diem_lan, bo = [], 0
+        for lan in range(so_lan):
+            if nhom is None:
+                cac_fold = [te for _, te in KFold(n_splits=k, shuffle=True, random_state=42 + lan).split(d)]
+            else:
+                ds = np.sort(d[nhom].unique())
+                fold_cua = dict(zip(ds, np.random.RandomState(lan).permutation(len(ds)) % k))
+                f = d[nhom].map(fold_cua).values
+                cac_fold = [np.where(f == i)[0] for i in range(k)]
+            diem = []
+            for te in cac_fold:
+                tr = np.setdiff1d(np.arange(len(d)), te)
+                m = self.__class__(self.cong_thuc, self.kich_ban, self.nguoi_chay)
+                m._tham_so_tu(self)
+                try:
+                    m.huan_luyen(d.iloc[tr])
+                    y, X, _ = m._ma_tran(d.iloc[te], huan_luyen=False)
+                    p = m._predict(X)
+                    diem.append(1 - np.sum((y - p) ** 2) / np.sum((y - y.mean()) ** 2))
+                except Exception:          # nhóm phân loại hiếm không có trong phần train của fold
+                    bo += 1
+            if diem:
+                diem_lan.append(float(np.mean(diem)))
+        self.cv_chi_tiet = {"diem_tung_lan": diem_lan, "so_fold_bo": bo}
+        return {"cv_r2_log": float(np.mean(diem_lan)) if diem_lan else float("nan"),
+                "cv_thap_nhat": float(np.min(diem_lan)) if diem_lan else float("nan"),
+                "cv_cao_nhat": float(np.max(diem_lan)) if diem_lan else float("nan"),
+                "so_fold_bo": bo}
 
     def _ghi_nhat_ky(self, kq: dict, ghi_chu: str = "") -> None:
         os.makedirs(THU_MUC_MODELS, exist_ok=True)
@@ -339,8 +397,10 @@ class MoHinhGia(ABC):
                 "so_bien": self.cong_thuc.so_bien, "so_cot_thiet_ke": len(self.ten_cot),
                 "so_dong_train": kq.get("so_dong_train"), "so_dong_test": kq.get("so_dong_test"),
                 "r2_log": kq.get("r2_log"), "r2_hieu_chinh": kq.get("r2_hieu_chinh_train"),
-                "cv_r2_log": kq.get("cv_r2_log"), "r2_gia": kq.get("r2_gia"), "rmse": kq.get("rmse"),
-                "mae": kq.get("mae"), "mape": kq.get("mape"), "nguoi_chay": self.nguoi_chay,
+                "cv_r2_log": kq.get("cv_r2_log"), "cv_r2_log_nhom": kq.get("cv_r2_log_nhom"),
+                "r2_gia": kq.get("r2_gia"), "rmse": kq.get("rmse"),
+                "mae": kq.get("mae"), "mape": kq.get("mape"), "sai_so_trung_vi_pct": kq.get("sai_so_trung_vi_pct"),
+                "nguoi_chay": self.nguoi_chay,
                 "cong_thuc_day_du": self.cong_thuc.chuoi_cong_thuc(), "ghi_chu": ghi_chu}
         moi = not os.path.exists(FILE_NHAT_KY)
         with open(FILE_NHAT_KY, "a", encoding="utf-8-sig" if moi else "utf-8", newline="") as f:
@@ -383,21 +443,29 @@ class HoiQuyTuyenTinh(MoHinhGia):
                 "r2_hieu_chinh_train": float(self.kq_ols.rsquared_adj)}
 
     # ---- diễn giải ----
-    def bang_he_so(self) -> pd.DataFrame:
-        """Hệ số, sai số chuẩn, t, p-value, khoảng tin cậy 95% và % thay đổi giá = (e^b − 1)·100."""
-        r = self.kq_ols
-        ci = r.conf_int()
-        bang = pd.DataFrame({"he_so": r.params, "sai_so_chuan": r.bse, "t": r.tvalues,
-                             "p_value": r.pvalues, "ci_duoi": ci[0], "ci_tren": ci[1]})
-        if self.cong_thuc.bien_doi_muc_tieu == "log":
-            bang["pct_thay_doi_gia"] = (np.exp(bang["he_so"]) - 1) * 100
+    def bang_he_so(self, sai_so: str = "thuong") -> pd.DataFrame:
+        """Hệ số, sai số chuẩn, t, p-value, khoảng tin cậy 95% và % thay đổi giá = (10^b − 1)·100
+        (log tự nhiên: (e^b − 1)·100; khoảng tin cậy của % cũng đổi theo).
+        sai_so = 'HC3': sai số chuẩn vững khi phương sai phần dư không đồng nhất (hệ số không đổi, chỉ p-value/CI đổi)."""
+        r = self.kq_ols if sai_so == "thuong" else self.kq_ols.get_robustcov_results(cov_type=sai_so)
+        ten = self.kq_ols.params.index
+        ci = np.asarray(r.conf_int())
+        bang = pd.DataFrame({"he_so": np.asarray(r.params), "sai_so_chuan": np.asarray(r.bse),
+                             "t": np.asarray(r.tvalues), "p_value": np.asarray(r.pvalues),
+                             "ci_duoi": ci[:, 0], "ci_tren": ci[:, 1]}, index=ten)
+        bd = self.cong_thuc.bien_doi_muc_tieu
+        if bd in _LOG:
+            nguoc = _LOG[bd][1]
+            bang["pct_thay_doi_gia"] = (nguoc(bang["he_so"].values) - 1) * 100
+            bang["pct_ci_duoi"] = (nguoc(bang["ci_duoi"].values) - 1) * 100
+            bang["pct_ci_tren"] = (nguoc(bang["ci_tren"].values) - 1) * 100
         bang["co_y_nghia_5pct"] = bang["p_value"] < 0.05
         return bang
 
-    def dien_giai(self, alpha: float = 0.05) -> list[str]:
+    def dien_giai(self, alpha: float = 0.05, sai_so: str = "thuong") -> list[str]:
         """Câu diễn giải bằng lời cho từng hệ số có ý nghĩa thống kê."""
         out = []
-        for ten, r in self.bang_he_so().drop(index="Intercept", errors="ignore").iterrows():
+        for ten, r in self.bang_he_so(sai_so).drop(index="Intercept", errors="ignore").iterrows():
             if r["p_value"] >= alpha:
                 continue
             huong = "cao hơn" if r["he_so"] > 0 else "thấp hơn"

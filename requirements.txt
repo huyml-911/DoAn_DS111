@@ -9,5 +9,5 @@ seaborn==0.13.2
 nbconvert==7.16.6
 ipykernel==6.30.1
 # notebook 05 / src/mo_hinh_gia.py dùng kiểm định phần dư (Breusch–Pagan, Jarque–Bera) và công thức patsy
-statsmodels>=0.14
-patsy>=0.5
+statsmodels==0.15.0
+patsy==1.0.3

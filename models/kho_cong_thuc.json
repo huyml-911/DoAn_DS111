@@ -3,22 +3,22 @@
     "ten": "M0_moc",
     "phien_ban": 1,
     "mo_ta": "Mốc: chỉ hệ số chặn",
-    "nguoi_tao": "TV2 (demo)",
-    "ngay_tao": "2026-11-26",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
     "bien_muc_tieu": "price",
-    "bien_doi_muc_tieu": "log",
+    "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [],
     "tuong_tac": [],
-    "cong_thuc": "np.log(price) ~ 1"
+    "cong_thuc": "np.log10(price) ~ 1"
   },
   {
     "ten": "M1_co_so",
     "phien_ban": 1,
     "mo_ta": "Cơ sở: nhóm thương hiệu",
-    "nguoi_tao": "TV2 (demo)",
-    "ngay_tao": "2026-11-26",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
     "bien_muc_tieu": "price",
-    "bien_doi_muc_tieu": "log",
+    "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
       {
         "ten": "brand_group",
@@ -30,17 +30,201 @@
       }
     ],
     "tuong_tac": [],
-    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu'))"
+    "cong_thuc": "np.log10(price) ~ C(brand_group, Treatment('Không thương hiệu'))"
   },
   {
     "ten": "M2_day_du",
     "phien_ban": 1,
-    "mo_ta": "Đầy đủ các biến đặc điểm sản phẩm/shop",
-    "nguoi_tao": "TV2 (demo)",
-    "ngay_tao": "2026-11-26",
+    "mo_ta": "Đầy đủ: 28 đặc trưng của notebook 04",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
     "bien_muc_tieu": "price",
-    "bien_doi_muc_tieu": "log",
+    "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "shop_age_years",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số năm shop hoạt động"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "battery_hours_clean",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Giờ pin (đã bỏ giá trị phi lý)"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "rating_score",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Điểm sao (trống khi chưa có đánh giá)"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "log_reviews",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + số đánh giá)"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_100k",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng)"
+      },
+      {
+        "ten": "is_lazmall",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu shop LazMall"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_ai_dich",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có AI dịch"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "kw_chinh_hang",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên tự ghi \"chính hãng\""
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_shop_age",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có tuổi shop"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có điểm sao (cờ khuyết của rating_score)"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
       {
         "ten": "brand_group",
         "loai": "phan_loai",
@@ -58,18 +242,10 @@
         "mo_ta": "Loại tai nghe"
       },
       {
-        "ten": "is_lazmall",
-        "loai": "so",
-        "bien_doi": "none",
-        "muc_tham_chieu": null,
-        "xu_ly_thieu": "bo_dong",
-        "mo_ta": "Shop LazMall (0/1)"
-      },
-      {
         "ten": "location_group",
         "loai": "phan_loai",
         "bien_doi": "onehot",
-        "muc_tham_chieu": "TP.HCM",
+        "muc_tham_chieu": "Nước ngoài",
         "xu_ly_thieu": "bo_dong",
         "mo_ta": "Nơi gửi hàng"
       },
@@ -79,37 +255,213 @@
         "bien_doi": "onehot",
         "muc_tham_chieu": "Không khai báo",
         "xu_ly_thieu": "bo_dong",
-        "mo_ta": "Khai báo chống nước"
+        "mo_ta": "Thông tin chống nước"
       },
       {
-        "ten": "bluetooth_version_num",
-        "loai": "so",
-        "bien_doi": "none",
-        "muc_tham_chieu": null,
-        "xu_ly_thieu": "trung_vi",
-        "mo_ta": "Phiên bản Bluetooth (thiếu → trung vị)"
-      },
-      {
-        "ten": "n_variants_capped",
-        "loai": "so",
-        "bien_doi": "log1p",
-        "muc_tham_chieu": null,
-        "xu_ly_thieu": "trung_vi",
-        "mo_ta": "Số biến thể (log)"
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
       }
     ],
     "tuong_tac": [],
-    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + is_lazmall + C(location_group, Treatment('TP.HCM')) + C(waterproof_group, Treatment('Không khai báo')) + bluetooth_version_num + np.log1p(n_variants_capped)"
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + shop_age_years + bluetooth_version_num + battery_hours_clean + discount_pct + rating_score + log_sold + log_reviews + n_variants_capped + phi_ship_100k + is_lazmall + kw_anc + kw_ai_dich + kw_man_hinh_led + kw_chinh_hang + name_mentions_big_brand + has_battery + has_shop_age + has_bluetooth + has_ship_rate + has_rating + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
   },
   {
     "ten": "M3_tuong_tac",
     "phien_ban": 1,
     "mo_ta": "M2 + tương tác thương hiệu × LazMall",
-    "nguoi_tao": "TV2 (demo)",
-    "ngay_tao": "2026-11-26",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
     "bien_muc_tieu": "price",
-    "bien_doi_muc_tieu": "log",
+    "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "shop_age_years",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số năm shop hoạt động"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "battery_hours_clean",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Giờ pin (đã bỏ giá trị phi lý)"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "rating_score",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Điểm sao (trống khi chưa có đánh giá)"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "log_reviews",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + số đánh giá)"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_100k",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng)"
+      },
+      {
+        "ten": "is_lazmall",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu shop LazMall"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_ai_dich",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có AI dịch"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "kw_chinh_hang",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên tự ghi \"chính hãng\""
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_shop_age",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có tuổi shop"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có điểm sao (cờ khuyết của rating_score)"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
       {
         "ten": "brand_group",
         "loai": "phan_loai",
@@ -127,18 +479,10 @@
         "mo_ta": "Loại tai nghe"
       },
       {
-        "ten": "is_lazmall",
-        "loai": "so",
-        "bien_doi": "none",
-        "muc_tham_chieu": null,
-        "xu_ly_thieu": "bo_dong",
-        "mo_ta": "Shop LazMall (0/1)"
-      },
-      {
         "ten": "location_group",
         "loai": "phan_loai",
         "bien_doi": "onehot",
-        "muc_tham_chieu": "TP.HCM",
+        "muc_tham_chieu": "Nước ngoài",
         "xu_ly_thieu": "bo_dong",
         "mo_ta": "Nơi gửi hàng"
       },
@@ -148,23 +492,15 @@
         "bien_doi": "onehot",
         "muc_tham_chieu": "Không khai báo",
         "xu_ly_thieu": "bo_dong",
-        "mo_ta": "Khai báo chống nước"
+        "mo_ta": "Thông tin chống nước"
       },
       {
-        "ten": "bluetooth_version_num",
-        "loai": "so",
-        "bien_doi": "none",
-        "muc_tham_chieu": null,
-        "xu_ly_thieu": "trung_vi",
-        "mo_ta": "Phiên bản Bluetooth (thiếu → trung vị)"
-      },
-      {
-        "ten": "n_variants_capped",
-        "loai": "so",
-        "bien_doi": "log1p",
-        "muc_tham_chieu": null,
-        "xu_ly_thieu": "trung_vi",
-        "mo_ta": "Số biến thể (log)"
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
       }
     ],
     "tuong_tac": [
@@ -173,6 +509,695 @@
         "is_lazmall"
       ]
     ],
-    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + is_lazmall + C(location_group, Treatment('TP.HCM')) + C(waterproof_group, Treatment('Không khai báo')) + bluetooth_version_num + np.log1p(n_variants_capped) + C(brand_group, Treatment('Không thương hiệu')):is_lazmall"
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + shop_age_years + bluetooth_version_num + battery_hours_clean + discount_pct + rating_score + log_sold + log_reviews + n_variants_capped + phi_ship_100k + is_lazmall + kw_anc + kw_ai_dich + kw_man_hinh_led + kw_chinh_hang + name_mentions_big_brand + has_battery + has_shop_age + has_bluetooth + has_ship_rate + has_rating + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + C(brand_group, Treatment('Không thương hiệu')):is_lazmall"
+  },
+  {
+    "ten": "M2b_gon",
+    "phien_ban": 1,
+    "mo_ta": "M2 bỏ 9 biến có p ≥ 0,05 (F-test HC3 trên train)",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log10",
+    "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_100k",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng)"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Nước ngoài",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Thông tin chống nước"
+      },
+      {
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
+  },
+  {
+    "ten": "M3b_tuong_tac_gon",
+    "phien_ban": 1,
+    "mo_ta": "M2b + LazMall + tương tác thương hiệu × LazMall",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log10",
+    "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_100k",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng)"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Nước ngoài",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Thông tin chống nước"
+      },
+      {
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
+      },
+      {
+        "ten": "is_lazmall",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu shop LazMall"
+      }
+    ],
+    "tuong_tac": [
+      [
+        "brand_group",
+        "is_lazmall"
+      ]
+    ],
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + is_lazmall + C(brand_group, Treatment('Không thương hiệu')):is_lazmall"
+  },
+  {
+    "ten": "M2b_da_thuc",
+    "phien_ban": 1,
+    "mo_ta": "M2b + bình phương % shop tích cực, % giảm",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log10",
+    "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_100k",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng)"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Nước ngoài",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Thông tin chống nước"
+      },
+      {
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
+      },
+      {
+        "ten": "positive_seller_rating_bp",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop (bình phương)"
+      },
+      {
+        "ten": "discount_pct_bp",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị (bình phương)"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + positive_seller_rating_bp + discount_pct_bp"
+  },
+  {
+    "ten": "M2c_gon_chan_ship",
+    "phien_ban": 1,
+    "mo_ta": "M2b với phí vận chuyển chặn trên ở 100 nghìn",
+    "nguoi_tao": "nhóm DS111",
+    "ngay_tao": "2026-12-06",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log10",
+    "danh_sach_bien": [
+      {
+        "ten": "positive_seller_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% đánh giá tích cực của shop"
+      },
+      {
+        "ten": "ship_on_time_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giao đúng hạn"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth"
+      },
+      {
+        "ten": "discount_pct",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "log_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "log10(1 + lượt bán); 0 = bán 0"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (chặn trên)"
+      },
+      {
+        "ten": "phi_ship_chan",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phí vận chuyển (100 nghìn đồng), chặn trên ở 100 nghìn"
+      },
+      {
+        "ten": "kw_anc",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có chống ồn chủ động"
+      },
+      {
+        "ten": "kw_man_hinh_led",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Tên có màn hình/LED"
+      },
+      {
+        "ten": "name_mentions_big_brand",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Không thương hiệu nhưng tên mượn tên hãng lớn"
+      },
+      {
+        "ten": "has_battery",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có giờ pin"
+      },
+      {
+        "ten": "has_bluetooth",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có phiên bản Bluetooth"
+      },
+      {
+        "ten": "has_ship_rate",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_sold",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có số liệu lượt bán"
+      },
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Nước ngoài",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Thông tin chống nước"
+      },
+      {
+        "ten": "warranty_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không bảo hành",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_chan + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
   }
 ]
