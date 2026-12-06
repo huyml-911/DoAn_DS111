@@ -82,11 +82,19 @@ Phí vận chuyển ≥ 500 nghìn có 80 dòng, nhưng chỉ đến từ 5 shop
 
 ## 7. Cách lấy bản bổ sung về máy
 
+Bản bổ sung đã merge vào nhánh `tridao-branch` (nhánh `Tri/bo-sung-04` đã xóa).
+
 ```
 git fetch origin
-git switch Tri/bo-sung-04
+git switch tridao-branch
+git pull
 python -m pip install -r requirements.txt
+python src/tao_abt.py
+```
+
+`python src/tao_abt.py` (thêm sau, theo góp ý của Huy) chạy toàn bộ bước data engineering bằng một lệnh: tạo bảng đặc trưng, chạy kiểm tra tự động, ghi `data/data_model/lazada_tai_nghe_abt.csv` và `tu_dien_dac_trung.csv`. Notebook 04 gọi cùng các hàm trong `src/dac_trung.py` nên ra cùng một file (đã so từng byte). Muốn xem giải thích và biểu đồ thì chạy notebook:
+
+```
 cd notebooks
 python -m jupyter nbconvert --to notebook --execute --inplace 04_chuan_bi_dac_trung.ipynb
 ```
-Nếu đồng ý thì merge `Tri/bo-sung-04` vào `cap-nhat-du-lieu-0512` (hoặc mở Pull Request trên GitHub).

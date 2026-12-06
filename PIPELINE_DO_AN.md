@@ -137,7 +137,7 @@ Từ ② + ③: chốt biến đầu vào, biến đổi (log), cách xử lý t
 | Bước | Việc | Kỹ thuật | Bài |
 |---|---|---|---|
 | 6.1 | Xây khung OOP, thử trên dữ liệu giả (làm trong lúc chờ dữ liệu sạch) | `src/mo_hinh_gia.py` | – |
-| 6.2 | ✅ Chuẩn bị đặc trưng (notebook 04): 28 đặc trưng theo góc nhìn người mua, nhóm bảo hành, cờ khuyết, bảng `data/data_model/lazada_tai_nghe_abt.csv` + từ điển. Bổ sung 06/12: kiểm tra giá trị đáng nghi (A.2), bảng chọn đặc trưng chỉ trên train, `has_rating` thay `has_reviews`, bảng R² độ vững, sai số theo nhóm (xem `GOP_Y_NOTEBOOK_04.md`) | `src/dac_trung.py` | Bài 01 (ABT), Bài 02 |
+| 6.2 | ✅ Chuẩn bị đặc trưng (notebook 04): 28 đặc trưng theo góc nhìn người mua, nhóm bảo hành, cờ khuyết, bảng `data/data_model/lazada_tai_nghe_abt.csv` + từ điển. Bổ sung 06/12: kiểm tra giá trị đáng nghi (A.2), bảng chọn đặc trưng chỉ trên train, `has_rating` thay `has_reviews`, bảng R² độ vững, sai số theo nhóm (xem `GOP_Y_NOTEBOOK_04.md`). Chạy không cần notebook: `python src/tao_abt.py` (có kiểm tra tự động trước khi ghi) | `src/dac_trung.py`, `src/tao_abt.py` | Bài 01 (ABT), Bài 02 |
 | 6.3 | ✅ Chia dữ liệu cố định: cột `tap` 80/20, phân tầng thương hiệu × đợt, `random_state = 42`. Thêm 06/12: cột `tap_shop` (shop ở test không có ở train) và `dt.cv_theo_shop` (CV theo shop lặp 10 lần) | `train_test_split`, `StratifiedGroupKFold` | Bài 05 |
 | 6.4 | Hồi quy mốc → 1 biến → đa biến → có tương tác | OLS, đọc hệ số | Bài 05 |
 | 6.5 | Đánh giá | R², MSE/RMSE, MAPE, distribution plot, cross-validation | Bài 05 |

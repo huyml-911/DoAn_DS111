@@ -12,9 +12,13 @@ Dùng chung cho notebook 04 (tạo bảng đặc trưng) và notebook 05 (mô h�
     chia_train_test(abt)   gán cột 'tap' = train/test, phân tầng theo nhóm thương hiệu × đợt thu thập
     chia_theo_shop(abt)    gán cột 'tap_shop' = train/test, shop ở test KHÔNG xuất hiện ở train (bổ sung 06/12)
     cv_theo_shop(...)      cross-validation theo shop, lặp nhiều cách chia shop vào các fold (bổ sung 06/12)
+    tao_abt(sach)          tập sạch → bảng đặc trưng hoàn chỉnh (tao_dac_trung → chia_train_test → chia_theo_shop, chọn cột COT_XUAT)
+    tao_tu_dien(abt)       từ điển đặc trưng; kiem_tra_abt(abt, sach) các kiểm tra tự động; ghi_abt(abt, thu_muc) ghi 2 file
     vif(X)                 hệ số phóng đại phương sai, tính bằng LinearRegression (không cần statsmodels)
     tao_bo_tien_xu_ly()    ColumnTransformer của sklearn: điền trung vị / nhóm phổ biến + chuẩn hóa + one-hot,
                            chỉ học trên tập train (đặt bên trong Pipeline)
+
+Chạy cả bước tạo bảng đặc trưng bằng một lệnh (ở thư mục gốc repo):  python src/tao_abt.py
 
 Quy ước: file đặc trưng GIỮ NaN. Việc điền khuyết chỉ làm trong Pipeline, học từ tập train
 (PIPELINE_DO_AN.md, mục 7, quy tắc 1).
@@ -181,3 +185,120 @@ def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None) -> ColumnTra
                               ("co", "passthrough", list(cot_co)),
                               ("phan_loai", pl, list(cot_phan_loai))],
                              verbose_feature_names_out=False)
+
+
+# =====================================================================================================
+# Tạo bảng đặc trưng (ABT) hoàn chỉnh: dùng chung cho script src/tao_abt.py và notebook 04 mục G
+# =====================================================================================================
+COT_PHU = ["brand_lazmall", "warranty_months"]          # tùy chọn / phụ, không nằm trong DAC_TRUNG
+COT_CHIA = ["tap", "tap_shop"]
+COT_XUAT = COT_THONG_TIN + [MUC_TIEU] + DAC_TRUNG + COT_PHU + COT_CHIA
+
+MO_TA = {
+    "item_id": "Mã sản phẩm Lazada", "name": "Tên sản phẩm", "seller_name": "Tên shop", "price": "Giá bán (VND)",
+    "dot_thu_thap": "Đợt thu thập (1: 13/11, 2: 19/11)", "price_outlier": "1 nếu giá ngoại lai (IQR trên log giá)",
+    "lazmall_inferred": "1 nếu is_lazmall được suy ra từ huy hiệu", "log_price": "MỤC TIÊU: log10(giá)",
+    "positive_seller_rating": "% đánh giá tích cực của shop", "ship_on_time_rate": "% giao đúng hạn",
+    "shop_age_years": "Số năm shop hoạt động", "bluetooth_version_num": "Phiên bản Bluetooth",
+    "battery_hours_clean": "Giờ pin (đã bỏ giá trị phi lý)", "discount_pct": "% giảm hiển thị",
+    "rating_score": "Điểm sao (trống khi chưa có đánh giá)", "log_sold": "log10(1 + lượt bán); 0 = bán 0",
+    "log_reviews": "log10(1 + số đánh giá)", "n_variants_capped": "Số biến thể (chặn trên)", "shipping_fee": "Phí vận chuyển (VND)",
+    "is_lazmall": "1 nếu shop LazMall", "kw_anc": "Tên có chống ồn chủ động", "kw_ai_dich": "Tên có AI dịch",
+    "kw_man_hinh_led": "Tên có màn hình/LED", "kw_chinh_hang": 'Tên tự ghi "chính hãng"',
+    "name_mentions_big_brand": "Không thương hiệu nhưng tên mượn tên hãng lớn",
+    "has_battery": "1 nếu có giờ pin", "has_shop_age": "1 nếu có tuổi shop", "has_bluetooth": "1 nếu có phiên bản Bluetooth",
+    "has_ship_rate": "1 nếu có % giao đúng hạn", "has_rating": "1 nếu có điểm sao (cờ khuyết của rating_score)",
+    "has_sold": "1 nếu có số liệu lượt bán",
+    "brand_group": "Nhóm thương hiệu", "product_group": "Loại tai nghe", "location_group": "Nơi gửi hàng",
+    "waterproof_group": "Thông tin chống nước", "warranty_group": "Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)",
+    "brand_lazmall": "Thương hiệu × LazMall (6 nhóm, cho công thức có tương tác)",
+    "warranty_months": "Số tháng bảo hành, 0 = không (cột phụ)",
+    "tap": "train / test (80/20, phân tầng thương hiệu × đợt, random_state = 42)",
+    "tap_shop": "train / test chia theo shop (shop ở test không có ở train), dùng để kiểm tra độ vững",
+}
+
+
+def tao_abt(sach: pd.DataFrame) -> pd.DataFrame:
+    """Tập sạch → bảng đặc trưng: tạo đặc trưng, gán cột tap và tap_shop, chọn cột xuất. Giữ NaN."""
+    abt = chia_theo_shop(chia_train_test(tao_dac_trung(sach)))
+    return abt[COT_XUAT].copy()
+
+
+def _vai_tro(c: str) -> str:
+    if c == MUC_TIEU:
+        return "mục tiêu"
+    if c in COT_SO:
+        return "đặc trưng – định lượng"
+    if c in COT_CO:
+        return "đặc trưng – cờ 0/1"
+    if c in COT_PHAN_LOAI:
+        return "đặc trưng – phân loại"
+    if c in COT_CHIA:
+        return "chia tập"
+    if c in COT_PHU:
+        return "tùy chọn / phụ"
+    return "thông tin"
+
+
+def _xu_ly(c: str) -> str:
+    if c in COT_SO:
+        return "trung vị + chuẩn hóa"
+    if c in COT_CO:
+        return "giữ nguyên"
+    if c in COT_PHAN_LOAI:
+        return "nhóm phổ biến + one-hot (tham chiếu: " + COT_PHAN_LOAI[c] + ")"
+    return ""
+
+
+def tao_tu_dien(abt: pd.DataFrame) -> pd.DataFrame:
+    """Từ điển đặc trưng: vai trò, mô tả, kiểu, % thiếu, cách xử lý trong Pipeline."""
+    return pd.DataFrame({
+        "cot": COT_XUAT,
+        "vai_tro": [_vai_tro(c) for c in COT_XUAT],
+        "mo_ta": [MO_TA[c] for c in COT_XUAT],
+        "kieu": [str(abt[c].dtype) for c in COT_XUAT],
+        "pct_thieu": [round(abt[c].isna().mean() * 100, 1) for c in COT_XUAT],
+        "xu_ly_trong_pipeline": [_xu_ly(c) for c in COT_XUAT],
+    })
+
+
+def kiem_tra_abt(abt: pd.DataFrame, sach: pd.DataFrame) -> list[str]:
+    """Các kiểm tra tự động cho bảng đặc trưng. Trả về danh sách lỗi (rỗng = đạt)."""
+    loi = []
+    def kt(dieu_kien: bool, mo_ta: str):
+        if not dieu_kien:
+            loi.append(mo_ta)
+    kt(list(abt.columns) == COT_XUAT, "cột không đúng thứ tự/danh sách COT_XUAT")
+    kt(len(abt) == len(sach), f"số dòng {len(abt)} khác tập sạch {len(sach)}")
+    kt(abt.item_id.is_unique, "item_id bị trùng")
+    kt(set(abt.item_id) == set(sach.item_id), "item_id không khớp tập sạch")
+    for c in ["original_price", "has_reviews", "has_discount", "is_authentic_guarantee"]:
+        kt(c not in abt.columns, f"có cột không được dùng: {c}")
+    kt(abt[MUC_TIEU].notna().all(), "biến mục tiêu có ô trống")
+    kt(np.allclose(abt[MUC_TIEU], np.log10(abt.price)), "log_price ≠ log10(price)")
+    kt(abt[COT_SO].isna().any().any(), "file đặc trưng không còn ô trống: có thể đã điền khuyết trước Pipeline (rò rỉ)")
+    for c in COT_CO:
+        kt(abt[c].isin([0, 1]).all(), f"cờ {c} có giá trị ngoài 0/1")
+    for c in COT_PHAN_LOAI:
+        kt(abt[c].notna().all(), f"biến phân loại {c} có ô trống")
+        kt(COT_PHAN_LOAI[c] in set(abt[c]), f"nhóm tham chiếu '{COT_PHAN_LOAI[c]}' không có trong {c}")
+    kt((abt.has_rating == abt.rating_score.notna()).all(), "has_rating không khớp rating_score")
+    for c in COT_CHIA:
+        kt(set(abt[c]) == {"train", "test"}, f"{c} không chỉ gồm train/test")
+        ty_le = (abt[c] == "test").mean()
+        kt(0.15 <= ty_le <= 0.25, f"{c}: tỉ lệ test {ty_le:.1%} ngoài khoảng 15–25%")
+    shop_test = set(abt.loc[abt.tap_shop == "test", "seller_name"])
+    shop_train = set(abt.loc[abt.tap_shop == "train", "seller_name"])
+    kt(not (shop_test & shop_train), "tap_shop: có shop vừa ở train vừa ở test")
+    return loi
+
+
+def ghi_abt(abt: pd.DataFrame, thu_muc) -> tuple:
+    """Ghi bảng đặc trưng và từ điển (utf-8-sig để Excel đọc được tiếng Việt). Trả về hai đường dẫn."""
+    import os
+    os.makedirs(thu_muc, exist_ok=True)
+    p_abt = os.path.join(thu_muc, "lazada_tai_nghe_abt.csv")
+    p_td = os.path.join(thu_muc, "tu_dien_dac_trung.csv")
+    abt.to_csv(p_abt, index=False, encoding="utf-8-sig")
+    tao_tu_dien(abt).to_csv(p_td, index=False, encoding="utf-8-sig")
+    return p_abt, p_td
