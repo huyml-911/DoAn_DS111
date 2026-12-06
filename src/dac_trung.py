@@ -10,6 +10,9 @@ Dùng chung cho notebook 04 (tạo bảng đặc trưng) và notebook 05 (mô h�
 
     tao_dac_trung(df)      thêm các cột đặc trưng mới vào tập sạch (không điền khuyết)
     chia_train_test(abt)   gán cột 'tap' = train/test, phân tầng theo nhóm thương hiệu × đợt thu thập
+    chia_theo_shop(abt)    gán cột 'tap_shop' = train/test, shop ở test KHÔNG xuất hiện ở train (bổ sung 06/12)
+    cv_theo_shop(...)      cross-validation theo shop, lặp nhiều cách chia shop vào các fold (bổ sung 06/12)
+    vif(X)                 hệ số phóng đại phương sai, tính bằng LinearRegression (không cần statsmodels)
     tao_bo_tien_xu_ly()    ColumnTransformer của sklearn: điền trung vị / nhóm phổ biến + chuẩn hóa + one-hot,
                            chỉ học trên tập train (đặt bên trong Pipeline)
 
@@ -22,7 +25,8 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import PredefinedSplit, StratifiedGroupKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -50,7 +54,9 @@ COT_CO = [
     "kw_anc", "kw_ai_dich", "kw_man_hinh_led", "kw_chinh_hang",
     "name_mentions_big_brand",
     # cờ khuyết: cho mô hình biết giá trị đã điền là giả
-    "has_battery", "has_shop_age", "has_bluetooth", "has_ship_rate", "has_reviews", "has_sold",
+    # has_rating thay has_reviews (06/12): 20 dòng có số đánh giá > 0 nhưng không có điểm sao, nên cờ khuyết
+    # của rating_score phải là rating_score.notna(); thông tin "có đánh giá" đã nằm trong log_reviews = 0.
+    "has_battery", "has_shop_age", "has_bluetooth", "has_ship_rate", "has_rating", "has_sold",
 ]
 # ---- Đặc trưng phân loại (one-hot, bỏ nhóm tham chiếu) ----
 COT_PHAN_LOAI = {
@@ -65,10 +71,14 @@ DAC_TRUNG = COT_SO + COT_CO + list(COT_PHAN_LOAI)
 # Cột giữ lại để nhận diện, phân tầng, kiểm tra độ vững (không đưa vào mô hình)
 COT_THONG_TIN = ["item_id", "name", "seller_name", "price", "dot_thu_thap", "price_outlier", "lazmall_inferred"]
 
+# Shop chiếm nhiều dòng nhất (278/1499 dòng, notebook 04 mục D): dùng để kiểm tra độ vững
+SHOP_LON = "Prime Supply_Play Life"
+
 # Biến cân nhắc nhưng không dùng, kèm lý do (in ra trong notebook 04)
 BIEN_LOAI = {
     "original_price": "giá = giá gốc × (1 − % giảm) → chứa luôn đáp án",
     "has_discount": "trùng thông tin với discount_pct = 0",
+    "has_reviews": "thay bằng has_rating: 20 dòng có số đánh giá nhưng không có điểm sao; 'có đánh giá hay không' đã nằm trong log_reviews = 0",
     "is_authentic_guarantee": "gần như trùng is_lazmall (khớp 99,2%) → đa cộng tuyến",
     "warranty_months": "quan hệ hình chữ U với giá → thay bằng warranty_group",
     "has_warranty": "không liên quan có ý nghĩa với giá (p = 0,25)",
@@ -95,6 +105,7 @@ def tao_dac_trung(df: pd.DataFrame) -> pd.DataFrame:
     # Cờ khuyết còn thiếu trong tập sạch
     d["has_bluetooth"] = d.bluetooth_version_num.notna().astype(int)
     d["has_ship_rate"] = d.ship_on_time_rate.notna().astype(int)
+    d["has_rating"] = d.rating_score.notna().astype(int)           # cờ khuyết đúng của rating_score
     # Tương tác thương hiệu × LazMall (ANOVA 2 yếu tố C.2): một biến phân loại 6 nhóm, dùng khi cần
     d["brand_lazmall"] = d.brand_group + " | " + d.is_lazmall.map({0: "Shop thường", 1: "LazMall"})
     return d
@@ -107,6 +118,54 @@ def chia_train_test(abt: pd.DataFrame, ty_le_test: float = TY_LE_TEST, random_st
     out = abt.copy()
     out["tap"] = np.where(out.index.isin(train_idx), "train", "test")
     return out
+
+
+def chia_theo_shop(abt: pd.DataFrame, ty_le_test: float = TY_LE_TEST, so_lan_thu: int = 100) -> pd.DataFrame:
+    """Gán cột 'tap_shop'. Cả shop vào cùng một tập: shop ở test chưa từng xuất hiện ở train.
+
+    Vì một shop chiếm 18,5% số dòng, một lần chia ngẫu nhiên theo shop có thể cho tập test quá nhỏ hoặc lệch
+    cơ cấu. Vì vậy thử StratifiedGroupKFold với random_state = 0..so_lan_thu−1, mỗi lần xét cả k fold, chọn fold
+    có (tỉ lệ dòng gần ty_le_test nhất) + (cơ cấu thương hiệu × đợt gần toàn bộ nhất).
+    Tiêu chí chọn KHÔNG dùng giá, nên không làm lộ biến mục tiêu. Kết quả cố định (tất định)."""
+    tang = (abt.brand_group + "_" + abt.dot_thu_thap.astype(str)).values
+    co_cau = pd.Series(tang).value_counts(normalize=True)
+    k = round(1 / ty_le_test)
+    tot, test_tot = np.inf, None
+    for rs in range(so_lan_thu):
+        for _, test_idx in StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=rs).split(abt, tang, groups=abt.seller_name):
+            lech = abs(len(test_idx) / len(abt) - ty_le_test) +                 (pd.Series(tang[test_idx]).value_counts(normalize=True).reindex(co_cau.index, fill_value=0) - co_cau).abs().sum()
+            if lech < tot:
+                tot, test_tot = lech, test_idx
+    out = abt.copy()
+    out["tap_shop"] = "train"
+    out.iloc[test_tot, out.columns.get_loc("tap_shop")] = "test"
+    return out
+
+
+def cv_theo_shop(mo_hinh, X: pd.DataFrame, y: pd.Series, shop: pd.Series, k: int = 5, so_lan: int = 10,
+                 scoring: str = "r2") -> np.ndarray:
+    """Cross-validation theo shop, lặp `so_lan` lần với các cách xếp shop vào k fold khác nhau.
+    Trả về điểm trung bình của từng lần lặp. Cách này không phụ thuộc phiên bản sklearn
+    (GroupKFold không xáo trộn nên kết quả đổi theo phiên bản: 0,546 và 0,564 trên hai máy)."""
+    shop = pd.Series(np.asarray(shop))
+    ds_shop = np.sort(shop.unique())
+    diem = []
+    for lan in range(so_lan):
+        fold = np.random.RandomState(lan).permutation(len(ds_shop)) % k
+        tach = PredefinedSplit(shop.map(dict(zip(ds_shop, fold))).values)
+        diem.append(cross_val_score(mo_hinh, X, y, cv=tach, scoring=scoring).mean())
+    return np.array(diem)
+
+
+def vif(X: pd.DataFrame) -> pd.Series:
+    """VIF_j = 1 / (1 − R²_j), R²_j là R² khi hồi quy cột j theo các cột còn lại (Bài 05)."""
+    X = pd.DataFrame(X)
+    ket_qua = {}
+    for c in X.columns:
+        khac = X.drop(columns=c)
+        r2 = LinearRegression().fit(khac, X[c]).score(khac, X[c])
+        ket_qua[c] = np.inf if r2 >= 1 else 1 / (1 - r2)
+    return pd.Series(ket_qua).sort_values(ascending=False)
 
 
 def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None) -> ColumnTransformer:

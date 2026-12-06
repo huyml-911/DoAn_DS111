@@ -1,7 +1,7 @@
 ﻿cot,vai_tro,mo_ta,kieu,pct_thieu,xu_ly_trong_pipeline
 item_id,thông tin,Mã sản phẩm Lazada,int64,0.0,
-name,thông tin,Tên sản phẩm,str,0.0,
-seller_name,thông tin,Tên shop,str,0.0,
+name,thông tin,Tên sản phẩm,object,0.0,
+seller_name,thông tin,Tên shop,object,0.0,
 price,thông tin,Giá bán (VND),int64,0.0,
 dot_thu_thap,thông tin,"Đợt thu thập (1: 13/11, 2: 19/11)",int64,0.0,
 price_outlier,thông tin,1 nếu giá ngoại lai (IQR trên log giá),int64,0.0,
@@ -28,13 +28,14 @@ has_battery,đặc trưng – cờ 0/1,1 nếu có giờ pin,int64,0.0,giữ ngu
 has_shop_age,đặc trưng – cờ 0/1,1 nếu có tuổi shop,int64,0.0,giữ nguyên
 has_bluetooth,đặc trưng – cờ 0/1,1 nếu có phiên bản Bluetooth,int64,0.0,giữ nguyên
 has_ship_rate,đặc trưng – cờ 0/1,1 nếu có % giao đúng hạn,int64,0.0,giữ nguyên
-has_reviews,đặc trưng – cờ 0/1,1 nếu có ít nhất 1 đánh giá (có điểm sao),int64,0.0,giữ nguyên
+has_rating,đặc trưng – cờ 0/1,1 nếu có điểm sao (cờ khuyết của rating_score),int64,0.0,giữ nguyên
 has_sold,đặc trưng – cờ 0/1,1 nếu có số liệu lượt bán,int64,0.0,giữ nguyên
-brand_group,đặc trưng – phân loại,Nhóm thương hiệu,str,0.0,nhóm phổ biến + one-hot (tham chiếu: Không thương hiệu)
-product_group,đặc trưng – phân loại,Loại tai nghe,str,0.0,nhóm phổ biến + one-hot (tham chiếu: Không dây (TWS))
-location_group,đặc trưng – phân loại,Nơi gửi hàng,str,0.0,nhóm phổ biến + one-hot (tham chiếu: Nước ngoài)
-waterproof_group,đặc trưng – phân loại,Thông tin chống nước,str,0.0,nhóm phổ biến + one-hot (tham chiếu: Không khai báo)
+brand_group,đặc trưng – phân loại,Nhóm thương hiệu,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không thương hiệu)
+product_group,đặc trưng – phân loại,Loại tai nghe,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không dây (TWS))
+location_group,đặc trưng – phân loại,Nơi gửi hàng,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Nước ngoài)
+waterproof_group,đặc trưng – phân loại,Thông tin chống nước,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không khai báo)
 warranty_group,đặc trưng – phân loại,"Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)",object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không bảo hành)
-brand_lazmall,tùy chọn / phụ,"Thương hiệu × LazMall (6 nhóm, cho công thức có tương tác)",str,0.0,
+brand_lazmall,tùy chọn / phụ,"Thương hiệu × LazMall (6 nhóm, cho công thức có tương tác)",object,0.0,
 warranty_months,tùy chọn / phụ,"Số tháng bảo hành, 0 = không (cột phụ)",float64,1.0,
-tap,chia tập,"train / test (80/20, phân tầng thương hiệu × đợt, random_state = 42)",str,0.0,
+tap,chia tập,"train / test (80/20, phân tầng thương hiệu × đợt, random_state = 42)",object,0.0,
+tap_shop,chia tập,"train / test chia theo shop (shop ở test không có ở train), dùng để kiểm tra độ vững",object,0.0,
