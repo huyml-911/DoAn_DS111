@@ -127,3 +127,17 @@ Theo dõi tiến độ: khung đen góc phải tab Lazada, tiêu đề tab, file
 - File đích riêng: `data/raw/lazada_tai_nghe_1500.csv` (sao chép từ file 444 dòng, thêm cột `search_query`; 444 dòng cũ ghi `tai nghe bluetooth`). File gốc `lazada_tai_nghe.csv` không bị sửa.
 - Sửa nhỏ `lazada_scraper.py`: (1) thêm cột `search_query` = từ khóa `--query`; (2) `append_row`/`rewrite_csv` giữ nguyên các cột đã có trong file (vd. `*_num` do `hoan_thien_du_lieu.py` thêm), chỉ bổ sung cột còn thiếu, thay vì cắt về `COLUMNS`.
 - Lần chạy 19/11 (log `logs/04_listing_1500_*.log`, chạy với `--captcha-wait 0` để không chờ giải): trang tìm kiếm hiện **captcha chọn hình (reCAPTCHA)** dạng hộp nổi ngay trên trang `catalog` (ảnh: `logs/04_listing_1500_captcha_19-11-2026.png`). URL không đổi và trang dài nên `is_captcha()` không nhận ra; script chỉ báo "Không đọc được sản phẩm". Đã dừng, không giải, không thử lại liên tục. Kết quả: 0 dòng mới.
+
+## 9. Sửa lỗi và đồng nhất bộ 1550 dòng (28–29/11/2026)
+
+**Vấn đề:** đợt 2 (1106 sản phẩm, 19/11) bị thiếu nhiều vì lấy danh sách từ **chữ trên thẻ sản phẩm** thay vì JSON như đợt 1. Lý do: ngày 19/11 cách lấy JSON bằng Python/Playwright bị Lazada hiện reCAPTCHA (mục 8), nên phiên làm việc chuyển sang đọc thẻ trong Chrome thật. Thẻ không có id, thương hiệu, LazMall, freeship, tồn kho; không hiện "Đã bán"/"(số đánh giá)" khi bằng 0. Ngoài ra 150 trang chi tiết bị timeout.
+
+**Các bước đã làm** (script `sua_loi_dot2.py`, chạy lại được, mọi giá trị suy ra ghi ở cột `ghi_chu_sua`):
+1. Sao lưu: `data/raw/details_dom/lazada_tai_nghe_1500_truoc_sua.csv` (trước sửa), `..._truoc_ghep_json.csv` (trước ghép JSON), `data_dictionary_lazada_444.csv` (từ điển cũ).
+2. Điền offline từ dữ liệu đã có: bảo hành từ mục "Đổi trả và Bảo hành"; số đánh giá từ trang chi tiết; lượt bán = 0 khi thẻ không hiện "Đã bán" **và** 0 đánh giá; LazMall suy từ cam kết "100% chính hãng" (đợt 1 trùng khớp 181/181); thương hiệu tìm trong tên / "No Brand" khi trang không khai.
+3. **Cào lại 149 dòng timeout** (28/11, Claude in Chrome, nhịp 8–15 s/sp, nghỉ 2–3 phút/40 sp, 0 captcha): lượt đầu lấy được 72, thử lại 77 dòng lấy thêm 44 → còn 33 timeout.
+4. **Lấy lại danh sách đợt 2 bằng đúng nguồn đợt 1** (29/11): JSON `catalog/?ajax=true` cho 110 trang tìm kiếm của 5 từ khóa, gọi trong tab Lazada của Chrome thật, nghỉ 5–10 s/trang, 0 captcha → khớp **788/1106** sản phẩm đợt 2 (sản phẩm còn lại đã đổi vị trí trên tìm kiếm sau 10 ngày). Với các dòng khớp: id, thương hiệu, LazMall, freeship, tồn kho, điểm sao lấy theo JSON; giá/giảm/lượt bán/số đánh giá giữ ảnh chụp 19/11 (cùng thời điểm trang chi tiết). Kiểm chứng: LazMall suy ra ở bước 2 trùng JSON 579/584 (99,1%). File: `details_dom/lz1500_json_danhsach_2911*.json`.
+5. **Đồng nhất 2 đợt:** thời gian thu thập cùng múi giờ VN, số nguyên bỏ ".0", điểm sao 1 chữ số lẻ, nhóm nơi gửi `location_nhom`, thống nhất viết hoa thương hiệu; thêm cột `dot_thu_thap`, `co_chi_tiet`, `la_tai_nghe` (cả 1550 đều là tai nghe), `danh_muc_sai` (37 dòng shop chọn sai danh mục), `trung_lap` (13 dòng trùng tên + shop).
+6. Từ điển dữ liệu `data/raw/data_dictionary_lazada.csv` viết lại cho bộ 1550: mô tả, nguồn, kiểu, % thiếu theo từng đợt, cột có/không dùng phân tích.
+
+**Kết quả:** 1550 dòng × 80 cột; 1513 dòng có chi tiết; **1500 dòng là tai nghe, có chi tiết, không trùng** → đề xuất làm bộ phân tích chính thức (lọc `la_tai_nghe=1 & co_chi_tiet=1 & trung_lap=0`).

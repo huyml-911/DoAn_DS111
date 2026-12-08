@@ -23,7 +23,8 @@ CAN_CO = {
     "notebooks/01_lam_sach_du_lieu.ipynb": "GĐ2–3 làm sạch",
     "notebooks/02_eda.ipynb": "GĐ4 EDA",
     "notebooks/03_tuong_quan_anova.ipynb": "GĐ5 tương quan + ANOVA",
-    "notebooks/04_du_doan_gia.ipynb": "GĐ6 dự đoán giá",
+    "notebooks/04_chuan_bi_dac_trung.ipynb": "GĐ6a chuẩn bị đặc trưng",
+    "notebooks/05_mo_hinh.ipynb": "GĐ6b mô hình dự đoán giá",
     "dashboard/*.pbix": "GĐ7 dashboard",
     "bao_cao/*": "GĐ8 báo cáo + slide",
 }

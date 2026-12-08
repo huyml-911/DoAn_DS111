@@ -1,0 +1,139 @@
+{
+  "loai_mo_hinh": "OLS",
+  "cong_thuc": {
+    "ten": "M2_day_du",
+    "phien_ban": 1,
+    "mo_ta": "Đầy đủ các biến đặc điểm sản phẩm/shop",
+    "nguoi_tao": "TV2 (demo)",
+    "ngay_tao": "2026-11-26",
+    "bien_muc_tieu": "price",
+    "bien_doi_muc_tieu": "log",
+    "danh_sach_bien": [
+      {
+        "ten": "brand_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không thương hiệu",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nhóm thương hiệu"
+      },
+      {
+        "ten": "product_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không dây (TWS)",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Loại tai nghe"
+      },
+      {
+        "ten": "is_lazmall",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Shop LazMall (0/1)"
+      },
+      {
+        "ten": "location_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "TP.HCM",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Nơi gửi hàng"
+      },
+      {
+        "ten": "waterproof_group",
+        "loai": "phan_loai",
+        "bien_doi": "onehot",
+        "muc_tham_chieu": "Không khai báo",
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "Khai báo chống nước"
+      },
+      {
+        "ten": "bluetooth_version_num",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Phiên bản Bluetooth (thiếu → trung vị)"
+      },
+      {
+        "ten": "n_variants_capped",
+        "loai": "so",
+        "bien_doi": "log1p",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Số biến thể (log)"
+      }
+    ],
+    "tuong_tac": [],
+    "cong_thuc": "np.log(price) ~ C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + is_lazmall + C(location_group, Treatment('TP.HCM')) + C(waterproof_group, Treatment('Không khai báo')) + bluetooth_version_num + np.log1p(n_variants_capped)"
+  },
+  "phuong_trinh": "np.log(price) = 11.387 + 1.546·[C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]] − 0.270·[C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]] − 0.027·[C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]] − 0.417·[C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]] + 0.148·[C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]] − 0.585·[C(location_group, Treatment('TP.HCM'))[T.Hà Nội]] − 0.310·[C(location_group, Treatment('TP.HCM'))[T.Nước ngoài]] − 0.589·[C(location_group, Treatment('TP.HCM'))[T.Tỉnh khác]] − 0.056·[C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]] + 0.164·[C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]] + 0.468·[is_lazmall] + 0.106·[bluetooth_version_num] − 0.138·[np.log1p(n_variants_capped)]",
+  "he_so": {
+    "Intercept": 11.387010720408192,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]": 1.5455008110574953,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]": -0.2704797538750986,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]": -0.02702595096671577,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]": -0.4167359000975954,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]": 0.14765328811082745,
+    "C(location_group, Treatment('TP.HCM'))[T.Hà Nội]": -0.5850073388265987,
+    "C(location_group, Treatment('TP.HCM'))[T.Nước ngoài]": -0.309889226611649,
+    "C(location_group, Treatment('TP.HCM'))[T.Tỉnh khác]": -0.5888901043621625,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]": -0.055978124197033644,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]": 0.16449019420677546,
+    "is_lazmall": 0.4676994102486952,
+    "bluetooth_version_num": 0.10598546572171323,
+    "np.log1p(n_variants_capped)": -0.13761013815424694
+  },
+  "p_value": {
+    "Intercept": 8.339094900180703e-49,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]": 1.4090351279540942e-18,
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]": 0.0985052748784048,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]": 0.8525358318604276,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]": 0.02031024960661497,
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]": 0.1946155932397165,
+    "C(location_group, Treatment('TP.HCM'))[T.Hà Nội]": 7.241326013146894e-10,
+    "C(location_group, Treatment('TP.HCM'))[T.Nước ngoài]": 0.0037653892255379907,
+    "C(location_group, Treatment('TP.HCM'))[T.Tỉnh khác]": 9.679577565212467e-06,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]": 0.46103335623431374,
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]": 0.17308585735468046,
+    "is_lazmall": 0.003596825904717923,
+    "bluetooth_version_num": 0.4232045673417227,
+    "np.log1p(n_variants_capped)": 0.048943887064219635
+  },
+  "ten_cot_thiet_ke": [
+    "Intercept",
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu lớn]",
+    "C(brand_group, Treatment('Không thương hiệu'))[T.Thương hiệu nhỏ]",
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Chụp tai]",
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Hở tai / một bên]",
+    "C(product_group, Treatment('Không dây (TWS)'))[T.Nhét tai]",
+    "C(location_group, Treatment('TP.HCM'))[T.Hà Nội]",
+    "C(location_group, Treatment('TP.HCM'))[T.Nước ngoài]",
+    "C(location_group, Treatment('TP.HCM'))[T.Tỉnh khác]",
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có (không rõ cấp)]",
+    "C(waterproof_group, Treatment('Không khai báo'))[T.Có mã IP]",
+    "is_lazmall",
+    "bluetooth_version_num",
+    "np.log1p(n_variants_capped)"
+  ],
+  "trung_vi_dien_thieu": {
+    "bluetooth_version_num": 5.3,
+    "n_variants_capped": 3.0
+  },
+  "danh_gia": {
+    "r2_gia": 0.2572863485742076,
+    "rmse": 984821.4758507613,
+    "mae": 303667.9458415262,
+    "mape": 54.79898561063262,
+    "r2_log": 0.6605165066207388,
+    "so_dong_test": 129,
+    "so_dong_train": 431,
+    "r2_train_log": 0.5903372427317547,
+    "r2_hieu_chinh_train": 0.5775659817137998
+  },
+  "kich_ban": "KB-M5 (demo)",
+  "nguoi_chay": "TV2 (demo)",
+  "ngay_huan_luyen": "2026-11-26 20:17"
+}
