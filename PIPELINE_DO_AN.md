@@ -205,7 +205,7 @@ Thứ tự bắt buộc: mỗi mốc chỉ bắt đầu khi mốc trước đạ
 | M2 | Làm sạch + chất lượng (GĐ2–3) | notebook 01 chạy hết, 16 kiểm tra tự động đạt | ✅ 05/12 | |
 | M3 | EDA (GĐ4) | notebook 02 chạy hết, mọi nhận xét có số từ output, có kiểm tra độ vững | ✅ 05/12 | |
 | M4 | Kiểm định (GĐ5) | notebook 03 làm lại trên tập mới: 3 hệ số tương quan + p-value, ANOVA 1 yếu tố (+Tukey), ANOVA 2 yếu tố | ✅ 05/12 | |
-| M5 | Dự đoán giá (GĐ6) | notebook 05: hồi quy đơn/đa biến/đa thức, điền trung vị học từ train, CV 5-fold (ngẫu nhiên + theo shop), R²/sai số trên test | ✅ | |
+| M5 | Dự đoán giá (GĐ6) | notebook 05: hồi quy đơn/đa biến/đa thức, điền trung vị học từ train, CV 5-fold (ngẫu nhiên + theo shop), R²/sai số trên test; notebook 06 so sánh 3 kiểu mô hình | ✅ 06/12 (notebook 06: 09/12) | |
 | M6 | Dashboard (GĐ7) | file .pbix 2 trang + đoạn giải thích kỹ thuật thiết kế | ⬜ | |
 | M7 | Báo cáo + slide (GĐ8) | báo cáo 10 mục, khuyến nghị, hạn chế; số liệu khớp notebook | ⬜ | |
 | M8 | Ôn vấn đáp | tự trả lời được danh sách câu hỏi ở GĐ8 | ⬜ | |
