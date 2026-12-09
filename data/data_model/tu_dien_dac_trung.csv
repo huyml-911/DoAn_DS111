@@ -1,0 +1,41 @@
+﻿cot,vai_tro,mo_ta,kieu,pct_thieu,xu_ly_trong_pipeline
+item_id,thông tin,Mã sản phẩm Lazada,int64,0.0,
+name,thông tin,Tên sản phẩm,object,0.0,
+seller_name,thông tin,Tên shop,object,0.0,
+price,thông tin,Giá bán (VND),int64,0.0,
+dot_thu_thap,thông tin,"Đợt thu thập (1: 13/11, 2: 19/11)",int64,0.0,
+price_outlier,thông tin,1 nếu giá ngoại lai (IQR trên log giá),int64,0.0,
+lazmall_inferred,thông tin,1 nếu is_lazmall được suy ra từ huy hiệu,int64,0.0,
+log_price,mục tiêu,MỤC TIÊU: log10(giá),float64,0.0,
+positive_seller_rating,đặc trưng – định lượng,% đánh giá tích cực của shop,float64,1.4,trung vị + chuẩn hóa
+ship_on_time_rate,đặc trưng – định lượng,% giao đúng hạn,float64,13.1,trung vị + chuẩn hóa
+shop_age_years,đặc trưng – định lượng,Số năm shop hoạt động,float64,53.4,trung vị + chuẩn hóa
+bluetooth_version_num,đặc trưng – định lượng,Phiên bản Bluetooth,float64,24.4,trung vị + chuẩn hóa
+battery_hours_clean,đặc trưng – định lượng,Giờ pin (đã bỏ giá trị phi lý),float64,70.8,trung vị + chuẩn hóa
+discount_pct,đặc trưng – định lượng,% giảm hiển thị,float64,0.0,trung vị + chuẩn hóa
+rating_score,đặc trưng – định lượng,Điểm sao (trống khi chưa có đánh giá),float64,34.2,trung vị + chuẩn hóa
+log_sold,đặc trưng – định lượng,log10(1 + lượt bán); 0 = bán 0,float64,7.7,trung vị + chuẩn hóa
+log_reviews,đặc trưng – định lượng,log10(1 + số đánh giá),float64,0.0,trung vị + chuẩn hóa
+n_variants_capped,đặc trưng – định lượng,Số biến thể (chặn trên),int64,0.0,trung vị + chuẩn hóa
+shipping_fee,đặc trưng – định lượng,Phí vận chuyển (VND),float64,7.2,trung vị + chuẩn hóa
+is_lazmall,đặc trưng – cờ 0/1,1 nếu shop LazMall,int64,0.0,giữ nguyên
+kw_anc,đặc trưng – cờ 0/1,Tên có chống ồn chủ động,int64,0.0,giữ nguyên
+kw_ai_dich,đặc trưng – cờ 0/1,Tên có AI dịch,int64,0.0,giữ nguyên
+kw_man_hinh_led,đặc trưng – cờ 0/1,Tên có màn hình/LED,int64,0.0,giữ nguyên
+kw_chinh_hang,đặc trưng – cờ 0/1,"Tên tự ghi ""chính hãng""",int64,0.0,giữ nguyên
+name_mentions_big_brand,đặc trưng – cờ 0/1,Không thương hiệu nhưng tên mượn tên hãng lớn,int64,0.0,giữ nguyên
+has_battery,đặc trưng – cờ 0/1,1 nếu có giờ pin,int64,0.0,giữ nguyên
+has_shop_age,đặc trưng – cờ 0/1,1 nếu có tuổi shop,int64,0.0,giữ nguyên
+has_bluetooth,đặc trưng – cờ 0/1,1 nếu có phiên bản Bluetooth,int64,0.0,giữ nguyên
+has_ship_rate,đặc trưng – cờ 0/1,1 nếu có % giao đúng hạn,int64,0.0,giữ nguyên
+has_rating,đặc trưng – cờ 0/1,1 nếu có điểm sao (cờ khuyết của rating_score),int64,0.0,giữ nguyên
+has_sold,đặc trưng – cờ 0/1,1 nếu có số liệu lượt bán,int64,0.0,giữ nguyên
+brand_group,đặc trưng – phân loại,Nhóm thương hiệu,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không thương hiệu)
+product_group,đặc trưng – phân loại,Loại tai nghe,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không dây (TWS))
+location_group,đặc trưng – phân loại,Nơi gửi hàng,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Nước ngoài)
+waterproof_group,đặc trưng – phân loại,Thông tin chống nước,object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không khai báo)
+warranty_group,đặc trưng – phân loại,"Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)",object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không bảo hành)
+brand_lazmall,tùy chọn / phụ,"Thương hiệu × LazMall (6 nhóm, cho công thức có tương tác)",object,0.0,
+warranty_months,tùy chọn / phụ,"Số tháng bảo hành, 0 = không (cột phụ)",float64,1.0,
+tap,chia tập,"train / test (80/20, phân tầng thương hiệu × đợt, random_state = 42)",object,0.0,
+tap_shop,chia tập,"train / test chia theo shop (shop ở test không có ở train), dùng để kiểm tra độ vững",object,0.0,
