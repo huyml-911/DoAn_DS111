@@ -19,6 +19,7 @@ Mỗi kịch bản viết theo khung: **Câu hỏi → Biến dùng → Kỹ thu
 | KB-E8 | EDA: giá phụ thuộc vào gì (chuẩn bị biến cho mô hình) | notebook 02 | TV2 | ⬜ |
 | KB-K1 → K5 | Tương quan 3 hệ số, ANOVA 1 và 2 yếu tố, Tukey (mục 4) | notebook 03 | TV1 | ✅ 05/12 |
 | KB-M0 → M5 | Mô hình: mốc → cơ sở → đầy đủ → tương tác → hộp đen kiểm chứng → chọn cuối (mục 5) | `src/mo_hinh_gia.py`, notebook 05 | TV2 | ✅ |
+| KB-M6 | So sánh 3 kiểu mô hình: hồi quy, cây quyết định, Gradient Boosting (cùng biến, chọn tham số bằng CV theo shop) | notebook 06 | TV2 | ✅ |
 | KB-D1 → D2 | Dashboard 2 trang (mục 6) | `dashboard/` | TV3 | ⬜ |
 
 ---

@@ -145,6 +145,7 @@ Từ ② + ③: chốt biến đầu vào, biến đổi (log), cách xử lý t
 | 6.7 | ✅ Huấn luyện lại trên 1499 dòng, lưu `models/ols_M2c_gon_chan_ship_v1.json`, tải lại khớp | "khi đánh giá xong dùng lại tất cả dữ liệu" | Bài 05 |
 | 6.8 | ✅ Giá dự đoán ngoài mẫu (5-fold) cho cả 1499 tin, nhãn đắt/rẻ (tỉ số ≥ 2 / ≤ 0,5) → `data/clean/ket_qua_du_doan.csv` = **bàn giao ④** | hàm dự đoán từ mô hình đã lưu | Bài 05 |
 | 6.9 | ✅ Xử lý khuyết: trung vị học từ phần train của từng lần huấn luyện / từng fold (`BienSo(xu_ly_thieu='trung_vi')`), kèm cờ `has_*` (xem mục 7) | Bài 02, Bài 05 |
+| 6.10 | ✅ So sánh 3 kiểu mô hình (notebook 06, 09/12) trên cùng 19 biến M2c: hồi quy tuyến tính (CV theo shop 0,575), cây quyết định độ sâu 5 (0,410), Gradient Boosting 100 cây (0,587). Boosting hơn chưa tới ngưỡng 0,03 → giữ hồi quy làm mô hình chính | `DecisionTreeRegressor`, `GradientBoostingRegressor`, permutation importance | Bài 05 |
 | 6.10 | Cập nhật mô hình khi có dữ liệu mới | So sánh bộ 444 dòng và bộ mở rộng; cào lại định kỳ rồi huấn luyện lại | Bài 05 mục 5 |
 
 Đầu ra: `src/dac_trung.py`, `notebooks/04_chuan_bi_dac_trung.ipynb`, `data/data_model/`, `src/mo_hinh_gia.py`, `notebooks/05_mo_hinh.ipynb`, `models/` (kho công thức, bảng thí nghiệm, mô hình), **bàn giao ④** `data/clean/ket_qua_du_doan.csv`.
