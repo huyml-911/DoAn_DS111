@@ -176,12 +176,16 @@ def vif(X: pd.DataFrame) -> pd.Series:
     return pd.Series(ket_qua).sort_values(ascending=False)
 
 
-def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None) -> ColumnTransformer:
-    """Bộ tiền xử lý đặt trong Pipeline: mọi thống kê (trung vị, trung bình, độ lệch chuẩn, các nhóm) học từ train."""
+def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None, chuan_hoa: bool = True) -> ColumnTransformer:
+    """Bộ tiền xử lý đặt trong Pipeline: mọi thống kê (trung vị, trung bình, độ lệch chuẩn, các nhóm) học từ train.
+    chuan_hoa = False dùng cho mô hình cây (giữ đơn vị gốc để đọc ngưỡng phân nhánh)."""
     cot_so = COT_SO if cot_so is None else cot_so
     cot_co = COT_CO if cot_co is None else cot_co
     cot_phan_loai = COT_PHAN_LOAI if cot_phan_loai is None else cot_phan_loai
-    so = Pipeline([("dien", SimpleImputer(strategy="median")), ("chuan_hoa", StandardScaler())])
+    buoc_so = [("dien", SimpleImputer(strategy="median"))]
+    if chuan_hoa:
+        buoc_so.append(("chuan_hoa", StandardScaler()))
+    so = Pipeline(buoc_so)
     pl = Pipeline([("dien", SimpleImputer(strategy="most_frequent")),
                    ("onehot", OneHotEncoder(drop=[cot_phan_loai[c] for c in cot_phan_loai],
                                             handle_unknown="ignore", sparse_output=False))])
