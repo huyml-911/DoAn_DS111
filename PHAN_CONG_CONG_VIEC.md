@@ -1,20 +1,22 @@
 # Phân công công việc – Đồ án DS111 (3 thành viên)
 
-Cập nhật: 26/11/2026. Đi kèm `PIPELINE_DO_AN.md` (giai đoạn GĐ0 → GĐ8) và `KICH_BAN_PHAN_TICH.md` (kịch bản có mã).
+Cập nhật: 26/11/2026 (phân công); bảng trạng thái cập nhật **09/12/2026**. Đi kèm `PIPELINE_DO_AN.md` (giai đoạn GĐ0 → GĐ8), `KICH_BAN_PHAN_TICH.md` (kịch bản có mã) và `TIEN_DO.md` (nhật ký theo ngày).
 
-## 1. Điểm xuất phát: mới chỉ có dữ liệu
+## 1. Trạng thái hiện tại (09/12/2026)
 
 | GĐ | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | Thu thập dữ liệu | ✅ `data/raw/lazada_tai_nghe_1500.csv` (1550 dòng × 73 cột), code cào + minh chứng trong `scraper/` |
-| 0 | Đặt vấn đề | ⬜ chưa làm |
-| 2 | Hiểu dữ liệu, đánh giá chất lượng | ⬜ chưa làm |
-| 3 | Làm sạch, tạo đặc trưng | ⬜ chưa làm |
-| 4 | EDA | ⬜ chưa làm |
-| 5 | Tương quan + ANOVA | ⬜ chưa làm |
-| 6 | Mô hình dự đoán giá | ⬜ chưa làm |
-| 7 | Dashboard | ⬜ chưa làm |
+| 0 | Đặt vấn đề | ⬜ chưa làm (đã chốt góc nhìn người mua 05/12, chưa viết thành mục báo cáo) |
+| 1 | Thu thập dữ liệu | ✅ `data/raw/lazada_tai_nghe_1500.csv` (1550 dòng), code cào + minh chứng trong `scraper/` |
+| 2 | Hiểu dữ liệu, đánh giá chất lượng | ✅ notebook 01 (05/12) |
+| 3 | Làm sạch, tạo đặc trưng | ✅ notebook 01 → tập sạch 1499 dòng (05/12); notebook 04 + `src/tao_abt.py` → bảng ABT (05–06/12) |
+| 4 | EDA | ✅ notebook 02 (05/12) |
+| 5 | Tương quan + ANOVA | ✅ notebook 03 (05/12) |
+| 6 | Mô hình dự đoán giá | ✅ notebook 05: OLS M2c, bàn giao ④ (06/12); notebook 06: so sánh hồi quy / cây quyết định / Gradient Boosting (09/12) |
+| 7 | Dashboard | ⬜ chưa làm (đầu vào sẵn: `data/clean/ket_qua_du_doan.csv`) |
 | 8 | Báo cáo, slide, vấn đáp | ⬜ chưa làm |
+
+Việc chờ nhóm quyết: tin Kinera 77,2 triệu (giữ / bỏ) và 18 nhãn loại tai nghe nghi nhầm (notebook 04 mục A.2).
 
 Yêu cầu của thầy cho phần mô hình (`NOTE DATASET.txt`): thuật toán truyền thống **giải thích được**; **hộp đen để kiểm chứng**; mô hình **dựa trên biến**, quản lý được công thức/mẫu/biến; **linh hoạt theo số biến**; **lưu công thức** (serialize); **lập trình hướng đối tượng**; có **kịch bản** EDA, mô hình… để thấy rõ nhóm đã làm gì.
 

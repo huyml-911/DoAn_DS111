@@ -25,8 +25,9 @@ CAN_CO = {
     "notebooks/03_tuong_quan_anova.ipynb": "GĐ5 tương quan + ANOVA",
     "notebooks/04_chuan_bi_dac_trung.ipynb": "GĐ6a chuẩn bị đặc trưng",
     "notebooks/05_mo_hinh.ipynb": "GĐ6b mô hình dự đoán giá",
+    "notebooks/06_so_sanh_mo_hinh.ipynb": "GĐ6c so sánh 3 kiểu mô hình",
     "dashboard/*.pbix": "GĐ7 dashboard",
-    "bao_cao/*": "GĐ8 báo cáo + slide",
+    "bao_cao/*.*": "GĐ8 báo cáo + slide",   # chỉ tính file ở gốc bao_cao/, không tính thư mục hinh/
 }
 
 
