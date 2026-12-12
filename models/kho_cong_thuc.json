@@ -4,7 +4,7 @@
     "phien_ban": 1,
     "mo_ta": "Mốc: chỉ hệ số chặn",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [],
@@ -16,7 +16,7 @@
     "phien_ban": 1,
     "mo_ta": "Cơ sở: nhóm thương hiệu",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -37,7 +37,7 @@
     "phien_ban": 1,
     "mo_ta": "Đầy đủ: 28 đặc trưng của notebook 04",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -274,7 +274,7 @@
     "phien_ban": 1,
     "mo_ta": "M2 + tương tác thương hiệu × LazMall",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -516,7 +516,7 @@
     "phien_ban": 1,
     "mo_ta": "M2 bỏ 9 biến có p ≥ 0,05 (F-test HC3 trên train)",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -681,7 +681,7 @@
     "phien_ban": 1,
     "mo_ta": "M2b + LazMall + tương tác thương hiệu × LazMall",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -859,7 +859,7 @@
     "phien_ban": 1,
     "mo_ta": "M2b + bình phương căn giữa (% shop tích cực, % giảm)",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -1040,7 +1040,7 @@
     "phien_ban": 1,
     "mo_ta": "M2b với phí vận chuyển chặn trên ở 100 nghìn",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [

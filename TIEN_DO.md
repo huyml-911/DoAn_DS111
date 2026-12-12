@@ -5,6 +5,14 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 13/12/2026 – Phân công GĐ7–GĐ8, chuẩn bị dữ liệu dashboard Power BI (Trí Đào + Claude)
+- Phân công 3 người (Trí Đào: dashboard; Huy Lê: báo cáo mục 1, 2, 4 + gộp slide; Trí Phan: mục 3, 5, 6 + khuyến nghị + hỏi–đáp), mỗi người khoảng 10–11 giờ. Ghi ở `CHECKLIST.md` (39 việc, có ô tick) và `PHAN_CONG_CONG_VIEC.md` mục 1b.
+- `tools/kiem_tra_tien_do.py` mục 4 đọc `CHECKLIST.md`: đếm việc xong, cảnh báo `!!` khi đã tick mà thiếu file bằng chứng.
+- Notebook 01, 03: thêm `luu_bang` ghi 7 bảng ra `bao_cao/bang/` (nhật ký làm sạch, điểm chất lượng, từ điển tập sạch, tương quan 3 hệ số, 10 ANOVA, độ vững). Chạy lại 01 → 06: 0 ô lỗi, tập sạch và ABT không đổi; output 02–06 không đổi. Notebook 01 giữ output cũ, chỉ thêm code, vì bản commit được chạy bằng pandas 3 còn `requirements.txt` ghim 2.3.2 (khác kiểu cột `str`/`object`, thứ tự vài dòng bằng nhau; dữ liệu ra giống hệt).
+- `src/xuat_power_bi.py`: Star Schema (Fact 1499 dòng, 8 Dim, 4 bảng Ref), tự kiểm tra khóa, theme màu trùng hình Python, bảng đối chiếu 72 số (`dashboard/doi_chieu_so_lieu.csv`; ví dụ toàn bộ: giá trung vị 223.439, 177 tin đắt hơn hẳn, 155 rẻ hơn hẳn, 44,1% đạt 5 sao).
+- `dashboard/THIET_KE_DASHBOARD.md`: hướng dẫn dựng 3 trang từng bước, DAX, cách đối chiếu, câu trả lời "thiết kế theo kỹ thuật nào".
+- Còn lại: Trí Đào dựng `.pbix` (K1–K5); workbook (L2); nội dung báo cáo theo phân công.
+
 ## 11/12/2026 – README, xuất hình cho báo cáo, sửa mô tả scraper (Trí)
 - Làm các việc #1, #2, #3, #5 trong kế hoạch ở `docs/so_sanh_voi_repo_tham_khao.md` (bản so sánh với repo tham khảo cùng môn, chép vào `docs/`).
 - `README.md` (mới): đề tài theo góc nhìn người mua, dữ liệu (raw 1550 × 80, sạch 1499 × 66), bảng **câu hỏi Q1–Q9 → chỉ số → notebook/mục → câu trả lời có số**, bảng kết quả chính (η² thương hiệu với giá 0,342; OLS M2c R² test 0,551 / shop mới 0,523), cách chạy, cấu trúc thư mục, phân công (để trống họ tên cho nhóm điền).

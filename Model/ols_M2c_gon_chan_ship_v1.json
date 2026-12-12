@@ -5,7 +5,7 @@
     "phien_ban": 1,
     "mo_ta": "M2b với phí vận chuyển chặn trên ở 100 nghìn",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-12",
+    "ngay_tao": "2026-12-13",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -309,5 +309,5 @@
   },
   "kich_ban": "KB-M5",
   "nguoi_chay": "nhóm DS111",
-  "ngay_huan_luyen": "2026-12-12 20:57"
+  "ngay_huan_luyen": "2026-12-13 01:49"
 }

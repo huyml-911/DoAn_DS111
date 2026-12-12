@@ -20,6 +20,18 @@ Việc chờ nhóm quyết: tin Kinera 77,2 triệu (giữ / bỏ) và 18 nhãn 
 
 Yêu cầu của thầy cho phần mô hình (`NOTE DATASET.txt`): thuật toán truyền thống **giải thích được**; **hộp đen để kiểm chứng**; mô hình **dựa trên biến**, quản lý được công thức/mẫu/biến; **linh hoạt theo số biến**; **lưu công thức** (serialize); **lập trình hướng đối tượng**; có **kịch bản** EDA, mô hình… để thấy rõ nhóm đã làm gì.
 
+## 1b. Phân công GĐ7–GĐ8 (chốt 13/12/2026)
+
+Nhóm: **Trí Đào**, **Trí Phan**, **Huy Lê**. Bảng chi tiết từng việc, người làm và ô tick: **`CHECKLIST.md`**. Tiến độ tự động: `python tools/kiem_tra_tien_do.py` (mục 4).
+
+| Người | Việc chính còn lại |
+|---|---|
+| Trí Đào | Dashboard Power BI 3 trang (hướng dẫn: `dashboard/THIET_KE_DASHBOARD.md`), báo cáo mục 5.4, kịch bản demo, gom thông tin nhóm, xuất PDF, merge |
+| Huy Lê | Báo cáo mục 1, 2, 4; hình quy trình; rà workbook phần dữ liệu; gộp slide; kiểm tra tên file nộp |
+| Trí Phan | Báo cáo mục 3, 5.1–5.3, 6; khuyến nghị cho người mua; rà workbook phần mô hình; gộp bộ hỏi–đáp |
+
+Bảng TV1/TV2/TV3 bên dưới là phân công giai đoạn đầu (26/11), giữ lại để tham khảo.
+
 ## 2. Phân công
 
 Nguyên tắc: mỗi người **sở hữu riêng** notebook/file của mình (tránh xung đột git), nhưng **ai cũng phải hiểu toàn bộ** vì thầy vấn đáp từng người. Mỗi người tự ghi kịch bản mình làm (mã KB-…, trạng thái) vào bảng "Danh mục kịch bản" trong `KICH_BAN_PHAN_TICH.md`.
