@@ -69,7 +69,7 @@ Có thể thay notebook 04 bằng một lệnh tạo bảng đặc trưng (chạ
 python src/tao_abt.py
 ```
 
-Kiểm tra tự động tình trạng notebook và dữ liệu: `python tools/kiem_tra_tien_do.py`.
+Kiểm tra tự động tình trạng notebook, dữ liệu và checklist nộp bài: `python tools/kiem_tra_tien_do.py`. Việc còn lại trước khi nộp: `CHECKLIST.md`.
 
 ## 6. Cấu trúc thư mục
 

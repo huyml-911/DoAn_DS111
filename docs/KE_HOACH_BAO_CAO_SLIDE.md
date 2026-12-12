@@ -85,6 +85,8 @@ Có thể thêm một script nhỏ `src/du_doan_mot_tin.py` (nhập thông số 
 
 ## 6. Danh sách việc còn lại
 
+> **Theo dõi tiến độ:** tick từng việc ở `CHECKLIST.md` (thư mục gốc repo). Chạy `python tools/kiem_tra_tien_do.py`, mục 4 sẽ in số việc đã xong và cảnh báo khi ô đã tick mà chưa có file.
+
 | # | Việc | Ai | Ước lượng | Phụ thuộc |
 |---|---|---|---|---|
 | A | Nhóm gửi: **số nhóm, họ tên, MSSV, ngành** từng người, **hạn nộp**, ai dựng file Power BI, giữ hay bỏ tin Kinera 77,2 triệu | cả nhóm | – | chặn bìa, phụ lục |
