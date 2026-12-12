@@ -44,6 +44,9 @@ def kiem_notebook(p):
     return len(code), chua_chay, loi
 
 
+NAM_HAN = 2026   # năm của các mốc "Hạn: dd/mm" trong CHECKLIST.md
+
+
 def kiem_checklist():
     """Đọc CHECKLIST.md: so ô đã tick với file "Bằng chứng". Trả về số dòng '!!' (đã tick mà thiếu file)."""
     p = os.path.join(GOC, "CHECKLIST.md")
@@ -51,7 +54,7 @@ def kiem_checklist():
         print("   (chưa có CHECKLIST.md)")
         return 0
     import re
-    xong = tong = loi = 0
+    xong = tong = loi = qua_han = 0
     for dong in open(p, encoding="utf-8"):
         m = re.match(r"\s*- \[( |x|X)\] \*\*(\w+)\*\* (.*)", dong)
         if not m:
@@ -63,14 +66,23 @@ def kiem_checklist():
             bang_chung = re.findall(r"`([^`]+)`", noi_dung.split("Bằng chứng:", 1)[1])
         co_file = all(glob.glob(os.path.join(GOC, b)) for b in bang_chung) if bang_chung else None
         ten = re.split(r" — ", noi_dung)[0][:60]
+        han = re.search(r"Hạn: (\d{1,2})/(\d{1,2})", noi_dung)
+        tre = ""
+        if han and not tick:
+            import datetime
+            ngay_han = datetime.date(NAM_HAN, int(han.group(2)), int(han.group(1)))
+            con = (ngay_han - datetime.date.today()).days
+            tre = f"QUÁ HẠN {-con} ngày ({han.group(0)[5:]})" if con < 0 else ("HẠN HÔM NAY" if con == 0 else "")
+            if con < 0:
+                qua_han += 1
         if tick and co_file is False:
             nhan = "!! "; loi += 1; them = "đã tick nhưng THIẾU file: " + ", ".join(b for b in bang_chung if not glob.glob(os.path.join(GOC, b)))
         elif not tick and co_file:
             nhan = "?? "; them = "đã có file, nhớ tick"
         else:
             nhan = "[x]" if tick else "[ ]"; them = ""
-        print(f"   {nhan} {ma:4s} {ten:60s} {them}")
-    print(f"   → Xong {xong}/{tong} việc")
+        print(f"   {nhan} {ma:4s} {ten:60s} {them} {tre}".rstrip())
+    print(f"   → Xong {xong}/{tong} việc" + (f"; {qua_han} việc QUÁ HẠN" if qua_han else ""))
     return loi
 
 

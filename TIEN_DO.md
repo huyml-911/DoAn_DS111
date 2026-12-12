@@ -12,6 +12,7 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 - `src/xuat_power_bi.py`: Star Schema (Fact 1499 dòng, 8 Dim, 4 bảng Ref), tự kiểm tra khóa, theme màu trùng hình Python, bảng đối chiếu 72 số (`dashboard/doi_chieu_so_lieu.csv`; ví dụ toàn bộ: giá trung vị 223.439, 177 tin đắt hơn hẳn, 155 rẻ hơn hẳn, 44,1% đạt 5 sao).
 - `dashboard/THIET_KE_DASHBOARD.md`: hướng dẫn dựng 3 trang từng bước, DAX, cách đối chiếu, câu trả lời "thiết kế theo kỹ thuật nào".
 - Còn lại: Trí Đào dựng `.pbix` (K1–K5); workbook (L2); nội dung báo cáo theo phân công.
+- Hạn nộp 22/12, thuyết trình 24/12: lịch theo ngày với 3 mốc (17/12 bản nháp đủ + dashboard xong; 20/12 tập thuyết trình lần 1; 22/12 nộp buổi sáng) trong `CHECKLIST.md`. Mỗi việc có `Hạn: dd/mm`; `tools/kiem_tra_tien_do.py` báo "QUÁ HẠN" / "HẠN HÔM NAY".
 
 ## 11/12/2026 – README, xuất hình cho báo cáo, sửa mô tả scraper (Trí)
 - Làm các việc #1, #2, #3, #5 trong kế hoạch ở `docs/so_sanh_voi_repo_tham_khao.md` (bản so sánh với repo tham khảo cùng môn, chép vào `docs/`).
