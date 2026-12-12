@@ -5,11 +5,12 @@
 | Mục | Giá trị |
 |---|---|
 | Nguồn | https://www.lazada.vn (Lazada Việt Nam) |
-| Từ khóa tìm kiếm | `tai nghe bluetooth` |
-| Thời gian thu thập | 13/11/2026 10:55 - 14/11/2026 ~00:42 (giờ Việt Nam) |
-| File kết quả chính | `data/raw/lazada_tai_nghe.csv` (UTF-8 có BOM) |
+| File dùng cho phân tích | `data/raw/lazada_tai_nghe_1500.csv` (UTF-8 có BOM): **1550 dòng × 80 cột**, 1513 dòng có chi tiết (`co_chi_tiet = 1`) |
+| Đợt 1 (`dot_thu_thap = 1`) | 13/11/2026, 444 dòng, từ khóa `tai nghe bluetooth`, lấy danh sách lúc 11:15–11:18 |
+| Đợt 2 (`dot_thu_thap = 2`) | 19/11/2026, 1106 dòng, 5 từ khóa, lấy danh sách lúc 19:25–19:40 |
+| Số dòng theo `search_query` (cả 2 đợt) | `tai nghe bluetooth` 561, `tai nghe nhét tai bluetooth` 285, `tai nghe không dây` 284, `tai nghe chụp tai bluetooth` 210, `tai nghe true wireless` 210 |
 | Từ điển dữ liệu | `data/raw/data_dictionary_lazada.csv` |
-| Kết quả | **444 dòng x 72 cột**, 441/444 dòng có chi tiết, 0 captcha ở bước đọc giao diện (xem mục 6) |
+| Bản đầu (chỉ đợt 1) | `data/raw/lazada_tai_nghe.csv`: 444 dòng × 72 cột, được mô tả ở mục 1–7 bên dưới |
 
 ## 1. Các file trong thư mục `scraper/`
 

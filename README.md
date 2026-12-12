@@ -1,0 +1,131 @@
+# Tai nghe Bluetooth trên Lazada – Đồ án DS111 (Phân tích dữ liệu)
+
+Đồ án môn **DS111 – Phân tích dữ liệu**. Nhóm tự cào dữ liệu tai nghe Bluetooth trên Lazada Việt Nam, rồi làm sạch, phân tích khám phá (EDA), kiểm định (tương quan, ANOVA) và xây mô hình dự đoán giá.
+
+## 1. Đề tài
+
+Đề tài đứng ở **góc nhìn người mua** (nhóm chốt ngày 05/12/2026, xem `PIPELINE_DO_AN.md` GĐ0):
+
+> Người mua tai nghe Bluetooth trên Lazada: sản phẩm này có đang bán ở giá hợp lý so với những gì trang sản phẩm cho thấy không? Yếu tố nào đi cùng giá và lượt bán?
+
+Bốn loại phân tích theo Bài 01: **mô tả** (EDA, notebook 02), **chẩn đoán** (tương quan, ANOVA, notebook 03), **dự đoán** (hồi quy log giá, notebook 05–06), **đề xuất** (khuyến nghị cho người mua, đang làm ở báo cáo).
+
+## 2. Dữ liệu
+
+| | File | Kích thước |
+|---|---|---|
+| Dữ liệu thô (tự cào, 2 đợt 13/11 và 19/11/2026, 5 từ khóa) | `data/raw/lazada_tai_nghe_1500.csv` | 1550 dòng × 80 cột, 1513 dòng có trang chi tiết |
+| Tập sạch (notebook 01) | `data/clean/lazada_tai_nghe_clean.csv` | 1499 dòng × 66 cột; 1383 dòng có lượt bán |
+| Bảng đặc trưng cho mô hình (notebook 04 hoặc `src/tao_abt.py`) | `data/data_model/lazada_tai_nghe_abt.csv` | chia train/test 80/20, thêm cột chia theo shop `tap_shop` |
+| Kết quả dự đoán giá (bàn giao cho dashboard) | `data/clean/ket_qua_du_doan.csv` | 1499 dòng |
+
+Cách cào, từng đợt, từng từ khóa: `scraper/README.md`. Từ điển dữ liệu: `data/raw/data_dictionary_lazada.csv`.
+
+## 3. Câu hỏi và câu trả lời
+
+Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy từ output notebook đã chạy (n = 1499; câu hỏi về lượt bán dùng 1383 dòng có lượt bán). Đây là **liên hệ thống kê, không phải nhân quả**.
+
+| # | Câu hỏi | Chỉ số dùng để trả lời | Notebook / mục | Câu trả lời ngắn |
+|---|---|---|---|---|
+| Q1 | Giá có quyết định lượt bán không? | Spearman ρ, Pearson, Kendall; lượt bán trung vị theo tứ phân vị giá; tách theo đợt | 02 mục 3.1; 03 A.3, D | **Không.** ρ = −0,169 trên toàn bộ nhưng ≈ 0 trong từng đợt. Lượt bán trung vị theo 4 nhóm giá: 64,5 / 9 / 14 / 18, chỉ nhóm rẻ nhất (≤ 124 nghìn) bán tốt hơn rõ. |
+| Q2 | Nhóm thương hiệu, LazMall, nơi gửi khác nhau thế nào? | Giá, lượt bán trung vị; ANOVA một yếu tố (η²) + Tukey; ANOVA hai yếu tố | 02 mục 3.2, 4.2; 03 B, C.2 | Thương hiệu khác biệt lớn về giá (**η² = 0,342**; giá trung vị thương hiệu lớn 478 nghìn, hàng không thương hiệu 147 nghìn) nhưng rất nhỏ về lượt bán (η² = 0,011). LazMall không có nghĩa là đắt hơn (tương tác thương hiệu × LazMall p < 0,0001). Nơi gửi liên quan tới lượt bán (η² = 0,077), hàng nước ngoài bán thấp nhất. |
+| Q3 | Điểm sao có đáng tin không? | Tỉ lệ đạt 5,0 sao theo số đánh giá; so Pearson với Spearman/Kendall | 02 mục 3.3; 03 A.4 | **Ít đáng tin khi ít đánh giá:** 76% đạt 5,0 sao khi có 1–9 đánh giá, so với 10% khi có từ 200 đánh giá (n = 986). Nên xem số đánh giá trước. |
+| Q4 | Giảm giá sâu có giúp bán chạy hơn không? | Phân bố % giảm; Spearman; ANOVA + Tukey | 02 mục 3.4; 03 B | **Chưa có bằng chứng.** % giảm dồn ở 50% và 23%; ρ(% giảm, giá) = −0,45, tức giảm sâu là cách trình bày của hàng rẻ. η² = 0,138 nhưng chủ yếu do một shop giảm đồng loạt 23%; bỏ shop đó còn 0,051. |
+| Q5 | Niêm yết đầy đủ thông tin có liên quan tới lượt bán không? | Lượt bán trung vị theo số thông số khai (0–5); ANOVA + ANOVA hai yếu tố | 02 mục 4.1; 03 C.1 | **Có nhưng nhỏ:** khai đủ 5/5 bán trung vị 123,5 so với 15,5 khi khai 0 (hàng không thương hiệu); η² = 0,053, rõ nhất ở hàng trong nước. Chỉ vững ở đợt 1. |
+| Q6 | Doanh số tập trung hay phân tán? | Tỉ lệ lượt bán của top sản phẩm, top shop; hệ số Gini | 02 mục 2.3 | **Rất tập trung:** top 10% sản phẩm chiếm 87,2% lượt bán; 5/309 shop chiếm 61,1%; Gini khoảng 0,91. |
+| Q7 | Tính năng quảng cáo trong tên gắn với mức giá nào? | Giá và lượt bán trung vị có / không có từ khóa | 02 mục 3.5 | ANC đắt khoảng 1,6 lần (350 so với 219 nghìn), AI dịch khoảng 1,9 lần (395 so với 207 nghìn), nhưng không bán hơn. Màn hình/LED là dấu hiệu hàng rẻ (159 so với 237 nghìn). |
+| Q8 | Hàng không thương hiệu "mượn tên" hãng lớn bán giá nào, có chạy không? | Như Q7 | 02 mục 3.5 | 54 sản phẩm, giá trung vị khoảng 365 nghìn (đắt hơn hàng thường) nhưng bán kém: trung vị 9,5 so với 27. n nhỏ, chỉ là gợi ý. |
+| Q9 | Dự đoán giá được tới đâu, yếu tố nào quyết định giá? | R² trên log10 giá (CV trên train, test, test shop mới); sai số trung vị theo % giá; hệ số OLS | 05 mục 3–6; 06 mục 5–7 | OLS M2c (19 biến) đạt **R² test 0,551**, với shop mới **0,523**; sai số trung vị 46,2% / 37,5% giá. Thương hiệu đứng đầu (thương hiệu lớn đắt khoảng 2,4 lần hàng không thương hiệu), sau đó là uy tín shop, nơi gửi, phí ship. Gradient Boosting chỉ hơn 0,011 ở CV theo shop nên giữ OLS. |
+
+## 4. Kết quả chính
+
+| Kết quả | Giá trị | Nguồn |
+|---|---|---|
+| Ảnh hưởng của nhóm thương hiệu tới log giá (ANOVA) | η² = 0,342 | notebook 03, Tổng kết |
+| Ảnh hưởng của nhóm thương hiệu tới log lượt bán | η² = 0,011 | notebook 03, Tổng kết |
+| Tương quan giá – lượt bán (Spearman) | ρ = −0,169 toàn bộ, ≈ 0 trong từng đợt | notebook 03, Tổng kết |
+| OLS M2c: CV ngẫu nhiên / CV theo shop trên train | R² 0,618 / 0,575 | notebook 05, Tổng kết |
+| OLS M2c: test `tap` / test shop mới `tap_shop` | R² **0,551** / **0,523** | notebook 05, Tổng kết |
+| Mốc M0 (chỉ dự đoán trung bình) trên test `tap` | R² −0,001 | notebook 05, Tổng kết |
+| Cây quyết định (sâu 5): CV theo shop / test `tap` / test `tap_shop` | 0,410 / 0,570 / 0,376 | notebook 06, Tổng kết |
+| Gradient Boosting (100 cây): CV theo shop / test `tap` / test `tap_shop` | 0,587 / 0,654 / 0,576 | notebook 06, Tổng kết |
+| Tin "đáng xem lại" cho người mua (giá thật / dự đoán ≥ 2 hoặc ≤ 0,5) | 177 + 155 trên 1499 tin | notebook 05, Tổng kết |
+
+## 5. Cách chạy
+
+Môi trường: **Python 3.13** (bản 3.14 chưa cài được seaborn).
+
+```
+python -m pip install -r requirements.txt
+cd notebooks
+python -m jupyter nbconvert --to notebook --execute --inplace 01_lam_sach_du_lieu.ipynb
+```
+
+Chạy lần lượt `01 → 02 → 03 → 04 → 05 → 06` theo lệnh trên. Notebook 06 đọc công thức M2c do notebook 05 lưu trong `Model/` (dự phòng `models/kho_cong_thuc.json`), nên phải chạy 05 trước 06.
+
+Có thể thay notebook 04 bằng một lệnh tạo bảng đặc trưng (chạy ở thư mục gốc repo, ra file giống hệt notebook 04):
+
+```
+python src/tao_abt.py
+```
+
+Kiểm tra tự động tình trạng notebook, dữ liệu và checklist nộp bài: `python tools/kiem_tra_tien_do.py`. Việc còn lại trước khi nộp: `CHECKLIST.md`.
+
+## 6. Cấu trúc thư mục
+
+```
+DoAn_DS111/
+├─ README.md                  ← file này
+├─ PIPELINE_DO_AN.md          ← kế hoạch GĐ0–GĐ8, quy tắc kỹ thuật
+├─ PHAN_CONG_CONG_VIEC.md     ← phân công, trạng thái
+├─ TIEN_DO.md                 ← nhật ký theo ngày
+├─ KICH_BAN_PHAN_TICH.md      ← kịch bản phân tích có mã
+├─ requirements.txt
+├─ scraper/                   ← code cào dữ liệu + README mô tả cách cào
+├─ data/
+│  ├─ raw/                    ← dữ liệu thô, từ điển dữ liệu
+│  ├─ clean/                  ← tập sạch, kết quả dự đoán
+│  └─ data_model/             ← bảng đặc trưng (ABT) cho mô hình
+├─ notebooks/                 ← 01 làm sạch, 02 EDA, 03 kiểm định, 04 đặc trưng, 05 mô hình, 06 so sánh mô hình
+├─ src/                       ← dac_trung.py, mo_hinh_gia.py (lớp OOP), tao_abt.py
+├─ models/                    ← kho công thức, mô hình đã lưu (JSON), nhật ký thí nghiệm
+├─ bao_cao/hinh/              ← 12 hình chính (PNG, 200 dpi) xuất từ notebook
+├─ docs/                      ← so sánh với repo tham khảo
+└─ tools/kiem_tra_tien_do.py
+```
+
+### Hình cho báo cáo (`bao_cao/hinh/`)
+
+Các hình được lưu tự động khi chạy notebook (hàm `luu_hinh` ở ô đầu mỗi notebook).
+
+| File | Nội dung | Notebook |
+|---|---|---|
+| `hinh_01_phan_bo_gia_luot_ban_danh_gia.png` | Phân bố giá, lượt bán, số đánh giá | 02, mục 2.1 |
+| `hinh_02_tap_trung_doanh_so.png` | Mức tập trung doanh số (Q6) | 02, mục 2.3 |
+| `hinh_03_gia_va_luot_ban.png` | Giá và lượt bán (Q1) | 02, mục 3.1 |
+| `hinh_04_so_sanh_nhom_thuong_hieu.png` | So sánh ba nhóm thương hiệu (Q2) | 02, mục 3.2 |
+| `hinh_05_diem_sao_theo_so_danh_gia.png` | Điểm sao theo số đánh giá (Q3) | 02, mục 3.3 |
+| `hinh_06_khai_thong_tin_va_luot_ban.png` | Mức khai thông tin và lượt bán (Q5) | 02, mục 4.1 |
+| `hinh_07_heatmap_pearson_spearman_kendall.png` | Ba ma trận tương quan | 03, A.2 |
+| `hinh_08_ket_qua_10_anova.png` | Kết quả 10 ANOVA một yếu tố (−log10 p-value, ngưỡng 0,05) | 03, B |
+| `hinh_09_tuong_tac_thuong_hieu_lazmall.png` | Tương tác thương hiệu × LazMall với giá | 03, C.2 |
+| `hinh_10_he_so_ols_m2c.png` | Hệ số OLS M2c | 05, mục 4.1 |
+| `hinh_11_test_gia_that_va_du_doan.png` | Giá thật và giá dự đoán trên test | 05, mục 6 |
+| `hinh_12_so_sanh_3_mo_hinh_cv.png` | So sánh 3 kiểu mô hình bằng CV | 06, mục 5 |
+
+## 7. Phân công
+
+Chi tiết trong `PHAN_CONG_CONG_VIEC.md`. Nhóm tự điền họ tên.
+
+| Thành viên | Họ tên | Phụ trách |
+|---|---|---|
+| TV1 | ……… | Đặt vấn đề, hiểu dữ liệu, làm sạch, kiểm định (GĐ0, GĐ2, GĐ3, GĐ5); ghép báo cáo |
+| TV2 | ……… | Mô hình dự đoán giá (GĐ6) |
+| TV3 | ……… | EDA, dashboard, slide (GĐ4, GĐ7) |
+
+## 8. Tài liệu liên quan
+
+- [`PIPELINE_DO_AN.md`](PIPELINE_DO_AN.md): pipeline, lộ trình, trạng thái từng giai đoạn.
+- [`TIEN_DO.md`](TIEN_DO.md): nhật ký công việc theo ngày.
+- [`docs/so_sanh_voi_repo_tham_khao.md`](docs/so_sanh_voi_repo_tham_khao.md): so sánh với một repo tham khảo cùng môn và kế hoạch cải thiện.
+- [`scraper/README.md`](scraper/README.md): cách thu thập dữ liệu.

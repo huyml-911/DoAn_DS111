@@ -1,0 +1,49 @@
+# Tiến độ công việc – Đồ án DS111 (tai nghe Bluetooth trên Lazada)
+
+Nhật ký theo ngày, mục mới ở **trên cùng**. Mỗi mục: việc đã làm, kết quả có số liệu (lấy từ output notebook), việc còn lại.
+Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` mục 6. Kiểm tra tự động: `python tools/kiem_tra_tien_do.py`.
+
+---
+
+## 13/12/2026 – Phân công GĐ7–GĐ8, chuẩn bị dữ liệu dashboard Power BI (Trí Đào + Claude)
+- Phân công 3 người (Trí Đào: dashboard; Huy Lê: báo cáo mục 1, 2, 4 + gộp slide; Trí Phan: mục 3, 5, 6 + khuyến nghị + hỏi–đáp), mỗi người khoảng 10–11 giờ. Ghi ở `CHECKLIST.md` (39 việc, có ô tick) và `PHAN_CONG_CONG_VIEC.md` mục 1b.
+- `tools/kiem_tra_tien_do.py` mục 4 đọc `CHECKLIST.md`: đếm việc xong, cảnh báo `!!` khi đã tick mà thiếu file bằng chứng.
+- Notebook 01, 03: thêm `luu_bang` ghi 7 bảng ra `bao_cao/bang/` (nhật ký làm sạch, điểm chất lượng, từ điển tập sạch, tương quan 3 hệ số, 10 ANOVA, độ vững). Chạy lại 01 → 06: 0 ô lỗi, tập sạch và ABT không đổi; output 02–06 không đổi. Notebook 01 giữ output cũ, chỉ thêm code, vì bản commit được chạy bằng pandas 3 còn `requirements.txt` ghim 2.3.2 (khác kiểu cột `str`/`object`, thứ tự vài dòng bằng nhau; dữ liệu ra giống hệt).
+- `src/xuat_power_bi.py`: Star Schema (Fact 1499 dòng, 8 Dim, 4 bảng Ref), tự kiểm tra khóa, theme màu trùng hình Python, bảng đối chiếu 72 số (`dashboard/doi_chieu_so_lieu.csv`; ví dụ toàn bộ: giá trung vị 223.439, 177 tin đắt hơn hẳn, 155 rẻ hơn hẳn, 44,1% đạt 5 sao).
+- `dashboard/THIET_KE_DASHBOARD.md`: hướng dẫn dựng 3 trang từng bước, DAX, cách đối chiếu, câu trả lời "thiết kế theo kỹ thuật nào".
+- Còn lại: Trí Đào dựng `.pbix` (K1–K5); workbook (L2); nội dung báo cáo theo phân công.
+- Hạn nộp 22/12, thuyết trình 24/12: lịch theo ngày với 3 mốc (17/12 bản nháp đủ + dashboard xong; 20/12 tập thuyết trình lần 1; 22/12 nộp buổi sáng) trong `CHECKLIST.md`. Mỗi việc có `Hạn: dd/mm`; `tools/kiem_tra_tien_do.py` báo "QUÁ HẠN" / "HẠN HÔM NAY".
+
+## 11/12/2026 – README, xuất hình cho báo cáo, sửa mô tả scraper (Trí)
+- Làm các việc #1, #2, #3, #5 trong kế hoạch ở `docs/so_sanh_voi_repo_tham_khao.md` (bản so sánh với repo tham khảo cùng môn, chép vào `docs/`).
+- `README.md` (mới): đề tài theo góc nhìn người mua, dữ liệu (raw 1550 × 80, sạch 1499 × 66), bảng **câu hỏi Q1–Q9 → chỉ số → notebook/mục → câu trả lời có số**, bảng kết quả chính (η² thương hiệu với giá 0,342; OLS M2c R² test 0,551 / shop mới 0,523), cách chạy, cấu trúc thư mục, phân công (để trống họ tên cho nhóm điền).
+- `notebooks/02_eda.ipynb` ô 0: thêm cột "Trả lời ở mục" vào bảng Q1–Q8.
+- Xuất 12 hình chính ra `bao_cao/hinh/` (PNG, 200 dpi) bằng hàm `luu_hinh` trong notebook 02 (6 hình), 03 (3), 05 (2), 06 (1). Chạy lại 4 notebook bằng Python 3.13: 0 ô lỗi; output giống hệt bản commit `75feedb` (chỉ khác địa chỉ bộ nhớ, id bảng HTML, ngày tạo công thức, thời gian chạy), nên mọi số trong phần nhận xét giữ nguyên.
+- `scraper/README.md`: bảng đầu mô tả file dùng cho phân tích `lazada_tai_nghe_1500.csv` (1550 × 80, 1513 dòng có chi tiết; đợt 1 13/11 444 dòng, đợt 2 19/11 1106 dòng; số dòng theo từ khóa), giữ ghi chú bản đầu 444 × 72.
+- `tools/kiem_tra_tien_do.py`: GĐ8 chỉ tính file ở gốc `bao_cao/` (trước đây thư mục `hinh/` làm GĐ8 hiện "xong").
+- Còn lại: #4 mục tổng hợp, khuyến nghị cho người mua; báo cáo + slide (GĐ8); dashboard (GĐ7).
+
+## 09/12/2026 – So sánh 3 kiểu mô hình (Trí)
+- `notebooks/06_so_sanh_mo_hinh.ipynb`: cùng bảng ABT, cùng 19 biến của M2c, tham số chọn bằng CV theo shop trên train, test chạm một lần.
+  - Hồi quy tuyến tính: CV theo shop 0,575; test `tap` 0,551; test shop mới 0,523.
+  - Cây quyết định (độ sâu 5): 0,410; 0,570; 0,376 → học thuộc shop.
+  - Gradient Boosting (100 cây, tốc độ học 0,05, sâu 3): 0,587; 0,654; 0,576.
+  - Boosting hơn hồi quy 0,011 ở CV theo shop, chưa tới ngưỡng 0,03 đặt trước → **giữ hồi quy làm mô hình chính**. Ba mô hình cùng xếp thương hiệu, % shop tích cực, phí ship lên đầu.
+- `src/dac_trung.py`: `tao_bo_tien_xu_ly(..., chuan_hoa=False)` cho mô hình cây.
+- Còn lại: dashboard (GĐ7), báo cáo + slide (GĐ8), đặt vấn đề (GĐ0).
+
+## 06/12/2026 – Bổ sung notebook 04, script ABT, notebook 05 (Trí)
+- Notebook 04: kiểm tra giá trị đáng nghi (A.2), bảng chọn đặc trưng chỉ trên train, `has_rating` thay `has_reviews` (20 dòng có đánh giá nhưng không có điểm sao), cột `tap_shop` (D.2), CV theo shop lặp 10 lần (R² 0,561), thêm `requirements.txt`. Góp ý gửi Huy: `GOP_Y_NOTEBOOK_04.md`.
+- `src/tao_abt.py`: tạo bảng ABT bằng một lệnh, có kiểm tra tự động; ra file giống hệt notebook 04.
+- Notebook 05 viết lại trên bảng ABT: chọn **M2c** (OLS, 19 biến, phí ship chặn 100 nghìn) bằng CV trên train (R² 0,618, theo shop 0,575); test 0,551 (`tap`), 0,523 (`tap_shop`); sai số trung vị 46,2% / 37,5% giá. Random Forest không hơn OLS với shop mới. Bàn giao ④: `data/clean/ket_qua_du_doan.csv` (177 tin "đắt hơn hẳn", 155 tin "rẻ hơn hẳn").
+- Lưu ý: M2c được thêm sau một lần chạy đã có điểm test của M2b (0,550 → 0,551), ghi trong hạn chế của notebook 05.
+
+## 05/12/2026 – Chạy lại notebook 01–03 trên dữ liệu sửa 29/11, notebook 04 (Huy)
+- Tập sạch 1499 dòng; lượt bán 0 là thật (407 dòng bán 0, 116 dòng trống); góc nhìn người mua: dùng cả lượt bán, đánh giá, % giảm, chỉ bỏ giá gốc.
+- Notebook 04 (chuẩn bị đặc trưng) + `src/dac_trung.py`: 28 đặc trưng, chia train/test 80/20, bảng `data/data_model/lazada_tai_nghe_abt.csv`.
+
+## 27/11/2026 – Làm sạch, EDA, công cụ kiểm tra tiến độ (Trí)
+- Chốt bộ mở rộng 1550 dòng (2 đợt 13/11 và 19/11); notebook 01, 02 viết lại; `tools/kiem_tra_tien_do.py`.
+
+## 22–23/11/2026 – Đổi đề tài, đưa dữ liệu Lazada lên repo (cả nhóm)
+- Chuyển từ dữ liệu GPU sang tai nghe Bluetooth Lazada; scraper, dữ liệu, notebook 01–03 bản đầu.
