@@ -37,6 +37,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 MUC_TIEU = "log_price"                     # log10(giá)
 RANDOM_STATE = 42
 TY_LE_TEST = 0.2
+NGUONG_SHIP_100K = 1.0                     # chặn trên phí vận chuyển ở 100 nghìn đồng (đơn vị: 100 nghìn)
 
 # ---- Đặc trưng định lượng (điền trung vị của tập train, rồi chuẩn hóa) ----
 COT_SO = [
@@ -110,6 +111,9 @@ def tao_dac_trung(df: pd.DataFrame) -> pd.DataFrame:
     d["has_bluetooth"] = d.bluetooth_version_num.notna().astype(int)
     d["has_ship_rate"] = d.ship_on_time_rate.notna().astype(int)
     d["has_rating"] = d.rating_score.notna().astype(int)           # cờ khuyết đúng của rating_score
+    # Phí vận chuyển đổi sang đơn vị 100 nghìn đồng và chặn trên ở 100 nghìn (tránh ngoại suy ở OLS)
+    d["phi_ship_100k"] = d.shipping_fee / 1e5
+    d["phi_ship_chan"] = d["phi_ship_100k"].clip(upper=NGUONG_SHIP_100K)
     # Tương tác thương hiệu × LazMall (ANOVA 2 yếu tố C.2): một biến phân loại 6 nhóm, dùng khi cần
     d["brand_lazmall"] = d.brand_group + " | " + d.is_lazmall.map({0: "Shop thường", 1: "LazMall"})
     return d
@@ -172,12 +176,16 @@ def vif(X: pd.DataFrame) -> pd.Series:
     return pd.Series(ket_qua).sort_values(ascending=False)
 
 
-def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None) -> ColumnTransformer:
-    """Bộ tiền xử lý đặt trong Pipeline: mọi thống kê (trung vị, trung bình, độ lệch chuẩn, các nhóm) học từ train."""
+def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None, chuan_hoa: bool = True) -> ColumnTransformer:
+    """Bộ tiền xử lý đặt trong Pipeline: mọi thống kê (trung vị, trung bình, độ lệch chuẩn, các nhóm) học từ train.
+    chuan_hoa = False dùng cho mô hình cây (giữ đơn vị gốc để đọc ngưỡng phân nhánh)."""
     cot_so = COT_SO if cot_so is None else cot_so
     cot_co = COT_CO if cot_co is None else cot_co
     cot_phan_loai = COT_PHAN_LOAI if cot_phan_loai is None else cot_phan_loai
-    so = Pipeline([("dien", SimpleImputer(strategy="median")), ("chuan_hoa", StandardScaler())])
+    buoc_so = [("dien", SimpleImputer(strategy="median"))]
+    if chuan_hoa:
+        buoc_so.append(("chuan_hoa", StandardScaler()))
+    so = Pipeline(buoc_so)
     pl = Pipeline([("dien", SimpleImputer(strategy="most_frequent")),
                    ("onehot", OneHotEncoder(drop=[cot_phan_loai[c] for c in cot_phan_loai],
                                             handle_unknown="ignore", sparse_output=False))])
@@ -190,7 +198,7 @@ def tao_bo_tien_xu_ly(cot_so=None, cot_co=None, cot_phan_loai=None) -> ColumnTra
 # =====================================================================================================
 # Tạo bảng đặc trưng (ABT) hoàn chỉnh: dùng chung cho script src/tao_abt.py và notebook 04 mục G
 # =====================================================================================================
-COT_PHU = ["brand_lazmall", "warranty_months"]          # tùy chọn / phụ, không nằm trong DAC_TRUNG
+COT_PHU = ["brand_lazmall", "warranty_months", "phi_ship_100k", "phi_ship_chan"]  # tùy chọn / phụ, không nằm trong DAC_TRUNG
 COT_CHIA = ["tap", "tap_shop"]
 COT_XUAT = COT_THONG_TIN + [MUC_TIEU] + DAC_TRUNG + COT_PHU + COT_CHIA
 
@@ -203,6 +211,8 @@ MO_TA = {
     "battery_hours_clean": "Giờ pin (đã bỏ giá trị phi lý)", "discount_pct": "% giảm hiển thị",
     "rating_score": "Điểm sao (trống khi chưa có đánh giá)", "log_sold": "log10(1 + lượt bán); 0 = bán 0",
     "log_reviews": "log10(1 + số đánh giá)", "n_variants_capped": "Số biến thể (chặn trên)", "shipping_fee": "Phí vận chuyển (VND)",
+    "phi_ship_100k": "Phí vận chuyển (100 nghìn đồng)",
+    "phi_ship_chan": "Phí vận chuyển (100 nghìn đồng), chặn trên ở 100 nghìn",
     "is_lazmall": "1 nếu shop LazMall", "kw_anc": "Tên có chống ồn chủ động", "kw_ai_dich": "Tên có AI dịch",
     "kw_man_hinh_led": "Tên có màn hình/LED", "kw_chinh_hang": 'Tên tự ghi "chính hãng"',
     "name_mentions_big_brand": "Không thương hiệu nhưng tên mượn tên hãng lớn",
