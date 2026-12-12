@@ -37,5 +37,7 @@ waterproof_group,đặc trưng – phân loại,Thông tin chống nước,objec
 warranty_group,đặc trưng – phân loại,"Nhóm bảo hành (0, 1–11, ≥ 12 tháng, không rõ)",object,0.0,nhóm phổ biến + one-hot (tham chiếu: Không bảo hành)
 brand_lazmall,tùy chọn / phụ,"Thương hiệu × LazMall (6 nhóm, cho công thức có tương tác)",object,0.0,
 warranty_months,tùy chọn / phụ,"Số tháng bảo hành, 0 = không (cột phụ)",float64,1.0,
+phi_ship_100k,tùy chọn / phụ,Phí vận chuyển (100 nghìn đồng),float64,7.2,
+phi_ship_chan,tùy chọn / phụ,"Phí vận chuyển (100 nghìn đồng), chặn trên ở 100 nghìn",float64,7.2,
 tap,chia tập,"train / test (80/20, phân tầng thương hiệu × đợt, random_state = 42)",object,0.0,
 tap_shop,chia tập,"train / test chia theo shop (shop ở test không có ở train), dùng để kiểm tra độ vững",object,0.0,
