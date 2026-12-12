@@ -88,7 +88,7 @@ Có thể thêm một script nhỏ `src/du_doan_mot_tin.py` (nhập thông số 
 |---|---|---|---|---|
 | A | Nhóm gửi: **số nhóm, họ tên, MSSV, ngành** từng người, **hạn nộp**, có làm dashboard không, giữ hay bỏ tin Kinera 77,2 triệu | cả nhóm | – | chặn bìa, phụ lục |
 | B | Mục tổng hợp và **khuyến nghị cho người mua** (việc #4 bản so sánh), có số từ output | TV1 + Claude | 2 giờ | – |
-| C | Bảng mô tả ~15 cột cốt lõi, phạm vi và % khuyết **tính bằng code** | Claude | 0,5 giờ | – |
+| C | ✅ 12/12: bảng 16 cột cốt lõi, phạm vi và % khuyết **tính bằng code** (`tools/bang_mo_ta_du_lieu.py` → `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`) | Claude | xong | – |
 | D | Hình quy trình tự vẽ | TV3 + Claude | 1 giờ | – |
 | E | Viết nội dung 6 mục (bản Markdown trước, mọi số lấy từ README/notebook) | chia theo mục ở bảng 3 | 4–6 giờ | B, C, D |
 | F | Đổ nội dung vào **đúng file template** (giữ style), xuất PDF | Claude (python-docx) | 1–2 giờ | E, A |
