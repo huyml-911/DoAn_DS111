@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DS111_Lazada_TaiNghe.pbix"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9288cb75-c75c-4747-a30a-ab62210df048"
+  }
+}

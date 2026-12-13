@@ -1,0 +1,215 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 2245.0390471541618,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 390.93345110019277
+          },
+          "nodeIndex": "Fact_SanPham",
+          "nodeLineageTag": "d03c4200-7a8b-4648-80ca-e1a84f22af2c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 128.12942785715785,
+            "y": 75.943834055300513
+          },
+          "nodeIndex": "Dim_DanhGiaGia",
+          "nodeLineageTag": "1c65733f-01af-41db-a59f-5afb7c6e4143",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 444.81196717743126,
+            "y": 78.457875541475389
+          },
+          "nodeIndex": "Dim_Dot",
+          "nodeLineageTag": "9b389cd4-d423-4e46-b977-4a240b5a74b3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 726.2979256912563,
+            "y": 69.658730339863325
+          },
+          "nodeIndex": "Dim_LoaiTaiNghe",
+          "nodeLineageTag": "ecf5c3fa-b33c-4bca-bbf4-5bb6957db752",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1014.0689879205186,
+            "y": 70.915751082950763
+          },
+          "nodeIndex": "Dim_MucGiam",
+          "nodeLineageTag": "a8f6aa52-03b6-431c-b128-e1148aa69c80",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1321.9523820391798,
+            "y": 60.859585138251262
+          },
+          "nodeIndex": "Dim_NhomDanhGia",
+          "nodeLineageTag": "39fac2b9-8b93-4b82-bef8-d13d7512cd42",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 86
+          },
+          "nodeIndex": "Dim_NhomGia",
+          "nodeLineageTag": "3772ec0c-0965-4c83-b97a-1fe86e5de15b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 86
+          },
+          "nodeIndex": "Dim_NoiGui",
+          "nodeLineageTag": "5118da12-8344-468d-b554-24bf0d74f738",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 74
+          },
+          "nodeIndex": "Dim_ThuongHieu",
+          "nodeLineageTag": "95504f48-e573-4dc4-b1fa-18b30daa95b7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 0
+          },
+          "nodeIndex": "Ref_ANOVA",
+          "nodeLineageTag": "5545a76e-34b5-4751-9662-bdc0c91bbea0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 0
+          },
+          "nodeIndex": "Ref_HeSo_OLS",
+          "nodeLineageTag": "58d25409-09dc-4948-b146-309aa1a830f3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 62
+          },
+          "nodeIndex": "Ref_PheuLamSach",
+          "nodeLineageTag": "8fcbd24d-e13f-4141-93e0-96340921c882",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 0
+          },
+          "nodeIndex": "Ref_SoSanhMoHinh",
+          "nodeLineageTag": "246bd121-d696-439e-9e7a-ab7853714f42",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 293.46672555009638
+          },
+          "nodeIndex": "_Measures ",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 245.46672555009638
+          },
+          "nodeIndex": "TuKhoa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037700182,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

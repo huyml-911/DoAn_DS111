@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c5ee5e28d4a24c1f8942",
+  "position": {
+    "x": 1100,
+    "y": 90,
+    "z": 2,
+    "height": 460,
+    "width": 800,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_MucGiam"
+                    }
+                  },
+                  "Property": "muc_giam"
+                }
+              },
+              "queryRef": "Dim_MucGiam.muc_giam",
+              "nativeQueryRef": "muc_giam",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Lượt bán trung vị"
+                }
+              },
+              "queryRef": "_Measures .Lượt bán trung vị",
+              "nativeQueryRef": "Lượt bán trung vị"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_MucGiam"
+                  }
+                },
+                "Property": "muc_giam"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lượt bán trung vị theo mức giảm – nhóm 1–30% bằng 0 do một shop giảm đồng loạt 23% (bỏ shop đó, η² từ 0,138 còn 0,051)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

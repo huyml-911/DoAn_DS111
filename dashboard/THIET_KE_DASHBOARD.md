@@ -164,6 +164,12 @@ Hệ số trong `Ref_HeSo_OLS` là mô hình **huấn luyện lại trên toàn 
 
 Đây là câu trả lời chính khi thầy hỏi "làm sao biết dashboard đúng?".
 
+**Cách tự động (đã làm 13/12/2026: khớp 72/72, chênh lớn nhất 0,00005 do Python làm tròn 4 chữ số):** mở dashboard trong Power BI Desktop rồi chạy
+```
+python tools/doi_chieu_power_bi.py
+```
+Script hỏi thẳng engine của Power BI đang mở (Analysis Services cục bộ, qua thư viện `Microsoft.PowerBI.AdomdClient.dll` có sẵn trong bộ cài), tính **đúng các measure DAX của dashboard** ở 8 ngữ cảnh lọc, so với số Python và ghi `dashboard/ket_qua_doi_chieu.csv`. Cách làm tay bên dưới để tham khảo, hoặc để kiểm vài số trước mặt thầy.
+
 1. Thêm một trang ẩn tên `Đối chiếu`, đặt một **Table** gồm các measure: `Số sản phẩm`, `Số shop`, `Giá trung vị`, `Lượt bán trung vị`, `% LazMall`, `% đạt 5 sao`, `Số tin đắt hơn hẳn`, `Số tin rẻ hơn hẳn`, `Tỉ số giá thật / dự đoán (trung vị)`.
 2. Lần lượt đặt bộ lọc theo từng ngữ cảnh trong `dashboard/doi_chieu_so_lieu.csv`:
    - Toàn bộ;

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "89fc54631a8743408f5e",
+  "position": {
+    "x": 1100,
+    "y": 250,
+    "z": 2,
+    "height": 400,
+    "width": 800,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_ThuongHieu"
+                    }
+                  },
+                  "Property": "brand_group"
+                }
+              },
+              "queryRef": "Dim_ThuongHieu.brand_group",
+              "nativeQueryRef": "brand_group",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SanPham"
+                    }
+                  },
+                  "Property": "is_lazmall"
+                }
+              },
+              "queryRef": "Fact_SanPham.is_lazmall",
+              "nativeQueryRef": "is_lazmall",
+              "displayName": "LazMall"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Giá trung vị"
+                }
+              },
+              "queryRef": "_Measures .Giá trung vị",
+              "nativeQueryRef": "Giá trung vị"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_ThuongHieu"
+                  }
+                },
+                "Property": "brand_group"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Thương hiệu lớn đắt hơn rõ; LazMall không có nghĩa là đắt hơn (cam = LazMall, xanh = shop thường)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

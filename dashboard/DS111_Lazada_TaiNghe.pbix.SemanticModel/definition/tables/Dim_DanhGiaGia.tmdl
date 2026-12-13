@@ -1,0 +1,37 @@
+table Dim_DanhGiaGia
+	lineageTag: 1c65733f-01af-41db-a59f-5afb7c6e4143
+
+	column danh_gia_gia
+		dataType: string
+		lineageTag: 8f442004-83d3-45f9-9f16-2026127fe029
+		summarizeBy: none
+		sourceColumn: danh_gia_gia
+		sortByColumn: thu_tu
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column thu_tu
+		dataType: int64
+		formatString: 0
+		lineageTag: c4d47ef0-6474-42bb-8fa4-b78a87ddf82c
+		summarizeBy: none
+		sourceColumn: thu_tu
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_DanhGiaGia = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Dim_DanhGiaGia.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"danh_gia_gia", type text}, {"thu_tu", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

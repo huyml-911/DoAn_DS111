@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5c57e90458814706bf22",
+  "position": {
+    "x": 300,
+    "y": 670,
+    "z": 3,
+    "height": 390,
+    "width": 780,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SanPham"
+                    }
+                  },
+                  "Property": "seller_name"
+                }
+              },
+              "queryRef": "Fact_SanPham.seller_name",
+              "nativeQueryRef": "seller_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Tổng lượt bán"
+                }
+              },
+              "queryRef": "_Measures .Tổng lượt bán",
+              "nativeQueryRef": "Tổng lượt bán"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "% lượt bán của nhóm"
+                }
+              },
+              "queryRef": "_Measures .% lượt bán của nhóm",
+              "nativeQueryRef": "% lượt bán của nhóm"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures "
+                  }
+                },
+                "Property": "Tổng lượt bán"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Doanh số tập trung vào vài shop (% lượt bán trong bộ lọc)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

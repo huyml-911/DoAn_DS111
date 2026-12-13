@@ -1,0 +1,322 @@
+table Fact_SanPham
+	lineageTag: d03c4200-7a8b-4648-80ca-e1a84f22af2c
+
+	column item_id
+		dataType: string
+		lineageTag: b778b436-7675-43e0-9a4b-eb4e63f249cc
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: c0a04b17-b8d5-4209-9483-3fc709388e6b
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_name
+		dataType: string
+		lineageTag: 438816f2-f2ea-4c2a-9cf2-2e6cb0874a76
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 1b83aa41-127c-4da1-af47-7a2fb2cad4f2
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column dot_thu_thap
+		dataType: int64
+		formatString: 0
+		lineageTag: 8255c8b2-aae4-4b59-b666-754388e3b5e7
+		summarizeBy: none
+		sourceColumn: dot_thu_thap
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_group
+		dataType: string
+		lineageTag: 21db0217-adc2-40b2-9501-e5af6b1b67fa
+		summarizeBy: none
+		sourceColumn: brand_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group
+		dataType: string
+		lineageTag: 59532a0a-38bf-4f8e-a4ae-92b01ff08b1d
+		summarizeBy: none
+		sourceColumn: product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_group
+		dataType: string
+		lineageTag: 71de5de6-9af6-41d9-b626-40f88cd98e4d
+		summarizeBy: none
+		sourceColumn: location_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_lazmall
+		dataType: int64
+		formatString: 0
+		lineageTag: d627bfb6-4e68-480a-aa6e-b13af79a91b1
+		summarizeBy: sum
+		sourceColumn: is_lazmall
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: int64
+		formatString: 0
+		lineageTag: efcc3a4c-dad1-49aa-b748-79afeaefc0d3
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column log_price
+		dataType: double
+		lineageTag: 18664a55-ff4e-414e-90a5-a1adb101b403
+		summarizeBy: sum
+		sourceColumn: log_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 74bd077e-0d42-4416-bd8a-dfa1929ad6a5
+		summarizeBy: sum
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column muc_giam
+		dataType: string
+		lineageTag: 3f960a9c-d673-4ad0-b08d-395631482fab
+		summarizeBy: none
+		sourceColumn: muc_giam
+
+		annotation SummarizationSetBy = Automatic
+
+	column nhom_gia
+		dataType: string
+		lineageTag: 99ab6624-6594-4aad-a937-ce9bc175ec4f
+		summarizeBy: none
+		sourceColumn: nhom_gia
+
+		annotation SummarizationSetBy = Automatic
+
+	column sold_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aec0367-b57b-4597-8ff9-a32a33378c48
+		summarizeBy: sum
+		sourceColumn: sold_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: d60bb223-b79f-4538-bb0f-22a50a555dc2
+		summarizeBy: sum
+		sourceColumn: has_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_score
+		dataType: double
+		lineageTag: b3d03c09-11ce-4a0c-b42e-9eca571598bc
+		summarizeBy: sum
+		sourceColumn: rating_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dat_5_sao
+		dataType: double
+		lineageTag: 362bd633-ab08-4569-83fa-e5f265ed53ba
+		summarizeBy: sum
+		sourceColumn: dat_5_sao
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c859c09-10ac-42d6-be9d-55ff7cbe1b43
+		summarizeBy: sum
+		sourceColumn: review_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column nhom_danh_gia
+		dataType: string
+		lineageTag: b9529094-909a-4bf9-93fc-7d3e7e81b267
+		summarizeBy: none
+		sourceColumn: nhom_danh_gia
+
+		annotation SummarizationSetBy = Automatic
+
+	column positive_seller_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 549152fe-2ef1-4caa-bb97-39d3d3bd96c8
+		summarizeBy: sum
+		sourceColumn: positive_seller_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_on_time_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: c28b258c-e782-4601-b0b3-1c5c38c0a72d
+		summarizeBy: sum
+		sourceColumn: ship_on_time_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_fee
+		dataType: int64
+		formatString: 0
+		lineageTag: ab146c6b-a4d2-4065-9474-20cbaf987fc6
+		summarizeBy: sum
+		sourceColumn: shipping_fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column so_thong_so_khai
+		dataType: int64
+		formatString: 0
+		lineageTag: a963b7f5-c346-45e8-b305-c9293437f33e
+		summarizeBy: sum
+		sourceColumn: so_thong_so_khai
+
+		annotation SummarizationSetBy = Automatic
+
+	column kw_anc
+		dataType: int64
+		formatString: 0
+		lineageTag: aa8d03a4-8219-4cb0-bf0e-a96cb20db1cb
+		summarizeBy: sum
+		sourceColumn: kw_anc
+
+		annotation SummarizationSetBy = Automatic
+
+	column kw_ai_dich
+		dataType: int64
+		formatString: 0
+		lineageTag: b415344c-cb8a-47f1-af1a-e96a2bb783b3
+		summarizeBy: sum
+		sourceColumn: kw_ai_dich
+
+		annotation SummarizationSetBy = Automatic
+
+	column kw_man_hinh_led
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e367e1a-48c8-4594-a95d-206c278c7691
+		summarizeBy: sum
+		sourceColumn: kw_man_hinh_led
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_mentions_big_brand
+		dataType: int64
+		formatString: 0
+		lineageTag: e3e49ae9-3677-4024-a8cc-1e759c916d74
+		summarizeBy: sum
+		sourceColumn: name_mentions_big_brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_outlier
+		dataType: int64
+		formatString: 0
+		lineageTag: d1008df4-4bda-4d37-abc3-589878a14792
+		summarizeBy: sum
+		sourceColumn: price_outlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column gia_du_doan
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bf2c811-e5a8-4b22-8e91-92a88e4b2fde
+		summarizeBy: sum
+		sourceColumn: gia_du_doan
+
+		annotation SummarizationSetBy = Automatic
+
+	column ty_so_that_du_doan
+		dataType: double
+		lineageTag: 4f91114f-bc33-45e9-b9d7-de9fb93ed1b4
+		summarizeBy: sum
+		sourceColumn: ty_so_that_du_doan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column chenh_lech_pct
+		dataType: double
+		lineageTag: 831dca32-84a3-4fa6-8878-a0cd41274722
+		summarizeBy: sum
+		sourceColumn: chenh_lech_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column danh_gia_gia
+		dataType: string
+		lineageTag: a6e3ac2f-54dd-4710-9524-496a860db597
+		summarizeBy: none
+		sourceColumn: danh_gia_gia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tap
+		dataType: string
+		lineageTag: d9c96ad6-636a-4deb-ba14-33af2692baab
+		summarizeBy: none
+		sourceColumn: tap
+
+		annotation SummarizationSetBy = Automatic
+
+	column log_gia_du_doan = LOG10 ( Fact_SanPham[gia_du_doan] )
+		dataType: double
+		lineageTag: eb623b38-0312-4b37-b6c6-178fb60170f0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_SanPham = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Fact_SanPham.csv"),[Delimiter=",", Columns=34, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Use First Row as Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Change Type" = Table.TransformColumnTypes(#"Use First Row as Headers",{{"item_id", type text}, {"name", type text}, {"seller_name", type text}, {"url", type text}, {"dot_thu_thap", Int64.Type}, {"brand_group", type text}, {"product_group", type text}, {"location_group", type text}, {"is_lazmall", Int64.Type}, {"price", Int64.Type}, {"log_price", type number}, {"discount_pct", Int64.Type}, {"muc_giam", type text}, {"nhom_gia", type text}, {"sold_num", Int64.Type}, {"has_sold", Int64.Type}, {"rating_score", type number}, {"dat_5_sao", type number}, {"review_count", Int64.Type}, {"nhom_danh_gia", type text}, {"positive_seller_rating", Int64.Type}, {"ship_on_time_rate", Int64.Type}, {"shipping_fee", Int64.Type}, {"so_thong_so_khai", Int64.Type}, {"kw_anc", Int64.Type}, {"kw_ai_dich", Int64.Type}, {"kw_man_hinh_led", Int64.Type}, {"name_mentions_big_brand", Int64.Type}, {"price_outlier", Int64.Type}, {"gia_du_doan", Int64.Type}, {"ty_so_that_du_doan", type number}, {"chenh_lech_pct", type number}, {"danh_gia_gia", type text}, {"tap", type text}}, "en-US")
+				in
+				    #"Change Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

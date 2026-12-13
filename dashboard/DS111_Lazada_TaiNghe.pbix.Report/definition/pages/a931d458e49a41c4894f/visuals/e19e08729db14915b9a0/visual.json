@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e19e08729db14915b9a0",
+  "position": {
+    "x": 1100,
+    "y": 570,
+    "z": 4,
+    "height": 490,
+    "width": 800,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_ANOVA"
+                    }
+                  },
+                  "Property": "Giả thuyết"
+                }
+              },
+              "queryRef": "Ref_ANOVA.Giả thuyết",
+              "nativeQueryRef": "Giả thuyết"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_ANOVA"
+                    }
+                  },
+                  "Property": "eta2"
+                }
+              },
+              "queryRef": "Ref_ANOVA.eta2",
+              "nativeQueryRef": "eta2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_ANOVA"
+                    }
+                  },
+                  "Property": "p_value"
+                }
+              },
+              "queryRef": "Ref_ANOVA.p_value",
+              "nativeQueryRef": "p_value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_ANOVA"
+                    }
+                  },
+                  "Property": "ket_luan"
+                }
+              },
+              "queryRef": "Ref_ANOVA.ket_luan",
+              "nativeQueryRef": "ket_luan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kết quả ANOVA một yếu tố (notebook 03; tính trên toàn bộ, không đổi theo bộ lọc)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

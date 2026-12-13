@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3a311afbce55467b8dda",
+  "position": {
+    "x": 20,
+    "y": 720,
+    "z": 103,
+    "height": 200,
+    "width": 260,
+    "tabOrder": 103
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_NhomGia"
+                    }
+                  },
+                  "Property": "nhom_gia"
+                }
+              },
+              "queryRef": "Dim_NhomGia.nhom_gia",
+              "nativeQueryRef": "nhom_gia",
+              "active": true,
+              "displayName": "Khoảng giá"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

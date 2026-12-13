@@ -72,15 +72,15 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [x] **J1** Script xuất dữ liệu Star Schema + kiểm tra khóa — Ai: Claude — Bằng chứng: `src/xuat_power_bi.py`, `dashboard/du_lieu/Fact_SanPham.csv`
 - [x] **J2** Bảng số đúng để đối chiếu với Power BI — Ai: Claude — Bằng chứng: `dashboard/doi_chieu_so_lieu.csv`
 - [x] **J3** File thiết kế: mục tiêu từng trang, bố cục, màu, công thức DAX, hướng dẫn dựng — Ai: Claude — Bằng chứng: `dashboard/THIET_KE_DASHBOARD.md`
-- [ ] **K1** Dựng trang 1 "Thị trường" — Ai: Trí Đào — Hạn: 14/12
-- [ ] **K2** Dựng trang 2 "Yếu tố đi cùng giá và lượt bán" — Ai: Trí Đào — Hạn: 15/12
-- [ ] **K3** Dựng trang 3 "Giá này có hợp lý không?" — Ai: Trí Đào — Hạn: 16/12 — Bằng chứng: `dashboard/*.pbix`
-- [ ] **K4** Ghi kết quả đối chiếu số Power BI so với Python — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
-- [ ] **K5** Chụp ảnh 3 trang cho báo cáo và slide — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
+- [x] **K1** Dựng trang 1 "Thị trường" — Ai: Trí Đào — Hạn: 14/12
+- [x] **K2** Dựng trang 2 "Yếu tố đi cùng giá và lượt bán" — Ai: Trí Đào — Hạn: 15/12
+- [x] **K3** Dựng trang 3 "Giá này có hợp lý không?" — Ai: Trí Đào — Hạn: 16/12 — Bằng chứng: `dashboard/*.pbix`
+- [x] **K4** Ghi kết quả đối chiếu số Power BI so với Python — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
+- [x] **K5** Chụp ảnh 3 trang cho báo cáo và slide — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
 
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`
-- [ ] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
+- [x] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
 - [ ] **M** Rà nội dung từng sheet, viết sheet 00 mục lục — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
 
 ## F–H. Sản phẩm nộp

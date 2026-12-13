@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "988ba48b99554a3d897f",
+  "position": {
+    "x": 300,
+    "y": 250,
+    "z": 1,
+    "height": 420,
+    "width": 780,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SanPham"
+                    }
+                  },
+                  "Property": "item_id"
+                }
+              },
+              "queryRef": "Fact_SanPham.item_id",
+              "nativeQueryRef": "item_id",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_DanhGiaGia"
+                    }
+                  },
+                  "Property": "danh_gia_gia"
+                }
+              },
+              "queryRef": "Dim_DanhGiaGia.danh_gia_gia",
+              "nativeQueryRef": "danh_gia_gia"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact_SanPham"
+                        }
+                      },
+                      "Property": "log_gia_du_doan"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Fact_SanPham.log_gia_du_doan)",
+              "nativeQueryRef": "Tổng log_gia_du_doan",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact_SanPham"
+                        }
+                      },
+                      "Property": "log_price"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Fact_SanPham.log_price)",
+              "nativeQueryRef": "Tổng log_price"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Giá thật (log10) so với giá dự đoán (log10): điểm xa đường chéo là tin đáng xem lại'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

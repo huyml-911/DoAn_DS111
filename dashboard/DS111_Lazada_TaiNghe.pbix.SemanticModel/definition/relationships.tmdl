@@ -1,0 +1,32 @@
+relationship AutoDetected_524a0d39-ff2d-43c1-9ad8-3134e54364f2
+	fromColumn: Fact_SanPham.danh_gia_gia
+	toColumn: Dim_DanhGiaGia.danh_gia_gia
+
+relationship AutoDetected_9fb9ff26-b3a0-4b5e-ac1e-cbcc1f68e4ee
+	fromColumn: Fact_SanPham.dot_thu_thap
+	toColumn: Dim_Dot.dot_thu_thap
+
+relationship AutoDetected_5f45f0a2-7866-4107-b3bd-0c663ac5b063
+	fromColumn: Fact_SanPham.product_group
+	toColumn: Dim_LoaiTaiNghe.product_group
+
+relationship AutoDetected_0beeeddb-156b-48fc-ab4c-5d3a5ed20cd5
+	fromColumn: Fact_SanPham.muc_giam
+	toColumn: Dim_MucGiam.muc_giam
+
+relationship AutoDetected_8ba5a25a-b6f7-40c3-84f1-5e5e887b7524
+	fromColumn: Fact_SanPham.nhom_danh_gia
+	toColumn: Dim_NhomDanhGia.nhom_danh_gia
+
+relationship AutoDetected_e5ff87eb-d5e6-44c6-b2e7-f1538eeb22a6
+	fromColumn: Fact_SanPham.nhom_gia
+	toColumn: Dim_NhomGia.nhom_gia
+
+relationship AutoDetected_8fdaece6-d4e5-44ac-aaf0-91dc5f6cd01f
+	fromColumn: Fact_SanPham.location_group
+	toColumn: Dim_NoiGui.location_group
+
+relationship AutoDetected_77ee4152-b9f5-47bc-9c80-3ecc6e53623b
+	fromColumn: Fact_SanPham.brand_group
+	toColumn: Dim_ThuongHieu.brand_group
+

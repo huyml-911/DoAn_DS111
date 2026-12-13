@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a931d458e49a41c4894f",
+  "displayName": "Yếu tố đi cùng giá",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

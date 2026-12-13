@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "4c747b04975e416290a5",
+  "position": {
+    "x": 300,
+    "y": 570,
+    "z": 3,
+    "height": 490,
+    "width": 780,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TuKhoa"
+                    }
+                  },
+                  "Property": "tu_khoa"
+                }
+              },
+              "queryRef": "TuKhoa.tu_khoa",
+              "nativeQueryRef": "tu_khoa",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TuKhoa"
+                    }
+                  },
+                  "Property": "Giá TV – có từ khóa"
+                }
+              },
+              "queryRef": "TuKhoa.Giá TV – có từ khóa",
+              "nativeQueryRef": "Giá TV – có từ khóa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TuKhoa"
+                    }
+                  },
+                  "Property": "Giá TV – không có từ khóa"
+                }
+              },
+              "queryRef": "TuKhoa.Giá TV – không có từ khóa",
+              "nativeQueryRef": "Giá TV – không có từ khóa"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "TuKhoa"
+                  }
+                },
+                "Property": "tu_khoa"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tính năng ghi trong tên đi cùng mức giá nào? (giá trung vị, đồng)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

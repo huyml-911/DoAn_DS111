@@ -6,3 +6,8 @@ __pycache__/
 # Không thuộc đồ án DS111 / tài liệu của thầy
 PIPELINE_DO_AN_ML.md
 *.pdf
+
+# Power BI project: sao luu tam, cache va cai dat may ca nhan
+dashboard/_sao_luu_*/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

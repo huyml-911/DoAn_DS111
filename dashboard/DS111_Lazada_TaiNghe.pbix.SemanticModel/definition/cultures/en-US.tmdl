@@ -1,0 +1,200 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_measures_.giá_trung_vị_thẻ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures ",
+			          "ConceptualProperty": "Giá trung vị (thẻ)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Giá trung vị": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures_.số_sản_phẩm_thẻ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures ",
+			          "ConceptualProperty": "Số sản phẩm (thẻ)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số sản phẩm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_noigui.location_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_NoiGui",
+			          "ConceptualProperty": "location_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nơi gửi hàng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_sanpham.is_lazmall": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_SanPham",
+			          "ConceptualProperty": "is_lazmall"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "LazMall": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_thuonghieu.brand_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_ThuongHieu",
+			          "ConceptualProperty": "brand_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nhóm thương hiệu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_dot.ten_dot": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Dot",
+			          "ConceptualProperty": "ten_dot"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Đợt thu thập": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_loaitainghe.product_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_LoaiTaiNghe",
+			          "ConceptualProperty": "product_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Loại tai nghe": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_nhomgia.nhom_gia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_NhomGia",
+			          "ConceptualProperty": "nhom_gia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Khoảng giá": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_danhgiagia.danh_gia_gia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_DanhGiaGia",
+			          "ConceptualProperty": "danh_gia_gia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Đánh giá giá": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

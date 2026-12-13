@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ab9fe370367a4667a766",
+  "position": {
+    "x": 20,
+    "y": 720,
+    "z": 103,
+    "height": 200,
+    "width": 260,
+    "tabOrder": 103
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_NoiGui"
+                    }
+                  },
+                  "Property": "location_group"
+                }
+              },
+              "queryRef": "Dim_NoiGui.location_group",
+              "nativeQueryRef": "location_group",
+              "active": true,
+              "displayName": "Nơi gửi hàng"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "38ca162fab084651b713",
+  "position": {
+    "x": 622,
+    "y": 90,
+    "z": 51,
+    "height": 140,
+    "width": 310,
+    "tabOrder": 51
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Số shop"
+                }
+              },
+              "queryRef": "_Measures .Số shop",
+              "nativeQueryRef": "Số shop"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5f63ba3c14dc8c44592b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures "
+              }
+            },
+            "Property": "Số shop"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+table Ref_HeSo_OLS
+	lineageTag: 58d25409-09dc-4948-b146-309aa1a830f3
+
+	column bien
+		dataType: string
+		lineageTag: 399dd8c6-a525-455d-bad3-1df8da63eec7
+		summarizeBy: none
+		sourceColumn: bien
+
+		annotation SummarizationSetBy = Automatic
+
+	column bien_ngan
+		dataType: string
+		lineageTag: 50ce7f33-d6cc-42d8-bfe1-afa7fa7321e4
+		summarizeBy: none
+		sourceColumn: bien_ngan
+
+		annotation SummarizationSetBy = Automatic
+
+	column he_so
+		dataType: double
+		lineageTag: e0877168-9c0e-4110-ab73-d0afc26aeac7
+		summarizeBy: sum
+		sourceColumn: he_so
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sai_so_chuan
+		dataType: double
+		lineageTag: 0d29c4d6-0764-4b52-9868-f6c1b0d3811f
+		summarizeBy: sum
+		sourceColumn: sai_so_chuan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column t
+		dataType: double
+		lineageTag: 8fe26957-b4d1-4d9d-90ba-ced5cd5aeaa1
+		summarizeBy: sum
+		sourceColumn: t
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_value
+		dataType: double
+		lineageTag: b807dd72-a662-40f4-a241-b4f94fc42af2
+		summarizeBy: sum
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_duoi
+		dataType: double
+		lineageTag: 03c2cef1-b7a2-42e9-a4d0-b2d446199292
+		summarizeBy: sum
+		sourceColumn: ci_duoi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_tren
+		dataType: double
+		lineageTag: 085270d2-4596-480c-a521-b952a8b87d9f
+		summarizeBy: sum
+		sourceColumn: ci_tren
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_thay_doi_gia
+		dataType: double
+		lineageTag: f2d8fb2d-4e7c-49b5-a650-ab68aa5f2231
+		summarizeBy: sum
+		sourceColumn: pct_thay_doi_gia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_ci_duoi
+		dataType: double
+		lineageTag: e5a66eb4-d1f2-4b3f-a396-7e72bacb85e8
+		summarizeBy: sum
+		sourceColumn: pct_ci_duoi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_ci_tren
+		dataType: double
+		lineageTag: 69e5942c-97ff-4743-b964-72bf9bdd612c
+		summarizeBy: sum
+		sourceColumn: pct_ci_tren
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column co_y_nghia_5pct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7b25ef4a-7149-4862-8a8a-ae287b8d2616
+		summarizeBy: none
+		sourceColumn: co_y_nghia_5pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ghi_chu
+		dataType: string
+		lineageTag: 41e6a716-4d88-4297-8d8e-0efb8ed974d8
+		summarizeBy: none
+		sourceColumn: ghi_chu
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ref_HeSo_OLS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Ref_HeSo_OLS.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"bien", type text}, {"bien_ngan", type text}, {"he_so", type number}, {"sai_so_chuan", type number}, {"t", type number}, {"p_value", type number}, {"ci_duoi", type number}, {"ci_tren", type number}, {"pct_thay_doi_gia", type number}, {"pct_ci_duoi", type number}, {"pct_ci_tren", type number}, {"co_y_nghia_5pct", type logical}, {"ghi_chu", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

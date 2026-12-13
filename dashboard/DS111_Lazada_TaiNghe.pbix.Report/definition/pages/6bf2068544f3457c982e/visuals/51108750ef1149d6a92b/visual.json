@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "51108750ef1149d6a92b",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 100,
+    "height": 200,
+    "width": 260,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_DanhGiaGia"
+                    }
+                  },
+                  "Property": "danh_gia_gia"
+                }
+              },
+              "queryRef": "Dim_DanhGiaGia.danh_gia_gia",
+              "nativeQueryRef": "danh_gia_gia",
+              "active": true,
+              "displayName": "Đánh giá giá"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

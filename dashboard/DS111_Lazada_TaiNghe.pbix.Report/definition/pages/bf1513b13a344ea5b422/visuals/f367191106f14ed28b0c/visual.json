@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f367191106f14ed28b0c",
+  "position": {
+    "x": 300,
+    "y": 250,
+    "z": 1,
+    "height": 400,
+    "width": 780,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_NhomGia"
+                    }
+                  },
+                  "Property": "nhom_gia"
+                }
+              },
+              "queryRef": "Dim_NhomGia.nhom_gia",
+              "nativeQueryRef": "nhom_gia",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Số sản phẩm"
+                }
+              },
+              "queryRef": "_Measures .Số sản phẩm",
+              "nativeQueryRef": "Số sản phẩm"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_NhomGia"
+                  }
+                },
+                "Property": "nhom_gia"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Giá phân bố thế nào? (4 nhóm theo tứ phân vị giá)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ea44e01f2f7e4336dcbd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_NhomGia"
+              }
+            },
+            "Property": "nhom_gia"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5b68435b878bcfe3b911",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures "
+              }
+            },
+            "Property": "Số sản phẩm"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
