@@ -55,6 +55,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **A4** Giữ hay bỏ tin Kinera 77,2 triệu — Ai: cả nhóm (họp) — Hạn: 14/12
 - [ ] **A5** Câu cam kết dùng AI (ghi ở mục Giới thiệu và slide 3) — Ai: cả nhóm (họp) — Hạn: 14/12
 - [ ] **A6** Có ghi đã tham khảo cách tổ chức repo của nhóm khác không — Ai: cả nhóm (họp) — Hạn: 14/12
+- [x] **A0** Tài liệu họp 14/12: bảng điền thông tin, đề xuất cho A4 và A6, 2 bản nháp câu cam kết AI — Ai: Claude, Trí Đào chủ trì — Hạn: 14/12 — Bằng chứng: `docs/hop_nhom_14_12.md`
 
 ## B–E. Nội dung báo cáo (bản nháp Markdown, chưa đổ vào template)
 - [x] **C** Bảng mô tả 16 cột cốt lõi, tính bằng code — Ai: Claude — Bằng chứng: `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`
@@ -64,7 +65,8 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **E2** Mục 2 Mô tả bộ dữ liệu (cách thu thập + bảng 16 cột) — Ai: Huy Lê — Hạn: 14/12 — Bằng chứng: `bao_cao/noi_dung/muc2_mo_ta_du_lieu.md`
 - [ ] **E3** Mục 3 Phương pháp phân tích (hình quy trình, khung mô hình) — Ai: Trí Phan — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc3_phuong_phap.md`
 - [ ] **E4** Mục 4 Phân tích thăm dò — Ai: Huy Lê — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc4_tham_do.md`
-- [ ] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) — Ai: Trí Phan (5.1–5.3), Trí Đào (5.4 dashboard) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
+- [ ] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
+- [x] **E54** Mục 5.4 Dashboard và workbook (bản nháp, Trí Đào đọc lại và sửa thành lời của mình) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_4_dashboard_workbook.md`
 - [ ] **E6** Mục 6 Kết luận + tài liệu tham khảo + phụ lục phân công — Ai: Trí Phan — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc6_ket_luan.md`
 - [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết) — Hạn: 17/12
 
@@ -88,13 +90,16 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **F2** Kiểm tra 5–10 trang, không có code trong thân bài, tài liệu tham khảo đúng style — Ai: cả nhóm — Hạn: 19/12
 - [ ] **F3** Xuất PDF — Ai: Trí Đào — Hạn: 21/12 — Bằng chứng: `bao_cao/*_Bao_cao.pdf`
 - [ ] **G** Slide (khoảng 15 slide, 10 phút) — Ai: mỗi người làm slide phần mình; Huy Lê gộp và thống nhất giao diện — Hạn: 20/12 — Bằng chứng: `bao_cao/*_Slide.pptx`
+- [x] **GTD** Nội dung slide dashboard (slide 14) + lời nói — Ai: Trí Đào — Hạn: 19/12 — Bằng chứng: `docs/slide_va_demo_tri_dao.md`
 - [ ] **H** File hỏi–đáp vấn đáp (mỗi người khoảng 10 câu, có câu về dashboard và workbook) — Ai: mỗi người 10 câu về phần mình; Trí Phan gộp — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap_van_dap.md`
+- [x] **HTD** 11 câu hỏi–đáp phần dashboard, workbook — Ai: Trí Đào — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap/hoi_dap_tri_dao.md`
 
 ## Trước ngày nộp
 - [ ] **N1** Chạy lại toàn bộ notebook, `python tools/kiem_tra_tien_do.py` báo "không có vấn đề" — Ai: Claude + Trí Đào — Hạn: 21/12
 - [ ] **N2** Cập nhật README (số liệu, cấu trúc thư mục có `dashboard/`, `bao_cao/`) — Ai: Claude — Hạn: 21/12
 - [ ] **N3** Merge nhánh lên `main` — Ai: Trí Đào — Hạn: 21/12
 - [ ] **N4** Tên file bắt đầu bằng tên nhóm, không nén, data > 50 MB thì để link Drive — Ai: Huy Lê — Hạn: 21/12
+- [x] **N5a** Kịch bản demo 5 phút: chuẩn bị, bảng thời gian, xử lý sự cố — Ai: Trí Đào — Hạn: 20/12 — Bằng chứng: `docs/slide_va_demo_tri_dao.md`
 - [ ] **N5** Tập demo 5 phút trên 1 laptop: mở sẵn báo cáo, slide, code (chế độ sáng), dashboard — Ai: cả nhóm; Trí Đào viết kịch bản demo — Hạn: 23/12
 
 ## Tùy chọn (chỉ làm nếu còn thời gian)

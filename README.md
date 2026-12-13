@@ -50,6 +50,16 @@ Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy t
 | Cây quyết định (sâu 5): CV theo shop / test `tap` / test `tap_shop` | 0,410 / 0,570 / 0,376 | notebook 06, Tổng kết |
 | Gradient Boosting (100 cây): CV theo shop / test `tap` / test `tap_shop` | 0,587 / 0,654 / 0,576 | notebook 06, Tổng kết |
 | Tin "đáng xem lại" cho người mua (giá thật / dự đoán ≥ 2 hoặc ≤ 0,5) | 177 + 155 trên 1499 tin | notebook 05, Tổng kết |
+| Dashboard Power BI: đối chiếu measure DAX với Python (9 chỉ số × 8 ngữ cảnh lọc) | khớp **72/72** | `dashboard/ket_qua_doi_chieu.csv` |
+
+## 4b. Dashboard Power BI và workbook Excel
+
+| Sản phẩm | File | Ghi chú |
+|---|---|---|
+| Dashboard 3 trang: Thị trường, Yếu tố đi cùng giá, Giá có hợp lý không | `dashboard/DS111_Lazada_TaiNghe.pbix` (bản nộp); `dashboard/DS111_Lazada_TaiNghe.pbix.pbip` (project, sửa được bằng văn bản) | thiết kế, DAX, cách dựng: `dashboard/THIET_KE_DASHBOARD.md`; ảnh: `bao_cao/hinh/dashboard_trang1–3.png` |
+| Dữ liệu cho dashboard (hình sao: 1 Fact, 8 Dim, 4 bảng kết quả) | `dashboard/du_lieu/*.csv` | tạo bằng `python src/xuat_power_bi.py` (tự kiểm tra khóa) |
+| Đối chiếu số | `dashboard/ket_qua_doi_chieu.csv` | `python tools/doi_chieu_power_bi.py` khi Power BI đang mở dashboard |
+| Workbook 13 sheet (từ điển, chất lượng, nhật ký làm sạch, kiểm định, mô hình, mẫu đối chiếu thô/sạch) | `bao_cao/Workbook_DS111_Lazada.xlsx` | tạo bằng `python tools/tao_workbook.py`; mọi ô là giá trị, không có công thức |
 
 ## 5. Cách chạy
 
@@ -89,9 +99,17 @@ DoAn_DS111/
 ├─ notebooks/                 ← 01 làm sạch, 02 EDA, 03 kiểm định, 04 đặc trưng, 05 mô hình, 06 so sánh mô hình
 ├─ src/                       ← dac_trung.py, mo_hinh_gia.py (lớp OOP), tao_abt.py
 ├─ models/                    ← kho công thức, mô hình đã lưu (JSON), nhật ký thí nghiệm
-├─ bao_cao/hinh/              ← 12 hình chính (PNG, 200 dpi) xuất từ notebook
-├─ docs/                      ← so sánh với repo tham khảo
-└─ tools/kiem_tra_tien_do.py
+├─ Model/                     ← mô hình M2c dùng thật (JSON), trọng số, so sánh 3 mô hình
+├─ dashboard/                 ← dashboard Power BI (.pbix, .pbip), dữ liệu xuất, đối chiếu số, hướng dẫn
+├─ bao_cao/
+│  ├─ hinh/                   ← 12 hình chính từ notebook + 3 ảnh dashboard
+│  ├─ bang/                   ← bảng notebook xuất ra (cho workbook, dashboard)
+│  ├─ so_lieu/                ← bảng mô tả 16 cột cốt lõi
+│  ├─ noi_dung/               ← bản nháp từng mục báo cáo (Markdown)
+│  └─ Workbook_DS111_Lazada.xlsx
+├─ docs/                      ← kế hoạch báo cáo/slide, hỏi–đáp, kịch bản demo, so sánh với repo tham khảo
+├─ CHECKLIST.md               ← việc còn lại, người làm, hạn
+└─ tools/                     ← kiểm tra tiến độ, tạo workbook, dựng/đối chiếu dashboard
 ```
 
 ### Hình cho báo cáo (`bao_cao/hinh/`)
@@ -115,13 +133,13 @@ Các hình được lưu tự động khi chạy notebook (hàm `luu_hinh` ở �
 
 ## 7. Phân công
 
-Chi tiết trong `PHAN_CONG_CONG_VIEC.md`. Nhóm tự điền họ tên.
+Chi tiết trong `PHAN_CONG_CONG_VIEC.md` (mục 1b) và `CHECKLIST.md`.
 
-| Thành viên | Họ tên | Phụ trách |
+| Họ tên | Phần đã làm | Phần báo cáo, slide (GĐ7–GĐ8) |
 |---|---|---|
-| TV1 | ……… | Đặt vấn đề, hiểu dữ liệu, làm sạch, kiểm định (GĐ0, GĐ2, GĐ3, GĐ5); ghép báo cáo |
-| TV2 | ……… | Mô hình dự đoán giá (GĐ6) |
-| TV3 | ……… | EDA, dashboard, slide (GĐ4, GĐ7) |
+| Trí Đào | làm sạch, EDA, mô hình bản đầu, README, công cụ kiểm tra; **dashboard Power BI** | mục 5.4, slide dashboard, demo |
+| Huy Lê | cào dữ liệu, chạy lại notebook 01–03, notebook 04 | mục 1, 2, 4; hình quy trình; gộp slide |
+| Trí Phan | ANOVA (notebook 03), cải tiến mô hình (notebook 05, 06) | mục 3, 5.1–5.3, 6; khuyến nghị; gộp hỏi–đáp |
 
 ## 8. Tài liệu liên quan
 
