@@ -75,7 +75,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **K1** Dựng trang 1 "Thị trường" — Ai: Trí Đào — Hạn: 14/12
 - [ ] **K2** Dựng trang 2 "Yếu tố đi cùng giá và lượt bán" — Ai: Trí Đào — Hạn: 15/12
 - [ ] **K3** Dựng trang 3 "Giá này có hợp lý không?" — Ai: Trí Đào — Hạn: 16/12 — Bằng chứng: `dashboard/*.pbix`
-- [ ] **K4** Ghi kết quả đối chiếu số Power BI so với Python — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
+- [x] **K4** Ghi kết quả đối chiếu số Power BI so với Python — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
 - [ ] **K5** Chụp ảnh 3 trang cho báo cáo và slide — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
 
 ## L–M. Workbook Excel
