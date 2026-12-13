@@ -1,0 +1,118 @@
+table Ref_ANOVA
+	lineageTag: 5545a76e-34b5-4751-9662-bdc0c91bbea0
+
+	column 'Giả thuyết'
+		dataType: string
+		lineageTag: b3af968e-a0d0-48fa-9657-47cf7866c822
+		summarizeBy: none
+		sourceColumn: Giả thuyết
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Biến số'
+		dataType: string
+		lineageTag: 98b49f7b-9bfb-4d4d-a107-f3881c550718
+		summarizeBy: none
+		sourceColumn: Biến số
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Yếu tố'
+		dataType: string
+		lineageTag: 5fb48aa3-41ab-4a30-ac6f-3df78d5efe9d
+		summarizeBy: none
+		sourceColumn: Yếu tố
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Số nhóm'
+		dataType: int64
+		formatString: 0
+		lineageTag: 768d6f7e-d9c7-4b25-b948-62cf886c26d6
+		summarizeBy: sum
+		sourceColumn: Số nhóm
+
+		annotation SummarizationSetBy = Automatic
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: bfee4510-febd-4104-9871-5df00fbe5edc
+		summarizeBy: sum
+		sourceColumn: n
+
+		annotation SummarizationSetBy = Automatic
+
+	column F
+		dataType: double
+		lineageTag: b898a4a3-efec-43aa-9fb2-89533dc0b81a
+		summarizeBy: sum
+		sourceColumn: F
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_value
+		dataType: double
+		formatString: 0.00E+00
+		lineageTag: b3ead4d0-7d38-44de-8e4b-e14d45699407
+		summarizeBy: sum
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eta2
+		dataType: double
+		lineageTag: 91fff05d-463d-405f-ba88-6a1895610e98
+		summarizeBy: sum
+		sourceColumn: eta2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ket_luan
+		dataType: string
+		lineageTag: 5a06989d-4956-4e2d-a758-a84afcb0892a
+		summarizeBy: none
+		sourceColumn: ket_luan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Levene p'
+		dataType: double
+		lineageTag: 08e0b166-660a-4910-856b-460a1ac44748
+		summarizeBy: sum
+		sourceColumn: Levene p
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Kruskal–Wallis p'
+		dataType: double
+		lineageTag: d9c2096b-459c-49af-9cae-ae91d478ba13
+		summarizeBy: sum
+		sourceColumn: Kruskal–Wallis p
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ref_ANOVA = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Ref_ANOVA.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Giả thuyết", type text}, {"Biến số", type text}, {"Yếu tố", type text}, {"Số nhóm", Int64.Type}, {"n", Int64.Type}, {"F", type number}, {"p_value", type number}, {"eta2", type number}, {"ket_luan", type text}, {"Levene p", type number}, {"Kruskal–Wallis p", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

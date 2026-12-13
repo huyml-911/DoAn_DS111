@@ -1,0 +1,34 @@
+table Dim_Dot
+	lineageTag: 9b389cd4-d423-4e46-b977-4a240b5a74b3
+
+	column dot_thu_thap
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bd4f249-b476-4cf1-9e8d-30d8308ed556
+		summarizeBy: none
+		sourceColumn: dot_thu_thap
+
+		annotation SummarizationSetBy = Automatic
+
+	column ten_dot
+		dataType: string
+		lineageTag: be86ce6d-a2a3-42bc-ab30-c4cb19f072e2
+		summarizeBy: none
+		sourceColumn: ten_dot
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Dot = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Dim_Dot.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"dot_thu_thap", Int64.Type}, {"ten_dot", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

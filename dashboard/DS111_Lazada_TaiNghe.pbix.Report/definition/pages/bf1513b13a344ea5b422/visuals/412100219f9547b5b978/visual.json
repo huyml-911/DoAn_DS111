@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "412100219f9547b5b978",
+  "position": {
+    "x": 944,
+    "y": 90,
+    "z": 52,
+    "height": 140,
+    "width": 310,
+    "tabOrder": 52
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Giá trung vị (thẻ)"
+                }
+              },
+              "queryRef": "_Measures .Giá trung vị (thẻ)",
+              "nativeQueryRef": "Giá trung vị (thẻ)",
+              "displayName": "Giá trung vị"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

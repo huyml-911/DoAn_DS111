@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "afa843312e794f6c8aa0",
+  "position": {
+    "x": 1420,
+    "y": 920,
+    "z": 5,
+    "height": 140,
+    "width": 480,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Giá dự đoán ngoài mẫu: mỗi tin được chấm bởi mô hình không học tin đó (notebook 05 mục 8).",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\"Đắt/rẻ hơn hẳn\" = giá thật ≥ 2 lần hoặc ≤ 0,5 lần giá dự đoán: gợi ý để xem kỹ, không phải kết luận bán sai giá.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

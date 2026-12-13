@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact_SanPham","Dim_DanhGiaGia","Dim_Dot","Dim_LoaiTaiNghe","Dim_MucGiam","Dim_NhomDanhGia","Dim_NhomGia","Dim_NoiGui","Dim_ThuongHieu","Ref_ANOVA","Ref_HeSo_OLS","Ref_PheuLamSach","Ref_SoSanhMoHinh","_Measures","_Measures "]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_SanPham
+ref table Dim_DanhGiaGia
+ref table Dim_Dot
+ref table Dim_LoaiTaiNghe
+ref table Dim_MucGiam
+ref table Dim_NhomDanhGia
+ref table Dim_NhomGia
+ref table Dim_NoiGui
+ref table Dim_ThuongHieu
+ref table Ref_ANOVA
+ref table Ref_HeSo_OLS
+ref table Ref_PheuLamSach
+ref table Ref_SoSanhMoHinh
+ref table '_Measures '
+ref table TuKhoa
+
+ref cultureInfo en-US
+

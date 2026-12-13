@@ -1,0 +1,145 @@
+table Ref_SoSanhMoHinh
+	lineageTag: 246bd121-d696-439e-9e7a-ab7853714f42
+
+	column mo_hinh
+		dataType: string
+		lineageTag: b0e57f57-a147-4374-a8a8-ae06082524ab
+		summarizeBy: none
+		sourceColumn: mo_hinh
+
+		annotation SummarizationSetBy = Automatic
+
+	column cv_ngau_nhien
+		dataType: double
+		lineageTag: a36838db-0178-462b-a3c0-8c6e750d7571
+		summarizeBy: sum
+		sourceColumn: cv_ngau_nhien
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cv_theo_shop
+		dataType: double
+		lineageTag: a1dd979c-08df-40ab-af1c-58cf1cc7b877
+		summarizeBy: sum
+		sourceColumn: cv_theo_shop
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cv_shop_thap_nhat
+		dataType: double
+		lineageTag: 1e70301e-0a2d-45ac-aa6b-ff994db46e67
+		summarizeBy: sum
+		sourceColumn: cv_shop_thap_nhat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cv_shop_cao_nhat
+		dataType: double
+		lineageTag: 61b6acb7-73c6-4ade-8f7c-1474e01b3b2f
+		summarizeBy: sum
+		sourceColumn: cv_shop_cao_nhat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_r2
+		dataType: double
+		lineageTag: 28260309-63c6-47c8-9d0b-c92e55524ae3
+		summarizeBy: sum
+		sourceColumn: test_tap_r2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_shop_r2
+		dataType: double
+		lineageTag: 67256c6f-a956-41df-81a2-958f5862a116
+		summarizeBy: sum
+		sourceColumn: test_tap_shop_r2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_rmse_log
+		dataType: double
+		lineageTag: f9ae5a80-7217-4693-aa54-27beff3cc715
+		summarizeBy: sum
+		sourceColumn: test_tap_rmse_log
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_shop_rmse_log
+		dataType: double
+		lineageTag: ddf416ce-9725-46fb-8b3a-1f1de1d646fe
+		summarizeBy: sum
+		sourceColumn: test_tap_shop_rmse_log
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_mae_log
+		dataType: double
+		lineageTag: e85d6ad2-b855-4cdd-ad3c-a4baa1968063
+		summarizeBy: sum
+		sourceColumn: test_tap_mae_log
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_shop_mae_log
+		dataType: double
+		lineageTag: 5aa63bcb-f47a-47f0-98de-0d0ec10aebdc
+		summarizeBy: sum
+		sourceColumn: test_tap_shop_mae_log
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_sai_so_tv_pct
+		dataType: double
+		lineageTag: 07ca5e06-ef3b-4958-a6f8-7e3b65f07122
+		summarizeBy: sum
+		sourceColumn: test_tap_sai_so_tv_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_tap_shop_sai_so_tv_pct
+		dataType: double
+		lineageTag: 51b138f4-54a2-45b1-82d5-f1cd570099e5
+		summarizeBy: sum
+		sourceColumn: test_tap_shop_sai_so_tv_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ref_SoSanhMoHinh = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Ref_SoSanhMoHinh.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"mo_hinh", type text}, {"cv_ngau_nhien", type number}, {"cv_theo_shop", type number}, {"cv_shop_thap_nhat", type number}, {"cv_shop_cao_nhat", type number}, {"test_tap_r2", type number}, {"test_tap_shop_r2", type number}, {"test_tap_rmse_log", type number}, {"test_tap_shop_rmse_log", type number}, {"test_tap_mae_log", type number}, {"test_tap_shop_mae_log", type number}, {"test_tap_sai_so_tv_pct", type number}, {"test_tap_shop_sai_so_tv_pct", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

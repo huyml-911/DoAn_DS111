@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7376338839f8483a822b",
+  "position": {
+    "x": 1266,
+    "y": 90,
+    "z": 53,
+    "height": 140,
+    "width": 310,
+    "tabOrder": 53
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Lượt bán trung vị"
+                }
+              },
+              "queryRef": "_Measures .Lượt bán trung vị",
+              "nativeQueryRef": "Lượt bán trung vị"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

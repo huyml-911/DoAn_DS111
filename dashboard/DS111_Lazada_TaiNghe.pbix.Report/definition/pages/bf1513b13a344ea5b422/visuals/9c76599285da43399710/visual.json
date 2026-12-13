@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9c76599285da43399710",
+  "position": {
+    "x": 1588,
+    "y": 90,
+    "z": 54,
+    "height": 140,
+    "width": 310,
+    "tabOrder": 54
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "% LazMall"
+                }
+              },
+              "queryRef": "_Measures .% LazMall",
+              "nativeQueryRef": "% LazMall"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

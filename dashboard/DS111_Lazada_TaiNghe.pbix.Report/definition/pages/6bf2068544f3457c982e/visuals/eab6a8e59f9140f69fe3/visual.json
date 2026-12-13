@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "eab6a8e59f9140f69fe3",
+  "position": {
+    "x": 1420,
+    "y": 690,
+    "z": 4,
+    "height": 220,
+    "width": 480,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_SoSanhMoHinh"
+                    }
+                  },
+                  "Property": "mo_hinh"
+                }
+              },
+              "queryRef": "Ref_SoSanhMoHinh.mo_hinh",
+              "nativeQueryRef": "mo_hinh"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_SoSanhMoHinh"
+                    }
+                  },
+                  "Property": "cv_theo_shop"
+                }
+              },
+              "queryRef": "Ref_SoSanhMoHinh.cv_theo_shop",
+              "nativeQueryRef": "cv_theo_shop"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_SoSanhMoHinh"
+                    }
+                  },
+                  "Property": "test_tap_r2"
+                }
+              },
+              "queryRef": "Ref_SoSanhMoHinh.test_tap_r2",
+              "nativeQueryRef": "test_tap_r2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_SoSanhMoHinh"
+                    }
+                  },
+                  "Property": "test_tap_shop_r2"
+                }
+              },
+              "queryRef": "Ref_SoSanhMoHinh.test_tap_shop_r2",
+              "nativeQueryRef": "test_tap_shop_r2"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Vì sao giữ hồi quy tuyến tính? (R², notebook 06)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "838aced0aade4db8af52",
+  "position": {
+    "x": 1364,
+    "y": 90,
+    "z": 52,
+    "height": 140,
+    "width": 520,
+    "tabOrder": 52
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Tỉ số giá thật / dự đoán (trung vị)"
+                }
+              },
+              "queryRef": "_Measures .Tỉ số giá thật / dự đoán (trung vị)",
+              "nativeQueryRef": "Tỉ số giá thật / dự đoán (trung vị)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

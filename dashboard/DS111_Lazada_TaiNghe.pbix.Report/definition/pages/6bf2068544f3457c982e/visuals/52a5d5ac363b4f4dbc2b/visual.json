@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "52a5d5ac363b4f4dbc2b",
+  "position": {
+    "x": 300,
+    "y": 90,
+    "z": 50,
+    "height": 140,
+    "width": 520,
+    "tabOrder": 50
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures "
+                    }
+                  },
+                  "Property": "Số tin đắt hơn hẳn"
+                }
+              },
+              "queryRef": "_Measures .Số tin đắt hơn hẳn",
+              "nativeQueryRef": "Số tin đắt hơn hẳn"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

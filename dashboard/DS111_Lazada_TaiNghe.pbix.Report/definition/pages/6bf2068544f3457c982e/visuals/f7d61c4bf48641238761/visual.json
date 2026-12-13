@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f7d61c4bf48641238761",
+  "position": {
+    "x": 1100,
+    "y": 250,
+    "z": 2,
+    "height": 420,
+    "width": 800,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_HeSo_OLS"
+                    }
+                  },
+                  "Property": "bien_ngan"
+                }
+              },
+              "queryRef": "Ref_HeSo_OLS.bien_ngan",
+              "nativeQueryRef": "bien_ngan",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Ref_HeSo_OLS"
+                        }
+                      },
+                      "Property": "pct_thay_doi_gia"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Ref_HeSo_OLS.pct_thay_doi_gia)",
+              "nativeQueryRef": "Tổng pct_thay_doi_gia"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Ref_HeSo_OLS"
+                      }
+                    },
+                    "Property": "pct_thay_doi_gia"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% thay đổi giá theo mô hình M2c, khi các yếu tố khác giữ nguyên (phí ship tính theo 100 nghìn đồng, chặn ở 100 nghìn)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

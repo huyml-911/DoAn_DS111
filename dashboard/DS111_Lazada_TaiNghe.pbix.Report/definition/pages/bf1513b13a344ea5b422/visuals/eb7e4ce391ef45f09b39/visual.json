@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "eb7e4ce391ef45f09b39",
+  "position": {
+    "x": 1100,
+    "y": 670,
+    "z": 4,
+    "height": 390,
+    "width": 800,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_PheuLamSach"
+                    }
+                  },
+                  "Property": "buoc"
+                }
+              },
+              "queryRef": "Ref_PheuLamSach.buoc",
+              "nativeQueryRef": "buoc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_PheuLamSach"
+                    }
+                  },
+                  "Property": "mo_ta"
+                }
+              },
+              "queryRef": "Ref_PheuLamSach.mo_ta",
+              "nativeQueryRef": "mo_ta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ref_PheuLamSach"
+                    }
+                  },
+                  "Property": "so_dong"
+                }
+              },
+              "queryRef": "Ref_PheuLamSach.so_dong",
+              "nativeQueryRef": "so_dong"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ref_PheuLamSach"
+                  }
+                },
+                "Property": "buoc"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nhật ký làm sạch 1550 → 1499 dòng: 43 bước, số dòng (hoặc ô) ảnh hưởng ở từng bước (bảng tĩnh)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

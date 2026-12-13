@@ -1,0 +1,51 @@
+table TuKhoa
+	lineageTag: ee9b6dca-4aad-4bff-b394-bde34a8f387b
+
+	measure 'Giá TV – có từ khóa' =
+			
+			SWITCH ( SELECTEDVALUE ( TuKhoa[tu_khoa] ),
+			    "Chống ồn (ANC)",    CALCULATE ( [Giá trung vị], Fact_SanPham[kw_anc] = 1 ),
+			    "AI dịch",           CALCULATE ( [Giá trung vị], Fact_SanPham[kw_ai_dich] = 1 ),
+			    "Màn hình / LED",    CALCULATE ( [Giá trung vị], Fact_SanPham[kw_man_hinh_led] = 1 ),
+			    "Mượn tên hãng lớn", CALCULATE ( [Giá trung vị], Fact_SanPham[name_mentions_big_brand] = 1 ) )
+		lineageTag: 88455a81-a9aa-475a-babd-e3eb8232db06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Giá TV – không có từ khóa' =
+			
+			SWITCH ( SELECTEDVALUE ( TuKhoa[tu_khoa] ),
+			    "Chống ồn (ANC)",    CALCULATE ( [Giá trung vị], Fact_SanPham[kw_anc] = 0 ),
+			    "AI dịch",           CALCULATE ( [Giá trung vị], Fact_SanPham[kw_ai_dich] = 0 ),
+			    "Màn hình / LED",    CALCULATE ( [Giá trung vị], Fact_SanPham[kw_man_hinh_led] = 0 ),
+			    "Mượn tên hãng lớn", CALCULATE ( [Giá trung vị], Fact_SanPham[name_mentions_big_brand] = 0,
+			                                     KEEPFILTERS ( Dim_ThuongHieu[brand_group] = "Không thương hiệu" ) ) )
+		lineageTag: 641c7dfd-432f-4b05-99b7-21d45946bce9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tu_khoa
+		lineageTag: d417303d-ea8d-4ff6-9f3a-8012ee292cf0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tu_khoa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column thu_tu
+		formatString: 0
+		lineageTag: 9669c4a5-541d-4309-b09c-0898a0a7c937
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [thu_tu]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TuKhoa = calculated
+		mode: import
+		source =
+				DATATABLE ( "tu_khoa", STRING, "thu_tu", INTEGER,
+				    { { "Chống ồn (ANC)", 1 }, { "AI dịch", 2 }, { "Màn hình / LED", 3 }, { "Mượn tên hãng lớn", 4 } } )
+
+	annotation PBI_Id = 2a02afafb8f043b6a29dd91549f0cda0
+

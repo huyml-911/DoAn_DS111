@@ -1,0 +1,107 @@
+table '_Measures '
+	lineageTag: 8543799f-75b2-4a0a-a881-c301e3bf2e21
+
+	measure 'Số sản phẩm' = COUNTROWS ( Fact_SanPham )
+		formatString: 0
+		lineageTag: 9f5b4605-7db4-4f5d-95cf-e03e33a68f9c
+
+		changedProperty = IsHidden
+
+	measure 'Số shop' = DISTINCTCOUNT ( Fact_SanPham[seller_name] )
+		formatString: 0
+		lineageTag: aa858e04-0d83-4629-85ef-937059f5e037
+
+		changedProperty = IsHidden
+
+	measure 'Lượt bán trung vị' = ```
+			MEDIAN ( Fact_SanPham[sold_num] )          -- ô trống (không hiện lượt bán) tự bị bỏ qua
+			
+			```
+		formatString: #,0
+		lineageTag: f4e05df5-db8a-42ee-a654-a5e99bd8563e
+
+		changedProperty = IsHidden
+
+	measure 'Giá trung vị' = ```
+			MEDIAN ( Fact_SanPham[price] )
+			
+			```
+		formatString: #,0
+		lineageTag: 23357261-96fe-4c9b-a6eb-446e49eb4865
+
+		changedProperty = IsHidden
+
+	measure 'Tổng lượt bán' = ```
+			SUM ( Fact_SanPham[sold_num] )
+			
+			```
+		formatString: 0
+		lineageTag: 7883b134-4281-4d1c-8545-2a5e6fe882ef
+
+	measure '% LazMall' = ```
+			DIVIDE ( CALCULATE ( [Số sản phẩm], Fact_SanPham[is_lazmall] = 1 ), [Số sản phẩm] ) * 100
+			
+			```
+		formatString: 0.0
+		lineageTag: dbb9ba67-4450-4cb3-b4c6-06499ffaa1f3
+
+	measure '% đạt 5 sao' = ```
+			AVERAGE ( Fact_SanPham[dat_5_sao] ) * 100        -- chỉ tính sản phẩm có điểm sao
+			
+			```
+		formatString: 0.0
+		lineageTag: 46ee724a-82f1-4911-81f0-40b0e271c351
+
+	measure 'Số tin đắt hơn hẳn' = ```
+			CALCULATE ( [Số sản phẩm], KEEPFILTERS ( Fact_SanPham[danh_gia_gia] = "đắt hơn hẳn (≥ 2 lần)" ) )
+			
+			```
+		formatString: 0
+		lineageTag: 7dc649ca-268b-443a-bb04-b7eeca30b67c
+
+	measure 'Số tin rẻ hơn hẳn' = ```
+			CALCULATE ( [Số sản phẩm], KEEPFILTERS ( Fact_SanPham[danh_gia_gia] = "rẻ hơn hẳn (≤ 0,5 lần)" ) )
+			
+			```
+		formatString: 0
+		lineageTag: 172c727a-0e94-44e3-bf9a-cd77105d175b
+
+	measure 'Tỉ số giá thật / dự đoán (trung vị)' = ```
+			MEDIAN ( Fact_SanPham[ty_so_that_du_doan] )
+			
+			```
+		formatString: 0.000
+		lineageTag: 97b6105d-1159-4327-b8f9-b89453436ac4
+
+	measure '% lượt bán của nhóm' =
+			
+			DIVIDE ( [Tổng lượt bán], CALCULATE ( [Tổng lượt bán], ALLSELECTED ( Fact_SanPham[seller_name] ) ) ) * 100
+		formatString: 0.0
+		lineageTag: dc60ada1-5c0e-4b99-9a6c-bd7d1f2b5eba
+
+	measure 'Nhãn n' = ```
+			"n = " & FORMAT ( [Số sản phẩm], "#,0" )
+			
+			```
+		lineageTag: 8cfe290a-492d-4294-a25d-0770876783e6
+
+	measure 'Số sản phẩm (thẻ)' = SUBSTITUTE ( FORMAT ( [Số sản phẩm], "#,0" ), ",", "." )
+		lineageTag: 101fb99e-7007-4f49-a586-3e489291088d
+
+	measure 'Giá trung vị (thẻ)' = SUBSTITUTE ( FORMAT ( [Giá trung vị], "#,0" ), ",", "." ) & " đ"
+		lineageTag: 19828142-ca4a-4c41-95e5-276bd7a5502b
+
+	partition '_Measures ' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

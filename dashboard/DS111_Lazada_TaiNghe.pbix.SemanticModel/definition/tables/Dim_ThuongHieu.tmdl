@@ -1,0 +1,45 @@
+table Dim_ThuongHieu
+	lineageTag: 95504f48-e573-4dc4-b1fa-18b30daa95b7
+
+	column brand_group
+		dataType: string
+		lineageTag: 21fc2999-8e69-472b-9bae-6b4ece42c5d8
+		summarizeBy: none
+		sourceColumn: brand_group
+		sortByColumn: thu_tu
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column thu_tu
+		dataType: int64
+		formatString: 0
+		lineageTag: 7940c50d-3b45-4e0a-bc93-36bf3bc60fa3
+		summarizeBy: none
+		sourceColumn: thu_tu
+
+		annotation SummarizationSetBy = Automatic
+
+	column mau
+		dataType: string
+		lineageTag: 8e31dd3f-0488-4352-a314-7f25c82e1b20
+		summarizeBy: none
+		sourceColumn: mau
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_ThuongHieu = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\MINHTRIHOCCODE\HOCKI5\DS111\Đồ án\DoAn_DS111_bao_cao\dashboard\du_lieu\Dim_ThuongHieu.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"brand_group", type text}, {"thu_tu", Int64.Type}, {"mau", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

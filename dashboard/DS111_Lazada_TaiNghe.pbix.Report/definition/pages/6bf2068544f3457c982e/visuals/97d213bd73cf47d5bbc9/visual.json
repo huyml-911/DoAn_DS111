@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "97d213bd73cf47d5bbc9",
+  "position": {
+    "x": 20,
+    "y": 510,
+    "z": 102,
+    "height": 200,
+    "width": 260,
+    "tabOrder": 102
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_LoaiTaiNghe"
+                    }
+                  },
+                  "Property": "product_group"
+                }
+              },
+              "queryRef": "Dim_LoaiTaiNghe.product_group",
+              "nativeQueryRef": "product_group",
+              "active": true,
+              "displayName": "Loại tai nghe"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9ac959c2cae940b9a0f3",
+  "position": {
+    "x": 20,
+    "y": 300,
+    "z": 101,
+    "height": 200,
+    "width": 260,
+    "tabOrder": 101
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_ThuongHieu"
+                    }
+                  },
+                  "Property": "brand_group"
+                }
+              },
+              "queryRef": "Dim_ThuongHieu.brand_group",
+              "nativeQueryRef": "brand_group",
+              "active": true,
+              "displayName": "Nhóm thương hiệu"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "38fd59ce9bfd9e508ef6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_ThuongHieu"
+              }
+            },
+            "Property": "brand_group"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
