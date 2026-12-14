@@ -61,7 +61,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [x] **C** Bảng mô tả 16 cột cốt lõi, tính bằng code — Ai: Claude — Bằng chứng: `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`
 - [ ] **B** Tổng hợp và khuyến nghị cho người mua (mục 5.3) — Ai: Trí Phan + Claude — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc5_3_khuyen_nghi.md`
 - [x] **D** Hình quy trình tự vẽ — Ai: Huy Lê + Claude — Hạn: 14/12 — Bằng chứng: `bao_cao/hinh/hinh_00_quy_trinh.png`
-- [ ] **E1** Mục 1 Giới thiệu (2 đoạn, có cam kết) — Ai: Huy Lê — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc1_gioi_thieu.md`
+- [x] **E1** Mục 1 Giới thiệu (2 đoạn, có cam kết) — Ai: Huy Lê — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc1_gioi_thieu.md`
 - [x] **E2** Mục 2 Mô tả bộ dữ liệu (cách thu thập + bảng 16 cột) — Ai: Huy Lê — Hạn: 14/12 — Bằng chứng: `bao_cao/noi_dung/muc2_mo_ta_du_lieu.md`
 - [ ] **E3** Mục 3 Phương pháp phân tích (hình quy trình, khung mô hình) — Ai: Trí Phan — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc3_phuong_phap.md`
 - [x] **E4** Mục 4 Phân tích thăm dò — Ai: Huy Lê — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc4_tham_do.md`
