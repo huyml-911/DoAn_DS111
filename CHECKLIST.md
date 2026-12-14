@@ -46,6 +46,8 @@ Nhóm 3 người: **Trí Đào**, **Trí Phan**, **Huy Lê**. Mỗi người kho
 | **Trí Phan** | ANOVA (notebook 03), cải tiến mô hình (notebook 05, 06) | Báo cáo **mục 3, 5.1–5.3, 6** (phương pháp, kiểm định, mô hình, kết luận); **khuyến nghị cho người mua** (B); rà workbook sheet mô hình (M); slide kiểm định + mô hình; **gộp bộ hỏi–đáp** (H); tùy chọn I1, I2 | khoảng 10,5 |
 | Claude | – | chuẩn bị dữ liệu và hướng dẫn dashboard (J), workbook (L), bảng mô tả (C), đổ nội dung vào template (F1), README (N2), hỗ trợ từng người khi được gọi | – |
 
+Hướng dẫn chi tiết phần Trí Phan (khuyến nghị, gộp hỏi–đáp, các mục báo cáo): `docs/huong_dan_tri_phan.md`.
+
 Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số trong mục mình viết (E7), đọc toàn bộ báo cáo trước buổi vấn đáp.
 
 ## A. Thông tin cần nhóm chốt
