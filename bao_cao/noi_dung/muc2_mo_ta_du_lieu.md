@@ -1,6 +1,8 @@
 # 2. MÔ TẢ BỘ DỮ LIỆU
 
 > Bản nháp (Claude soạn 14/12/2026 từ `scraper/README.md`, `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`, `bao_cao/bang/nb01_nhat_ky_lam_sach.csv`). Huy Lê đọc lại, sửa thành lời của mình và kiểm lại từng số trước khi tick E2.
+>
+> Đã đối chiếu 14/12 với `scraper/README.md` (mục 2, 4, 8, 9), `dashboard/du_lieu/Ref_PheuLamSach.csv`, notebook 01 (nguyên tắc làm sạch) và `Model/trong_so_ols_M2c_v1.csv`. Một điểm nhóm cần tự quyết khi viết cam kết (A5): theo `scraper/README.md`, script JavaScript được nạp và chạy qua Claude in Chrome, và lần cào lại 28/11 cũng do Claude in Chrome chạy. Mục 2 chưa ghi điều này; nếu nhóm chọn bản cam kết ghi cụ thể thì nên thêm một câu ở đây.
 
 ## 2.1. Nguồn và cách thu thập
 
@@ -8,9 +10,9 @@ Bộ dữ liệu do nhóm tự thu thập trên sàn thương mại điện tử
 
 Mỗi sản phẩm được lấy qua hai bước. Bước 1 lấy danh sách từ trang kết quả tìm kiếm (tên, giá, giá gốc, % giảm, lượt bán, điểm sao, nơi gửi, LazMall). Bước 2 mở trang chi tiết của từng sản phẩm để đọc thông tin shop (tỉ lệ đánh giá tích cực, tỉ lệ giao đúng hạn, số năm hoạt động), số lượt đánh giá, phí giao hàng, bảo hành và thông số kỹ thuật (phiên bản Bluetooth, thời lượng pin, chống nước). Script được viết bằng Python (Playwright) và JavaScript, chạy trong trình duyệt Chrome thật.
 
-Nhóm thu thập chậm có chủ ý để không gây tải cho trang: nghỉ ngẫu nhiên 8–20 giây giữa hai sản phẩm, 5–12 giây giữa hai trang tìm kiếm và 2–4 phút sau mỗi 40 sản phẩm. Khi Lazada hiện captcha, nhóm dừng lại chứ không tìm cách vượt. Lần chạy thử đầu tiên bị captcha sau 49 sản phẩm, nên nhóm đổi sang đọc phần chữ hiển thị trên trang sản phẩm trong trình duyệt thường. Từ đó các đợt chạy chính không gặp captcha. Dữ liệu thô từng đợt (file JSON) và nhật ký chạy được giữ lại làm minh chứng trong thư mục `scraper/` và `data/raw/`.
+Việc thu thập chạy chậm có chủ ý: nghỉ ngẫu nhiên 8–20 giây giữa hai sản phẩm, 5–12 giây giữa hai trang tìm kiếm và 2–4 phút sau mỗi 40 sản phẩm. Nhóm không tự giải hay né captcha; gặp captcha thì dừng. Lần chạy mẫu đầu tiên (đọc trang bằng trình duyệt tự động) bị captcha sau 49 sản phẩm, và lần lấy chi tiết tiếp theo bằng trình duyệt tự động bị captcha ngay sản phẩm đầu tiên. Vì vậy nhóm chuyển sang một script JavaScript chạy trong Chrome thật, đọc phần chữ hiển thị trên trang sản phẩm; với cách này, bước lấy chi tiết của đợt 1 (441 sản phẩm) không gặp captcha. Ngày 19/11, bước lấy danh sách bằng Python lại gặp reCAPTCHA, nên danh sách đợt 2 được lấy bằng cách đọc chữ trên thẻ sản phẩm trong Chrome thật. Dữ liệu thô từng đợt (file JSON), nhật ký chạy và ảnh chụp captcha được giữ lại làm minh chứng trong thư mục `scraper/logs/` và `data/raw/details_dom/`.
 
-Đợt 2 ban đầu bị thiếu một số cột (mã sản phẩm, thương hiệu, LazMall) vì lấy danh sách từ chữ trên thẻ sản phẩm thay vì từ dữ liệu JSON như đợt 1. Ngày 28–29/11, nhóm lấy lại danh sách đợt 2 bằng đúng nguồn của đợt 1 (khớp 788/1106 sản phẩm) và cào lại 149 trang chi tiết bị quá thời gian chờ. Sau đó nhóm đồng nhất hai đợt (múi giờ, định dạng số, cách viết thương hiệu) và ghi rõ mọi giá trị được suy ra ở cột `ghi_chu_sua`.
+Do lấy từ chữ trên thẻ sản phẩm, danh sách đợt 2 ban đầu thiếu một số cột mà đợt 1 có (mã sản phẩm, thương hiệu, LazMall). Ngày 28–29/11, nhóm lấy lại danh sách đợt 2 bằng đúng nguồn JSON của đợt 1 (khớp 788/1106 sản phẩm; các sản phẩm còn lại đã đổi vị trí trên trang tìm kiếm sau 10 ngày) và cào lại 149 trang chi tiết bị quá thời gian chờ (lấy thêm được 116, còn 33 dòng không lấy được). Sau đó nhóm đồng nhất hai đợt (múi giờ, định dạng số, cách viết thương hiệu) và ghi rõ mọi giá trị được suy ra ở cột `ghi_chu_sua`.
 
 ## 2.2. Quy mô và làm sạch
 
@@ -22,11 +24,11 @@ Bộ dữ liệu thô có **1550 dòng × 80 cột**, trong đó 1513 dòng lấ
 | Không phải tai nghe hoàn chỉnh | 1 | linh kiện thay thế (module Bluetooth) |
 | Tin đăng trùng | 13 | trùng tên và shop với một tin khác, giữ tin đầu tiên |
 
-Nhóm cũng bỏ 15 cột hằng số, rỗng hoặc có dữ liệu dưới 15% (ví dụ tỉ lệ phản hồi chat, phân bố số sao 1–5), và thêm các cột suy ra như nhóm thương hiệu, nhóm loại tai nghe, nhóm nơi gửi, log giá, các cờ khuyết và cờ từ khóa trong tên. Tập sạch có 55 cột số và 11 cột chữ. 19 cột còn ô trống: nhóm giữ trống vì thông tin đó thật sự không có trên trang (ví dụ sản phẩm chưa có đánh giá thì không có điểm sao), sau này điền trong bước mô hình bằng giá trị học từ tập huấn luyện.
+Nhóm cũng bỏ 15 cột hằng số, rỗng hoặc có dữ liệu dưới 15% (ví dụ tỉ lệ phản hồi chat, phân bố số sao 1–5), và thêm các cột suy ra như nhóm thương hiệu, nhóm loại tai nghe, nhóm nơi gửi, log giá, các cờ khuyết và cờ từ khóa trong tên. Tập sạch có 55 cột số và 11 cột chữ. 19 cột còn ô trống. Nhóm không điền bừa: thông số do shop tự khai (pin, chống nước…) được để trống kèm cờ `has_*`, chỉ điền khi có quy tắc chắc chắn (ví dụ không có giá gốc thì % giảm = 0) hoặc suy ra được và đã kiểm chứng (LazMall của đợt 2). Ô trống còn lại được điền bằng trung vị bên trong bước mô hình, chỉ học từ tập huấn luyện.
 
 ## 2.3. Các cột chính
 
-Bảng 1 mô tả 16 cột cốt lõi dùng trong phân tích. Phạm vi và % khuyết được tính bằng code trên tập sạch 1499 dòng. Đủ 80 cột của bộ thô có trong từ điển dữ liệu ở phụ lục.
+Bảng 1 mô tả 16 cột cốt lõi dùng trong phân tích. Phạm vi và % khuyết được tính bằng code trên tập sạch 1499 dòng. Đủ 80 cột của bộ thô được mô tả trong từ điển dữ liệu `data/raw/data_dictionary_lazada.csv` (dự kiến đưa vào phụ lục).
 
 **Bảng 1. Các cột cốt lõi của tập dữ liệu sạch**
 
@@ -49,4 +51,4 @@ Bảng 1 mô tả 16 cột cốt lõi dùng trong phân tích. Phạm vi và % k
 | 15 | battery_hours_clean | Số thực | 2 – 100; trung vị 14 giờ | 70,8 | Thời lượng pin khai (đã bỏ giá trị phi lý) |
 | 16 | warranty_months | Số thực | 0 – 24; trung vị 0 tháng | 1 | Số tháng bảo hành (0 = không bảo hành) |
 
-Hai điểm cần lưu ý khi đọc dữ liệu. Thứ nhất, giá lệch phải rất mạnh (từ 15 nghìn đến 77,2 triệu đồng, trung vị khoảng 223 nghìn), nên các phân tích về giá đều dùng log10 của giá; 21 tin có giá ngoài ngưỡng IQR được gắn cờ `price_outlier` nhưng vẫn giữ lại. Thứ hai, các thông số kỹ thuật như pin và Bluetooth do shop tự khai nên khuyết nhiều (thời lượng pin khuyết 70,8%), vì vậy nhóm chỉ dùng chúng như thông tin bổ sung, không dùng làm biến chính.
+Hai điểm cần lưu ý khi đọc dữ liệu. Thứ nhất, giá lệch phải rất mạnh (từ 15 nghìn đến 77,2 triệu đồng, trung vị khoảng 223 nghìn), nên các phân tích về giá đều dùng log10 của giá; 21 tin có giá ngoài ngưỡng IQR được gắn cờ `price_outlier` nhưng vẫn giữ lại. Thứ hai, các thông số kỹ thuật như pin và Bluetooth do shop tự khai nên khuyết nhiều (thời lượng pin khuyết 70,8%, phiên bản Bluetooth khuyết 24,4%); việc shop có khai hay không cũng là thông tin, nên mô hình dùng thêm cờ `has_battery`, `has_bluetooth` bên cạnh giá trị.

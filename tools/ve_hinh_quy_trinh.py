@@ -75,7 +75,7 @@ khung(ax, 5.4, y2, "6. Hộp đen kiểm chứng",
 khung(ax, 9.0, y2, "7. Đánh giá trên test",
       "chạy một lần duy nhất\nR² 0,551 (test)\nR² 0,523 (shop mới)", "mo_hinh")
 khung(ax, 12.6, y2, "8. Ứng dụng",
-      "giá này có hợp lý không?\ndashboard Power BI 3 trang\nworkbook Excel\nkhuyến nghị cho người mua", "ung_dung")
+      "giá này có hợp lý không?\n177 tin đắt, 155 tin rẻ hơn hẳn\ndashboard Power BI 3 trang\nworkbook Excel", "ung_dung")
 
 mui_ten(ax, (3.3, y2), (3.9, y2))
 mui_ten(ax, (6.9, y2), (7.5, y2))
