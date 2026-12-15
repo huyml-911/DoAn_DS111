@@ -10,7 +10,12 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 - Notebook 01 mục B.5: thêm bước `B5-loại tin` (theo `item_id`, có assert). Tập sạch 1498 dòng (đợt 1: 441, đợt 2: 1057), 333 shop, 1382 dòng có lượt bán. Skew giá 8,22 (trước 31,2: một mình tin Kinera gây phần lớn độ lệch); giá trung vị vẫn 223.439 đ.
 - Chạy lại 01 → 06: 0 ô lỗi. Cách chia train/test đổi nên số mô hình đổi: M2c 21 biến (giữ thêm `rating_score`, `has_rating`); CV theo shop 0,573; test `tap` R² 0,562, shop mới 0,478 (sai số trung vị 45,7% / 61,3%). Random Forest ngang OLS với shop mới (0,474) → giữ OLS vì dễ giải thích. Gradient Boosting hơn OLS 0,025 ở CV theo shop (< 0,03) → giữ OLS; với shop mới GB kém OLS (0,425). 181 tin "đắt hơn hẳn", 155 "rẻ hơn hẳn".
 - Sửa phần chữ cả 6 notebook cho khớp output mới (rà tự động: không còn số cũ ngoài ghi chú lịch sử); README, bảng mô tả 16 cột, dữ liệu dashboard, 3 tiêu đề dashboard, workbook, các bản nháp của Trí Đào, hướng dẫn Trí Phan.
-- Còn lại: mở dashboard → Refresh → lưu .pbix → chạy `tools/doi_chieu_power_bi.py` → chụp lại 3 ảnh (K4, K5). Bản nháp mục 1, 2, 4 của Huy (nhánh `huy-muc2-quy-trinh`) còn số cũ, cần sửa sau khi merge.
+- Chiều 15/12 (đã lên `main`, commit `a23ab8f`):
+  - Dashboard Power BI: Refresh trên 1498 dòng, đối chiếu lại **72/72 khớp** (K4); chụp lại 3 ảnh trang, lưu lại `.pbix` (K5).
+  - Merge nhánh `huy-muc2-quy-trinh` (mục 1, 2, 4 + hình quy trình của Huy); thay số theo dữ liệu 1498 dòng, bỏ câu tham khảo [2] theo A6. Huy cần pull và đọc lại.
+  - `CHECKLIST.md`: ghi E7 đã rà số mục 5.4; nhắc A1 cần trước 18/12.
+- Tình trạng cuối ngày (`tools/kiem_tra_tien_do.py`): **25/44 việc xong**, 1 việc quá hạn (**A1** thông tin bìa: số nhóm, họ tên, MSSV, ngành – điền `docs/hop_nhom_14_12.md` mục 1, cần trước 18/12); hạn hôm nay chưa xong: **B** khuyến nghị, **E3** mục 3 (Trí Phan, chưa có commit nào từ 11/12).
+- Còn lại: Trí Phan – B, E3 (15/12), E6 + sheet 08–11 workbook (16/12), E5 (17/12); cả nhóm – A1 trước 18/12, E7 rà số; Claude – đổ nội dung vào template Word 18/12 (F1).
 
 ## 13/12/2026 – Phân công GĐ7–GĐ8, chuẩn bị dữ liệu dashboard Power BI (Trí Đào + Claude)
 - Phân công 3 người (Trí Đào: dashboard; Huy Lê: báo cáo mục 1, 2, 4 + gộp slide; Trí Phan: mục 3, 5, 6 + khuyến nghị + hỏi–đáp), mỗi người khoảng 10–11 giờ. Ghi ở `CHECKLIST.md` (39 việc, có ô tick) và `PHAN_CONG_CONG_VIEC.md` mục 1b.
