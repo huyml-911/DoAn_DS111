@@ -5,6 +5,12 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 16/12/2026 (khuya) – Slide bản demo bằng LaTeX Beamer (Trí Đào + Claude)
+- `slides/Nhom30_Slide_demo.tex` → `.pdf`: 17 slide chính + 2 dự phòng, 16:9, theme metropolis, font TeX Gyre Heros; theo dàn ý `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 4 (bìa, nội dung, giới thiệu + cam kết, 2 slide dữ liệu, quy trình, 2 slide thăm dò, tương quan, ANOVA 1 và 2 yếu tố, khung OOP + chống rò rỉ, hệ số OLS, so sánh mô hình, dashboard, kết luận – khuyến nghị – hạn chế, DEMO, hỏi – đáp; dự phòng: bảng 10 ANOVA, sai số theo nhóm giá). Nhãn người trình bày ở góc phải mỗi slide.
+- Biên dịch bằng `xelatex` 2 lần (latexmk lỗi vì đường dẫn có "Đồ án"); xem từng slide ở 80 dpi, sửa tràn khung cam kết, sơ đồ OOP chồng chữ, tiêu đề dài. Rà số tự động: mọi số trên slide đều có trong output.
+- `.gitignore`: thêm ngoại lệ `!slides/*.pdf` (repo đang bỏ qua `*.pdf`) và bỏ file phụ LaTeX.
+- Còn lại cho G: Huy, Trí Phan góp ý slide phần mình (trước 19/12); Huy gộp, chốt; 20/12 tập lần 1.
+
 ## 16/12/2026 (sau) – Nâng bản gọn lên sát 10 trang (Trí Đào + Claude)
 - Trí Đào muốn dùng tối đa 10 trang. Xem repo tham khảo: không có commit mới từ 12/12, vẫn chỉ có bản nháp Markdown theo chương, chưa có Word – không có mẫu để so; bám template của thầy.
 - Bổ sung vào bản gọn: bảng đủ 16 cột đưa lại vào mục 2 (template cho phép 1–2 trang mô tả cột; bỏ Bảng PL1, bảng ANOVA thành Bảng PL1), thêm bước lấy lại danh sách đợt 2 và ghi chú khuyết; mục 4 thêm hình 02 (tập trung doanh số), hình 03 (giá – lượt bán) và đoạn độ vững + hạn chế; mục 5 thêm hình 09 (tương tác ANOVA hai yếu tố), kiểm tra độ nhạy + Nested CV, hình 11 (giá thật – dự đoán, kéo giá về giữa, mốc 93,5%), hình 12 (CV ngẫu nhiên vs theo shop), khuyến nghị dạng 5 gạch đầu dòng.

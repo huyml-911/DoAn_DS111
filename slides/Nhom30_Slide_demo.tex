@@ -1,0 +1,419 @@
+% Slide thuyết trình đồ án DS111 – Nhóm 30 (BẢN DEMO, 16/12/2026)
+% Biên dịch:  latexmk -xelatex -interaction=nonstopmode -file-line-error Nhom30_Slide_demo.tex
+% Mọi số lấy từ bản gọn báo cáo (bao_cao/noi_dung_gon/, đã rà với output notebook) và bao_cao/bang/*.csv.
+% Hình dùng trực tiếp bao_cao/hinh/ (không chép). Góc phải trên mỗi slide ghi người trình bày.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction,block=fill,sectionpage=none]{metropolis}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}[Scale=0.95]
+\setmainfont{TeX Gyre Termes}
+\usepackage{booktabs,siunitx,tikz,xcolor}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\graphicspath{{../bao_cao/hinh/}}
+
+% màu: xanh đậm của hình trong đồ án (#1c5cab), cam (#eb6834) cho điểm nhấn
+\definecolor{xanh}{HTML}{1C5CAB}
+\definecolor{cam}{HTML}{EB6834}
+\definecolor{xam}{HTML}{6B6B6B}
+\setbeamercolor{frametitle}{bg=xanh,fg=white}
+\setbeamercolor{progress bar}{fg=cam,bg=xanh!30}
+\setbeamercolor{title separator}{fg=cam}
+\setbeamercolor{alerted text}{fg=cam}
+\setbeamercolor{block title}{bg=xanh!12,fg=xanh}
+\setbeamercolor{block body}{bg=xanh!4}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\setbeamerfont{caption}{size=\scriptsize}
+\sisetup{output-decimal-marker={,},group-separator={.},group-minimum-digits=4}
+
+% tên người trình bày ở góc phải trên
+\newcommand{\nguoi}[1]{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north east,font=\scriptsize\bfseries,text=white,fill=cam,rounded corners=2pt,inner sep=2pt]
+    at ([xshift=-2mm,yshift=-1.6mm]current page.north east) {#1};\end{tikzpicture}}
+\newcommand{\nguon}[1]{\par\vfill{\tiny\color{xam}Nguồn: #1}}
+
+\title{Phân tích giá và lượt bán tai nghe Bluetooth trên Lazada}
+\subtitle{Góc nhìn người mua: yếu tố nào đi cùng giá, và giá này có hợp lý không?}
+\author{Nhóm 30 -- Lớp DS111.R11\\[2pt]
+  {\small Đào Xuân Minh Trí (24521826) \textperiodcentered{} Phan Minh Trí (24521843) \textperiodcentered{} Lê Minh Huy (24520667)}}
+\institute{Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM \textperiodcentered{} DS111 -- Phân tích dữ liệu}
+\date{12/2026}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------
+\begin{frame}{Nội dung}
+\nguoi{Huy}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{enumerate}
+  \item Giới thiệu và cam kết
+  \item Bộ dữ liệu tự thu thập
+  \item Quy trình phân tích
+  \item Phân tích thăm dò
+  \item Kiểm định: tương quan và ANOVA
+  \item Mô hình dự đoán giá
+  \item Dashboard Power BI
+  \item Kết luận, khuyến nghị, hạn chế
+  \item Demo (5 phút) và hỏi -- đáp
+\end{enumerate}
+\column{0.42\textwidth}
+\begin{block}{Phân công trình bày}
+\small
+\textbf{Huy Lê}: mục 1--4\\
+\textbf{Trí Phan}: mục 5, 6, 8\\
+\textbf{Trí Đào}: mục 7 và demo
+\end{block}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Giới thiệu}
+\begin{frame}{Bài toán: người mua khó biết giá nào là hợp lý}
+\nguoi{Huy}
+\begin{itemize}
+  \item \textbf{Hai câu hỏi:} (1) yếu tố nào đi cùng giá và lượt bán? (2) một tin đăng có đang bán ở mức giá hợp lý không?
+  \item \textbf{Cách làm:} tự thu thập \num{1550} tin $\rightarrow$ làm sạch còn \num{1498} $\rightarrow$ thăm dò $\rightarrow$ kiểm định (Pearson, Spearman, Kendall, ANOVA) $\rightarrow$ hồi quy tuyến tính OLS trên log giá, hộp đen để kiểm chứng.
+  \item \textbf{Kết quả chính:} thương hiệu giải thích nhiều nhất khác biệt về giá ($\eta^2 = 0{,}344$); OLS đạt $R^2 = 0{,}562$ trên tập test, $0{,}478$ với shop mới.
+\end{itemize}
+\begin{alertblock}{Cam kết}
+\footnotesize Dữ liệu tự thu thập trên lazada.vn, không dựa trên dự án mẫu. Có dùng trợ lý AI Claude hỗ trợ code và đối chiếu số liệu; mọi kết quả do nhóm chạy lại và giải thích được.
+\end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Bộ dữ liệu}
+\begin{frame}{Thu thập: 2 đợt trên Lazada, dừng khi gặp captcha}
+\nguoi{Huy}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{itemize}
+  \item \textbf{Đợt 1} (13/11/2026): 444 sản phẩm, từ khóa ``tai nghe bluetooth''.
+  \item \textbf{Đợt 2} (19/11/2026): thêm \num{1106} sản phẩm, 5 từ khóa.
+  \item Mỗi sản phẩm 2 bước: trang tìm kiếm + trang chi tiết (shop, đánh giá, phí ship, bảo hành, thông số).
+  \item Nghỉ ngẫu nhiên 8--20 giây; gặp captcha thì dừng, không né.
+\end{itemize}
+\column{0.47\textwidth}
+\begin{itemize}
+  \item Trình duyệt tự động bị captcha $\rightarrow$ chuyển sang script JavaScript đọc chữ trong Chrome thật.
+  \item 28--29/11: lấy lại danh sách đợt 2 theo nguồn JSON của đợt 1 (khớp 788/\num{1106}); cào lại 149 trang chi tiết lỗi, được thêm 116.
+  \item Dữ liệu thô, nhật ký chạy, ảnh captcha được nộp kèm làm minh chứng.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Làm sạch: \num{1550}\,×\,80 $\rightarrow$ \num{1498}\,×\,66, chất lượng tăng ở cả 6 tiêu chí}
+\nguoi{Huy}
+\begin{columns}[T]
+\column{0.46\textwidth}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Bước loại dòng & Số dòng \\
+\midrule
+Không có trang chi tiết & 37 \\
+Linh kiện, không phải tai nghe & 1 \\
+Tin đăng trùng & 13 \\
+Giá cực đoan (Kinera 77,2 triệu) & 1 \\
+\midrule
+Còn lại (đợt 1: 441; đợt 2: \num{1057}) & \num{1498} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+333 shop; 55 cột số, 11 cột chữ. Ô trống giữ NaN kèm cờ \texttt{has\_*}; chỉ điền trung vị bên trong Pipeline, học từ train.
+\column{0.5\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Tiêu chí chất lượng & Trước (\%) & Sau (\%) \\
+\midrule
+Đầy đủ & 82,6 & 85,6 \\
+Duy nhất & 99,6 & 100,0 \\
+Hợp lệ & 98,7 & 100,0 \\
+Nhất quán & 96,3 & 100,0 \\
+Chính xác & 93,8 & 95,8 \\
+Kịp thời & 60,4 & \alert{60,7} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize Kịp thời vẫn thấp: hai đợt chụp ở hai ngày khác nhau, lượt bán bị Lazada làm tròn (``7.9K'').
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Quy trình phân tích}
+\begin{frame}{Quy trình: thăm dò song song kiểm định, chọn mô hình bằng CV theo shop}
+\nguoi{Huy}
+\centering
+\includegraphics[width=0.86\textwidth]{hinh_00_quy_trinh.png}
+\nguon{hình nhóm tự vẽ, \texttt{bao\_cao/hinh/hinh\_00\_quy\_trinh.png}}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Phân tích thăm dò}
+\begin{frame}{Thương hiệu lớn đắt hơn khoảng 3,2 lần nhưng không bán nhiều hơn}
+\nguoi{Huy}
+\centering
+\includegraphics[width=0.95\textwidth]{hinh_04_so_sanh_nhom_thuong_hieu.png}
+\begin{itemize}\small
+  \item Giá trung vị: thương hiệu lớn 476 nghìn, không thương hiệu 147 nghìn; lượt bán trung vị 25 so với 31,5.
+  \item Doanh số rất tập trung: 10\% sản phẩm chiếm 87,2\% lượt bán (Gini khoảng 0,91).
+  \item LazMall không đồng nghĩa cao cấp: thương hiệu nhỏ 84\% là LazMall nhưng giá trung vị khoảng 170 nghìn.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Điểm 5,0 sao bị thổi phồng khi sản phẩm có ít đánh giá}
+\nguoi{Huy}
+\centering
+\includegraphics[width=0.9\textwidth]{hinh_05_diem_sao_theo_so_danh_gia.png}
+\begin{itemize}\small
+  \item 76\% sản phẩm có 1--9 đánh giá đạt tròn 5,0 sao; nhóm từ 200 đánh giá chỉ 10\%, điểm hội tụ về khoảng 4,8.
+  \item Giá chỉ tương quan âm yếu với lượt bán (Spearman $-0{,}17$), gần 0 trong từng đợt.
+  \item \% giảm gắn với giá ($-0{,}45$) và dồn ở đúng 50\%, 23\%: nhãn ``-50\%'' chủ yếu là cách trình bày giá của hàng rẻ.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Kiểm định}
+\begin{frame}{Ba hệ số tương quan cho cùng bức tranh, trừ khi dữ liệu lệch}
+\nguoi{Trí Phan}
+\centering
+\includegraphics[width=\textwidth]{hinh_07_heatmap_pearson_spearman_kendall.png}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+\textbf{Đi cùng log giá:} giờ pin $\rho = 0{,}529$; \% shop tích cực $0{,}488$; Bluetooth $0{,}410$; \% giảm $-0{,}450$.
+\column{0.48\textwidth}\small
+\textbf{Khác dấu:} sao -- lượt bán $r = +0{,}069$ nhưng $\rho = -0{,}248$ (31 sản phẩm dưới 4 sao kéo Pearson).
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{ANOVA một yếu tố: thương hiệu quyết định mặt bằng giá}
+\nguoi{Trí Phan}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\includegraphics[width=\textwidth]{hinh_08_ket_qua_10_anova.png}
+\column{0.46\textwidth}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Biến & Yếu tố & $\eta^2$ \\
+\midrule
+log giá & thương hiệu & \textbf{0,344} \\
+log giá & LazMall & 0,068 \\
+log lượt bán & nơi gửi & 0,077 \\
+log lượt bán & mức giảm giá & 0,137 \\
+log lượt bán & khai thông tin & 0,053 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize \texttt{stats.f\_oneway} với nhóm tự tách; Kruskal--Wallis cùng kết luận 10/10; Bonferroni không đổi kết luận nào. Mức giảm giá còn 0,051 khi bỏ 1 shop lớn.
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{ANOVA hai yếu tố: tác động của LazMall đổi chiều theo thương hiệu}
+\nguoi{Trí Phan}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{hinh_09_tuong_tac_thuong_hieu_lazmall.png}
+\column{0.48\textwidth}
+\small
+\begin{itemize}
+  \item Giá $\sim$ thương hiệu $\times$ LazMall: tương tác có ý nghĩa ($F = 20{,}1$).
+  \item LazMall \textbf{đắt hơn} ở hàng không thương hiệu, \textbf{rẻ hơn} ở thương hiệu nhỏ, \textbf{không khác} ở thương hiệu lớn.
+  \item Lượt bán $\sim$ nguồn hàng $\times$ mức khai thông tin ($F = 13{,}78$): hàng trong nước khai càng đủ thì bán càng cao.
+  \item Độ vững: tương tác thương hiệu $\times$ LazMall chỉ có ý nghĩa ở đợt 1 $\Rightarrow$ đọc thận trọng.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Mô hình dự đoán giá}
+\begin{frame}{Khung mô hình hướng đối tượng và quy tắc chống rò rỉ}
+\nguoi{Trí Phan}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  lop/.style={draw=xanh,fill=xanh!8,rounded corners=2pt,inner sep=3pt,minimum width=24mm,align=center},
+  truu/.style={lop,dashed,fill=cam!10,draw=cam},
+  ->,>={Stealth[length=1.6mm]}]
+  \node[lop] (bien) at (0,0) {\texttt{BienSo}\\khai báo biến};
+  \node[lop] (mau) at (0,-1.3) {\texttt{MauCongThuc}\\công thức, lưu JSON};
+  \node[lop] (kho) at (0,-2.6) {\texttt{KhoCongThuc}\\M0 $\rightarrow$ M2c, nhật ký};
+  \node[truu] (mh) at (3.6,-1.3) {\texttt{MoHinhGia}\\(lớp trừu tượng)};
+  \node[lop,minimum width=20mm] (ols) at (2.6,-3.9) {\texttt{HoiQuyTuyenTinh}\\OLS (chính)};
+  \node[lop,minimum width=20mm] (hd) at (5.1,-3.9) {\texttt{HopDen}\\Random Forest};
+  \draw (bien) -- (mau); \draw (mau) -- (kho); \draw (mau) -- (mh);
+  \draw (mh) -- (ols); \draw (mh) -- (hd);
+\end{tikzpicture}
+\column{0.48\textwidth}
+\small
+\begin{itemize}
+  \item Mục tiêu $y = \log_{10}(\text{giá})$; hệ số $b$ đọc là
+  \[\Delta\% = (10^{b} - 1)\times 100\%.\]
+  \item Bỏ giá gốc: $\rho = 0{,}944$ với giá (rò rỉ).
+  \item Chia trước mọi bước học: \texttt{tap} (\num{1198}/300) và \texttt{tap\_shop} (\num{1191}/307, không trùng shop).
+  \item Điền thiếu, chuẩn hóa, one-hot nằm trong \texttt{Pipeline}; test dùng một lần.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{OLS M2c: thương hiệu lớn đắt hơn 131,4\% khi các yếu tố khác như nhau}
+\nguoi{Trí Phan}
+\begin{columns}[c]
+\column{0.4\textwidth}
+\centering
+\includegraphics[height=0.74\textheight]{hinh_10_he_so_ols_m2c.png}
+\column{0.58\textwidth}
+\small
+\begin{itemize}
+  \item M2c, 21 biến, chọn bằng CV theo shop (0,573): bỏ biến không ý nghĩa (F-test HC3), chặn phí ship ở 100 nghìn.
+  \item Mượn tên hãng lớn $+116{,}3\%$; bảo hành $\geq 12$ tháng $+57{,}3\%$; mỗi phiên bản Bluetooth $+20{,}0\%$; chống ồn $+19{,}1\%$; mỗi điểm \% giảm $-0{,}9\%$.
+  \item Phương sai không đồng nhất $\Rightarrow$ p-value dùng HC3; VIF lớn nhất 2,44.
+  \item Độ nhạy: bỏ 15 ngoại lai hoặc bỏ phí ship, 8 biến cốt lõi giữ dấu ($p \leq 0{,}0312$).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{So sánh mô hình: cây ``nhớ shop'', OLS được giữ theo quy tắc}
+\nguoi{Trí Phan}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$R^2$ (log10) & CV shop & Test & Shop mới \\
+\midrule
+\textbf{OLS M2c} & 0,573 & 0,562 & \textbf{0,478} \\
+Cây quyết định & 0,430 & 0,612 & $-0{,}105$ \\
+Gradient Boosting & \textbf{0,597} & 0,707 & 0,425 \\
+Random Forest & 0,569 & 0,705 & 0,474 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+\begin{itemize}
+  \item Quy tắc: chỉ thay OLS nếu hơn $\geq 0{,}03$ ở CV theo shop; GB chỉ hơn 0,025.
+  \item Điểm yếu nói thật: với shop mới, sai số trung vị của OLS 61,3\%, GB 55,7\%, RF 47,5\%.
+\end{itemize}
+\column{0.42\textwidth}
+\includegraphics[width=\textwidth]{hinh_12_so_sanh_3_mo_hinh_cv.png}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Dashboard}
+\begin{frame}{Dashboard: người mua tự kiểm tra giá}
+\nguoi{Trí Đào}
+\begin{columns}[c]
+\column{0.62\textwidth}
+\includegraphics[width=\textwidth]{dashboard_trang3.png}
+\column{0.36\textwidth}
+\small
+\begin{itemize}
+  \item 3 trang: Thị trường $\rightarrow$ Yếu tố đi cùng giá $\rightarrow$ Giá có hợp lý không?
+  \item Mô hình hình sao: 1 bảng sự kiện (\num{1498}) + 8 bảng phân loại.
+  \item DAX $\leftrightarrow$ Python: \textbf{72/72} số khớp (9 chỉ số $\times$ 8 bộ lọc).
+  \item Lọc \textbf{181} tin ``đắt hơn hẳn'', \textbf{155} tin ``rẻ hơn hẳn''.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Kết luận}
+\begin{frame}{Kết luận, khuyến nghị cho người mua và hạn chế}
+\nguoi{Trí Phan}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{block}{Kết luận}
+\small
+\begin{itemize}
+  \item Thương hiệu quyết định mặt bằng giá; giá và \% giảm hầu như không quyết định lượt bán.
+  \item OLS giải thích khoảng 56\% biến động log giá (shop mới khoảng 48\%).
+\end{itemize}
+\end{block}
+\begin{alertblock}{Hạn chế}
+\small Liên hệ, không phải nhân quả; dữ liệu 2 thời điểm; mô hình không biết dòng cao cấp hay phổ thông.
+\end{alertblock}
+\column{0.47\textwidth}
+\begin{block}{Khuyến nghị}
+\small
+\begin{itemize}
+  \item Xem số lượt đánh giá, đừng chỉ nhìn 5,0 sao.
+  \item Cảnh giác tin mượn tên hãng lớn và nhãn ``-50\%''.
+  \item Thương hiệu lớn: chọn LazMall (giá gần bằng, lượt bán trung vị 32 so với 7).
+  \item Nhãn ``đắt/rẻ hơn hẳn'' là gợi ý xem kỹ, không phải kết luận.
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------
+\section{Demo}
+\begin{frame}[standout]
+DEMO -- 5 phút\\[6pt]
+{\normalsize notebook 05 (lưu, tải lại mô hình) $\rightarrow$ Power BI 3 trang $\rightarrow$ đối chiếu 72/72 $\rightarrow$ workbook}
+\end{frame}
+
+\begin{frame}[standout]
+Hỏi -- đáp
+\end{frame}
+
+% ---------------------------------------------------------------
+\appendix
+\begin{frame}{Dự phòng: 10 kiểm định ANOVA một yếu tố}
+\scriptsize
+\centering
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Mã & Giả thuyết & $n$ & $F$ & $\eta^2$ & Kết luận \\
+\midrule
+H1 & log giá $\sim$ nhóm thương hiệu & \num{1498} & 391,89 & 0,344 & lớn, vững \\
+H2 & log giá $\sim$ LazMall & \num{1498} & 109,91 & 0,068 & trung bình \\
+H3 & log giá $\sim$ loại tai nghe & \num{1498} & 5,73 & 0,011 & nhỏ \\
+H4 & log lượt bán $\sim$ thương hiệu & \num{1382} & 7,86 & 0,011 & rất nhỏ, không vững \\
+H5 & log lượt bán $\sim$ LazMall & \num{1382} & 0,92 & 0,001 & không khác biệt \\
+H6 & log lượt bán $\sim$ nơi gửi & \num{1382} & 38,10 & 0,077 & trung bình, vững \\
+H7 & log lượt bán $\sim$ loại tai nghe & \num{1382} & 6,62 & 0,014 & nhỏ \\
+H8 & log lượt bán $\sim$ mức giảm giá & \num{1382} & 54,87 & 0,137 & bỏ 1 shop còn 0,051 \\
+H9 & log lượt bán $\sim$ khai thông tin & \num{1382} & 38,72 & 0,053 & vững \\
+H10 & điểm sao $\sim$ thương hiệu & 986 & 7,95 & 0,016 & nhỏ \\
+\bottomrule
+\end{tabular}
+\nguon{\texttt{bao\_cao/bang/nb03\_anova\_1\_yeu\_to.csv}}
+\end{frame}
+
+\begin{frame}{Dự phòng: mô hình sai nhiều nhất ở hai đầu giá}
+\small
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Nhóm giá (test \texttt{tap}) & $n$ & Sai số trung vị \\
+\midrule
+$\leq$ 124 nghìn & 79 & 52,8\% \\
+124--223 nghìn & 66 & 30,3\% \\
+223--455 nghìn & 79 & 49,0\% \\
+$>$ 455 nghìn & 76 & \alert{68,2\%} \\
+\midrule
+Toàn bộ test & 300 & 45,7\% \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\raggedright
+Hàng rẻ bị đoán cao lên, hàng đắt bị đoán thấp xuống (mô hình kéo giá về giữa).
+\nguon{notebook 07, \texttt{bao\_cao/bang/nb07\_sai\_so\_theo\_nhom.csv}}
+\end{frame}
+
+\end{document}

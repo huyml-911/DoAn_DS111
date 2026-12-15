@@ -15,3 +15,17 @@ dashboard/_sao_luu_*/
 # file Word/PDF nháp do tools/gop_bao_cao.py + pandoc tạo (tạo lại được)
 bao_cao/nhap/*.docx
 bao_cao/nhap/*.pdf
+
+# Slide LaTeX: giữ file PDF đã biên dịch để cả nhóm xem; bỏ file phụ
+!slides/*.pdf
+slides/*.aux
+slides/*.log
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb
+slides/*.fls
+slides/*.fdb_latexmk
+slides/*.xdv
+slides/*.synctex.gz

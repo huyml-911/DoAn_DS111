@@ -2,6 +2,8 @@
 
 **MỚI 16/12 – bản gọn của báo cáo (đọc trước 17/12):** báo cáo gộp dài khoảng 24 trang, template chỉ cho 5–10 trang, nên Claude đã rút gọn toàn bộ thành bản gọn ở `bao_cao/noi_dung_gon/` (thân bài sát 10 trang, đúng giới hạn của thầy; bảng 10 ANOVA chuyển xuống phụ lục; 12 hình). **Bản gọn là bản sẽ đổ vào Word.** Bản dài trong `bao_cao/noi_dung/` giữ nguyên để ôn vấn đáp. Mỗi người đọc phần mình trong bản gọn: Huy – `muc1_gioi_thieu.md`, `muc2_mo_ta_du_lieu.md`, `muc4_tham_do.md`; Trí Phan – `muc3_phuong_phap.md`, `muc5_ket_qua.md` (hai mục đầu), `muc6_ket_luan.md`. Muốn sửa thì sửa thẳng vào file bản gọn, nhưng **không làm dài thêm** (thân bài đã sát 10 trang, thêm một câu cũng có thể tràn sang trang 11) và giữ đúng số.
 
+**MỚI 16/12 – slide bản demo:** `slides/Nhom30_Slide_demo.pdf` (LaTeX Beamer, nguồn `slides/Nhom30_Slide_demo.tex`, hướng dẫn `slides/README.md`). Góc phải trên mỗi slide ghi người trình bày. Huy: slide 2–7 (giới thiệu, dữ liệu, quy trình, thăm dò); Trí Phan: slide 8–13 và 15 (kiểm định, mô hình, kết luận); Trí Đào: slide 14 và demo. Mỗi người xem slide của mình, góp ý hoặc sửa thẳng file `.tex` trước **19/12**, để 20/12 tập thuyết trình lần 1.
+
 **Hạn chung:** nộp sáng **T3 22/12**, thuyết trình **T5 24/12**. Bản nháp đủ 6 mục trước **T5 17/12**. Ngày 18/12 Claude đổ toàn bộ `bao_cao/noi_dung/*.md` vào template Word, nên **mục nào chưa có trong repo trước tối 17/12 thì sẽ không có trong bản Word**.
 
 **Trước khi làm gì cũng phải lấy bản mới nhất** (trong thư mục repo của bạn):
