@@ -62,11 +62,11 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 ## B–E. Nội dung báo cáo (bản nháp Markdown, chưa đổ vào template)
 - [x] **C** Bảng mô tả 16 cột cốt lõi, tính bằng code — Ai: Claude — Bằng chứng: `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`
 - [ ] **B** Tổng hợp và khuyến nghị cho người mua (mục 5.3) — Ai: Trí Phan + Claude — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc5_3_khuyen_nghi.md`
-- [ ] **D** Hình quy trình tự vẽ — Ai: Huy Lê + Claude — Hạn: 14/12 — Bằng chứng: `bao_cao/hinh/hinh_00_quy_trinh.png`
-- [ ] **E1** Mục 1 Giới thiệu (2 đoạn, có cam kết) — Ai: Huy Lê — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc1_gioi_thieu.md`
-- [ ] **E2** Mục 2 Mô tả bộ dữ liệu (cách thu thập + bảng 16 cột) — Ai: Huy Lê — Hạn: 14/12 — Bằng chứng: `bao_cao/noi_dung/muc2_mo_ta_du_lieu.md`
+- [x] **D** Hình quy trình tự vẽ — Ai: Huy Lê + Claude — Hạn: 14/12 — Bằng chứng: `bao_cao/hinh/hinh_00_quy_trinh.png`
+- [x] **E1** Mục 1 Giới thiệu (2 đoạn, có cam kết) — Ai: Huy Lê — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc1_gioi_thieu.md`
+- [x] **E2** Mục 2 Mô tả bộ dữ liệu (cách thu thập + bảng 16 cột) — Ai: Huy Lê — Hạn: 14/12 — Bằng chứng: `bao_cao/noi_dung/muc2_mo_ta_du_lieu.md`
 - [ ] **E3** Mục 3 Phương pháp phân tích (hình quy trình, khung mô hình) — Ai: Trí Phan — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc3_phuong_phap.md`
-- [ ] **E4** Mục 4 Phân tích thăm dò — Ai: Huy Lê — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc4_tham_do.md`
+- [x] **E4** Mục 4 Phân tích thăm dò — Ai: Huy Lê — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc4_tham_do.md`
 - [ ] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
 - [x] **E54** Mục 5.4 Dashboard và workbook (bản nháp, Trí Đào đọc lại và sửa thành lời của mình) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_4_dashboard_workbook.md`
 - [ ] **E6** Mục 6 Kết luận + tài liệu tham khảo + phụ lục phân công — Ai: Trí Phan — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc6_ket_luan.md`
@@ -85,7 +85,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`
 - [x] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
-- [ ] **M** Rà nội dung từng sheet, viết sheet 00 mục lục — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
+- [x] **M** Rà nội dung từng sheet, viết sheet 00 mục lục — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
 
 ## F–H. Sản phẩm nộp
 - [ ] **F1** Đổ nội dung vào đúng file template của thầy (giữ style) — Ai: Claude, Trí Đào kiểm tra — Hạn: 18/12 — Bằng chứng: `bao_cao/*_Bao_cao.docx`
