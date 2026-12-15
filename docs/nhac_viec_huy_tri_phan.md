@@ -56,8 +56,8 @@ Muốn sửa lời văn thì cứ sửa thẳng vào 2 file trên, nhưng **gi�
 
 | Hạn | Việc | File | Ghi chú |
 |---|---|---|---|
-| **15/12 – đã quá hạn** (bản zip 15/12 chưa có mục này) | **E3: Mục 3 Phương pháp** (khoảng 1,5 trang) | `bao_cao/noi_dung/muc3_phuong_phap.md` | Hình quy trình (Huy vẽ: `bao_cao/hinh/hinh_00_quy_trinh.png`), 6 tiêu chí chất lượng, kiểm định, khung mô hình, quy tắc chống rò rỉ. Dàn ý: `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 3. |
-| **16/12** (bản zip 15/12 chưa có mục này) | **E6: Mục 6 Kết luận** + tài liệu tham khảo + phụ lục phân công | `bao_cao/noi_dung/muc6_ket_luan.md` | Không ghi tham khảo repo nhóm khác (nhóm chốt A6). |
+| **16/12: đọc lại** (bạn đã đẩy lên 20:15 ngày 15/12; Claude thay số 1498 dòng vào `bao_cao/noi_dung/muc3_phuong_phap.md`) | **E3: Mục 3 Phương pháp** (khoảng 1,5 trang) | `bao_cao/noi_dung/muc3_phuong_phap.md` | Hình quy trình (Huy vẽ: `bao_cao/hinh/hinh_00_quy_trinh.png`), 6 tiêu chí chất lượng, kiểm định, khung mô hình, quy tắc chống rò rỉ. Dàn ý: `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 3. |
+| **16/12: đọc lại** (đã có `bao_cao/noi_dung/muc6_ket_luan.md`; phụ lục phân công đã sửa theo việc thật của từng người, bạn kiểm tra lại phần của mình) | **E6: Mục 6 Kết luận** + tài liệu tham khảo + phụ lục phân công | `bao_cao/noi_dung/muc6_ket_luan.md` | Không ghi tham khảo repo nhóm khác (nhóm chốt A6). |
 | **16/12** | **M: rà sheet 08–11** của workbook | `bao_cao/Workbook_DS111_Lazada.xlsx` | Sheet mô hình; Huy đã rà các sheet còn lại. |
 | **17/12** | **E7: rà số mục 1, 2, 4 của Huy** | `muc1_…`, `muc2_…`, `muc4_…` | So với output notebook 01, 02. |
 | **18–19/12** | Slide phần kiểm định + mô hình, gửi Huy gộp | – | Dàn ý slide 10–13 ở kế hoạch mục 4; hình `hinh_07`–`hinh_12`. |

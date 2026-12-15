@@ -149,7 +149,7 @@ Nhóm …, ngành …. Chi tiết việc và hạn: `CHECKLIST.md` (mục "Phân
 |---|---|---|---|
 | Đào Xuân Minh Trí | 24521826 | làm sạch, EDA (27/11); notebook 04 bổ sung, 05, 06 bản đầu; README, công cụ kiểm tra; **dashboard Power BI** | báo cáo mục 5.4; slide dashboard; kịch bản demo; gom thông tin nhóm; xuất PDF, merge lên `main` |
 | Lê Minh Huy | 24520667 | cào dữ liệu (scraper), chạy lại notebook 01–03, notebook 04 | báo cáo mục 1, 2, 4; hình quy trình; rà workbook sheet dữ liệu; slide dữ liệu + EDA, **gộp slide**; kiểm tra tên file nộp |
-| Phan Minh Trí | 24521843 | ANOVA (notebook 03), cải tiến mô hình (notebook 05, 06) | báo cáo mục 3, 5.1–5.3, 6; **khuyến nghị cho người mua**; rà workbook sheet mô hình; slide kiểm định + mô hình; **gộp bộ hỏi–đáp** |
+| Phan Minh Trí | 24521843 | ANOVA (notebook 03), cải tiến mô hình (notebook 05, 06) | báo cáo mục 3, 5.1–5.3, 6; **khuyến nghị cho người mua**; rà workbook sheet mô hình; slide kiểm định + mô hình (gộp hỏi–đáp và I1, I2 do Trí Đào làm thay) |
 
 ## 8. Tài liệu liên quan
 

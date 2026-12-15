@@ -5,6 +5,11 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 15/12/2026 (20:15 trở đi) – Trí Phan đẩy mục 3, mục 6 lên main (Trí Phan + Claude)
+- Commit `ca154d3` (Trí Phan, tải lên qua web): thay file `docs/tri_phan_zip_15_12/Trich_xuat_ANOVA_MoHinh_KhuyenNghi.md`, thêm Phương pháp, Kết luận, tài liệu tham khảo, phụ lục phân công. Toàn bộ số vẫn theo dữ liệu cũ 1499 dòng (19 biến, R² 0,551 / 0,523, sai số 37,5%; 6 tiêu chí: Đầy đủ 84,4%, Chính xác 94,2%); phần 5.1–5.3 giữ số cũ (bản đã sửa ở `muc5_ket_qua.md` vẫn là bản dùng).
+- Claude tạo `bao_cao/noi_dung/muc3_phuong_phap.md` và `muc6_ket_luan.md`: thay số theo 1498 dòng (6 tiêu chí: Đầy đủ 82,6 → 85,6%, Chính xác 93,8 → 95,8%, Kịp thời 60,7%; ABT 1498 × 42; M2c 21 biến; `tap` 1198/300, KS p = 0,82; `tap_shop` 1191/307, KS p = 0,65; shop lớn 18,6%; ρ giá gốc 0,944), kiểm từng ý với code (`src/mo_hinh_gia.py`: 4 lớp + `MoHinhGia` trừu tượng + `KiemChungHopDen`; nhật ký 17 dòng; nạp lại lệch 0 đồng). Mục 6: sửa câu "OLS cân bằng tốt nhất" theo kết quả mới; phụ lục phân công thay các ô "[Thành viên 1–3]" (ghi sai việc) bằng phân công thật; thêm tham khảo pandas và slide môn học.
+- Rà tự động đủ 6 mục: mọi số đều có trong output. Tick E3, E6, E7. Còn thiếu số nhóm, ngành.
+
 ## 15/12/2026 (tối) – Chạy nhiều agent: N1, N2, H, I1, I2; điền A1; rà số E7 (Trí Đào + Claude)
 - **A1:** điền họ tên + MSSV vào `docs/hop_nhom_14_12.md`: Đào Xuân Minh Trí 24521826, Phan Minh Trí 24521843, Lê Minh Huy 24520667. **Còn thiếu số nhóm và ngành.**
 - **Giao lại:** H, I1, I2 chuyển từ Trí Phan sang **Trí Đào làm thay Trí Phan** (ghi trong `CHECKLIST.md`). E3, E6: kiểm tra mọi nhánh và bản zip, **Trí Phan chưa làm**.
