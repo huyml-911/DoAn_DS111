@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Fact_SanPham","Dim_DanhGiaGia","Dim_Dot","Dim_LoaiTaiNghe","Dim_MucGiam","Dim_NhomDanhGia","Dim_NhomGia","Dim_NoiGui","Dim_ThuongHieu","Ref_ANOVA","Ref_HeSo_OLS","Ref_PheuLamSach","Ref_SoSanhMoHinh","_Measures","_Measures "]
+annotation PBI_QueryOrder = ["Fact_SanPham","Dim_DanhGiaGia","Dim_Dot","Dim_LoaiTaiNghe","Dim_MucGiam","Dim_NhomDanhGia","Dim_NhomGia","Dim_NoiGui","Dim_ThuongHieu","Ref_ANOVA","Ref_HeSo_OLS","Ref_PheuLamSach","Ref_SoSanhMoHinh","_Measures "]
 
 annotation PBI_ProTooling = ["DevMode"]
 

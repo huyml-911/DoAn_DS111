@@ -164,7 +164,7 @@ Hệ số trong `Ref_HeSo_OLS` là mô hình **huấn luyện lại trên toàn 
 
 Đây là câu trả lời chính khi thầy hỏi "làm sao biết dashboard đúng?".
 
-**Cách tự động (đã làm 13/12/2026 trên dữ liệu 1499 dòng: khớp 72/72; phải chạy lại sau khi loại Kinera 15/12, chênh lớn nhất 0,00005 do Python làm tròn 4 chữ số):** mở dashboard trong Power BI Desktop rồi chạy
+**Cách tự động (chạy lại 15/12/2026 sau khi loại Kinera, dữ liệu 1498 dòng: khớp 72/72, chênh lớn nhất 0,00005 do Python làm tròn 4 chữ số):** mở dashboard trong Power BI Desktop rồi chạy
 ```
 python tools/doi_chieu_power_bi.py
 ```

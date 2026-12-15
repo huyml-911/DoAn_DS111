@@ -50,7 +50,7 @@ Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy t
 | Cây quyết định (sâu 7): CV theo shop / test `tap` / test `tap_shop` | 0,430 / 0,612 / −0,105 | notebook 06, Tổng kết |
 | Gradient Boosting (300 cây): CV theo shop / test `tap` / test `tap_shop` | 0,597 / 0,707 / 0,425 | notebook 06, Tổng kết |
 | Tin "đáng xem lại" cho người mua (giá thật / dự đoán ≥ 2 hoặc ≤ 0,5) | 181 + 155 trên 1498 tin | notebook 05, Tổng kết |
-| Dashboard Power BI: đối chiếu measure DAX với Python (9 chỉ số × 8 ngữ cảnh lọc) | khớp **72/72** (13/12, trước khi loại Kinera; cần chạy lại sau khi Refresh) | `dashboard/ket_qua_doi_chieu.csv` |
+| Dashboard Power BI: đối chiếu measure DAX với Python (9 chỉ số × 8 ngữ cảnh lọc) | khớp **72/72** (chạy lại 15/12 trên dữ liệu 1498 dòng) | `dashboard/ket_qua_doi_chieu.csv` |
 
 ## 4b. Dashboard Power BI và workbook Excel
 
