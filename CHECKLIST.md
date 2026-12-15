@@ -61,16 +61,16 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 
 ## B–E. Nội dung báo cáo (bản nháp Markdown, chưa đổ vào template)
 - [x] **C** Bảng mô tả 16 cột cốt lõi, tính bằng code — Ai: Claude — Bằng chứng: `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`
-- [ ] **B** Tổng hợp và khuyến nghị cho người mua (mục 5.3) — Ai: Trí Phan + Claude — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc5_3_khuyen_nghi.md`
+- [x] **B** Tổng hợp và khuyến nghị cho người mua (mục 5.3) (✅ 15/12: bản Trí Phan gửi qua Zalo, Claude thay số theo 1498 dòng; **Trí Phan đọc lại**) — Ai: Trí Phan + Claude — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc5_3_khuyen_nghi.md`
 - [x] **D** Hình quy trình tự vẽ — Ai: Huy Lê + Claude — Hạn: 14/12 — Bằng chứng: `bao_cao/hinh/hinh_00_quy_trinh.png`
 - [x] **E1** Mục 1 Giới thiệu (2 đoạn, có cam kết) — Ai: Huy Lê — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc1_gioi_thieu.md`
 - [x] **E2** Mục 2 Mô tả bộ dữ liệu (cách thu thập + bảng 16 cột) — Ai: Huy Lê — Hạn: 14/12 — Bằng chứng: `bao_cao/noi_dung/muc2_mo_ta_du_lieu.md`
 - [ ] **E3** Mục 3 Phương pháp phân tích (hình quy trình, khung mô hình) — Ai: Trí Phan — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc3_phuong_phap.md`
 - [x] **E4** Mục 4 Phân tích thăm dò — Ai: Huy Lê — Hạn: 15/12 — Bằng chứng: `bao_cao/noi_dung/muc4_tham_do.md`
-- [ ] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
+- [x] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) (✅ 15/12: 5.1–5.2 từ bản Trí Phan gửi qua Zalo, Claude thay số theo 1498 dòng và sửa lý do chọn OLS; **Trí Phan đọc lại**) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
 - [x] **E54** Mục 5.4 Dashboard và workbook (bản nháp, Trí Đào đọc lại và sửa thành lời của mình) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_4_dashboard_workbook.md`
 - [ ] **E6** Mục 6 Kết luận + tài liệu tham khảo + phụ lục phân công — Ai: Trí Phan — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc6_ket_luan.md`
-- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ 15/12: mục 5.4 và mục 1, 2, 4 của Huy đã cập nhật số trên dữ liệu 1498 dòng – Huy đọc lại; còn mục 3, 5.1–5.3, 6 của Trí Phan) — Hạn: 17/12
+- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ 15/12: mục 5.4 và mục 1, 2, 4 của Huy đã cập nhật số trên dữ liệu 1498 dòng – Huy đọc lại; mục 5.1–5.3 của Trí Phan đã thay số 15/12 – Trí Phan đọc lại; còn mục 3, 6) — Hạn: 17/12
 
 ## J–K. Dashboard Power BI
 - [x] **J1** Script xuất dữ liệu Star Schema + kiểm tra khóa — Ai: Claude — Bằng chứng: `src/xuat_power_bi.py`, `dashboard/du_lieu/Fact_SanPham.csv`
