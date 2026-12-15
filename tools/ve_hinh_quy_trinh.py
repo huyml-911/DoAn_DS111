@@ -52,7 +52,7 @@ y1 = 5.6
 khung(ax, 1.8, y1, "1. Thu thập",
       "Lazada.vn, 2 đợt\n13/11 và 19/11/2026\n5 từ khóa, Chrome thật\n1550 dòng × 80 cột", "du_lieu")
 khung(ax, 5.4, y1, "2. Làm sạch",
-      "loại 51 dòng (trùng, thiếu\nchi tiết, không phải tai nghe)\nđánh giá 6 tiêu chí chất lượng\n1499 dòng × 66 cột", "du_lieu")
+      "loại 52 dòng (trùng, thiếu\nchi tiết, sai loại, giá cực đoan)\nđánh giá 6 tiêu chí chất lượng\n1498 dòng × 66 cột", "du_lieu")
 khung(ax, 9.0, y1 + 0.95, "3a. Thăm dò (EDA)",
       "đơn biến → hai biến\n→ nhiều biến\n9 phát hiện có số liệu", "phan_tich", h=1.45)
 khung(ax, 9.0, y1 - 0.95, "3b. Kiểm định",
@@ -73,9 +73,9 @@ khung(ax, 1.8, y2, "5. Mô hình OLS",
 khung(ax, 5.4, y2, "6. Hộp đen kiểm chứng",
       "Random Forest, cây quyết định,\nGradient Boosting\ncùng biến, so R² CV theo shop", "mo_hinh")
 khung(ax, 9.0, y2, "7. Đánh giá trên test",
-      "chạy một lần duy nhất\nR² 0,551 (test)\nR² 0,523 (shop mới)", "mo_hinh")
+      "chạm test một lần\nR² 0,562 (test)\nR² 0,478 (shop mới)", "mo_hinh")
 khung(ax, 12.6, y2, "8. Ứng dụng",
-      "giá này có hợp lý không?\n177 tin đắt, 155 tin rẻ hơn hẳn\ndashboard Power BI 3 trang\nworkbook Excel", "ung_dung")
+      "giá này có hợp lý không?\n181 tin đắt, 155 tin rẻ hơn hẳn\ndashboard Power BI 3 trang\nworkbook Excel", "ung_dung")
 
 mui_ten(ax, (3.3, y2), (3.9, y2))
 mui_ten(ax, (6.9, y2), (7.5, y2))

@@ -70,7 +70,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
 - [x] **E54** Mục 5.4 Dashboard và workbook (bản nháp, Trí Đào đọc lại và sửa thành lời của mình) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_4_dashboard_workbook.md`
 - [ ] **E6** Mục 6 Kết luận + tài liệu tham khảo + phụ lục phân công — Ai: Trí Phan — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc6_ket_luan.md`
-- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ mục 5.4 Trí Đào đã rà 15/12 trên dữ liệu 1498 dòng; còn mục 1–4 của Huy, 3, 5.1–5.3, 6 của Trí Phan) — Hạn: 17/12
+- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ 15/12: mục 5.4 và mục 1, 2, 4 của Huy đã cập nhật số trên dữ liệu 1498 dòng – Huy đọc lại; còn mục 3, 5.1–5.3, 6 của Trí Phan) — Hạn: 17/12
 
 ## J–K. Dashboard Power BI
 - [x] **J1** Script xuất dữ liệu Star Schema + kiểm tra khóa — Ai: Claude — Bằng chứng: `src/xuat_power_bi.py`, `dashboard/du_lieu/Fact_SanPham.csv`
@@ -85,7 +85,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`
 - [x] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
-- [x] **M** Rà nội dung từng sheet, viết sheet 00 mục lục — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
+- [ ] **M** Rà nội dung từng sheet, viết sheet 00 mục lục (Huy đã rà sheet 00–07, 12; còn sheet 08–11 của Trí Phan) — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
 
 ## F–H. Sản phẩm nộp
 - [ ] **F1** Đổ nội dung vào đúng file template của thầy (giữ style) — Ai: Claude, Trí Đào kiểm tra — Hạn: 18/12 — Bằng chứng: `bao_cao/*_Bao_cao.docx`
