@@ -51,7 +51,7 @@ Hướng dẫn chi tiết phần Trí Phan (khuyến nghị, gộp hỏi–đáp
 Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số trong mục mình viết (E7), đọc toàn bộ báo cáo trước buổi vấn đáp.
 
 ## A. Thông tin cần nhóm chốt
-- [ ] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) (điền vào `docs/hop_nhom_14_12.md` mục 1; cần trước 18/12 để làm bìa) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
+- [ ] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) (điền vào `docs/hop_nhom_14_12.md` mục 1; cần trước 18/12 để làm bìa; ✅ 15/12 đã có họ tên + MSSV 3 người, **còn thiếu số nhóm và ngành**) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
 - [x] **A2** Hạn nộp và ngày thuyết trình (✅ nộp 22/12, thuyết trình 24/12) — Ai: Trí Đào (gom thông tin) — Hạn: 13/12
 - [x] **A3** Ai dựng file Power BI — Ai: ✅ Trí Đào
 - [x] **A4** Giữ hay bỏ tin Kinera 77,2 triệu (✅ 15/12: **BỎ** – loại ở notebook 01 mục B.5, chạy lại notebook 01–06, cập nhật mọi số) — Ai: cả nhóm (họp) — Hạn: 14/12
@@ -70,7 +70,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [x] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) (✅ 15/12: 5.1–5.2 từ bản Trí Phan gửi qua Zalo, Claude thay số theo 1498 dòng và sửa lý do chọn OLS; **Trí Phan đọc lại**) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
 - [x] **E54** Mục 5.4 Dashboard và workbook (bản nháp, Trí Đào đọc lại và sửa thành lời của mình) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_4_dashboard_workbook.md`
 - [ ] **E6** Mục 6 Kết luận + tài liệu tham khảo + phụ lục phân công — Ai: Trí Phan — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc6_ket_luan.md`
-- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ 15/12: mục 5.4 và mục 1, 2, 4 của Huy đã cập nhật số trên dữ liệu 1498 dòng – Huy đọc lại; mục 5.1–5.3 của Trí Phan đã thay số 15/12 – Trí Phan đọc lại; còn mục 3, 6) — Hạn: 17/12
+- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ 15/12: mục 5.4 và mục 1, 2, 4 của Huy đã cập nhật số trên dữ liệu 1498 dòng – Huy đọc lại; mục 5.1–5.3 của Trí Phan đã thay số 15/12 – Trí Phan đọc lại; ✅ 15/12 rà tự động mục 1, 2, 4, 5.1–5.4: mọi số đều có trong output; còn mục 3, 6 chưa viết) — Hạn: 17/12
 
 ## J–K. Dashboard Power BI
 - [x] **J1** Script xuất dữ liệu Star Schema + kiểm tra khóa — Ai: Claude — Bằng chứng: `src/xuat_power_bi.py`, `dashboard/du_lieu/Fact_SanPham.csv`
@@ -93,17 +93,17 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **F3** Xuất PDF — Ai: Trí Đào — Hạn: 21/12 — Bằng chứng: `bao_cao/*_Bao_cao.pdf`
 - [ ] **G** Slide (khoảng 15 slide, 10 phút) — Ai: mỗi người làm slide phần mình; Huy Lê gộp và thống nhất giao diện — Hạn: 20/12 — Bằng chứng: `bao_cao/*_Slide.pptx`
 - [x] **GTD** Nội dung slide dashboard (slide 14) + lời nói — Ai: Trí Đào — Hạn: 19/12 — Bằng chứng: `docs/slide_va_demo_tri_dao.md`
-- [ ] **H** File hỏi–đáp vấn đáp (mỗi người khoảng 10 câu, có câu về dashboard và workbook) — Ai: mỗi người 10 câu về phần mình; Trí Phan gộp — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap_van_dap.md`
+- [ ] **H** File hỏi–đáp vấn đáp (mỗi người khoảng 10 câu, có câu về dashboard và workbook) — Ai: mỗi người 10 câu về phần mình; **Trí Đào làm thay Trí Phan** (gộp + 10 câu phần kiểm định, mô hình; quyết định 15/12; ✅ 15/12 đã có file gộp + 12 câu phần kiểm định, mô hình; **còn chờ 10 câu của Huy**) — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap_van_dap.md`
 - [x] **HTD** 11 câu hỏi–đáp phần dashboard, workbook — Ai: Trí Đào — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap/hoi_dap_tri_dao.md`
 
 ## Trước ngày nộp
-- [ ] **N1** Chạy lại toàn bộ notebook, `python tools/kiem_tra_tien_do.py` báo "không có vấn đề" — Ai: Claude + Trí Đào — Hạn: 21/12
-- [ ] **N2** Cập nhật README (số liệu, cấu trúc thư mục có `dashboard/`, `bao_cao/`) — Ai: Claude — Hạn: 21/12
+- [x] **N1** Chạy lại toàn bộ notebook, `python tools/kiem_tra_tien_do.py` báo "không có vấn đề" (✅ 15/12: chạy lại 01–06 trên bản chép, 0 ô lỗi, 15 file dữ liệu/bảng khớp bản commit; **chạy lại lần nữa nếu notebook đổi trước 21/12**) — Ai: Claude + Trí Đào — Hạn: 21/12
+- [x] **N2** Cập nhật README (số liệu, cấu trúc thư mục có `dashboard/`, `bao_cao/`) (✅ 15/12: rà mọi số theo 1498 dòng, cấu trúc thư mục, cách chạy 5 bước, họ tên + MSSV; còn thiếu số nhóm, ngành) — Ai: Claude — Hạn: 21/12
 - [ ] **N3** Merge nhánh lên `main` — Ai: Trí Đào — Hạn: 21/12
 - [ ] **N4** Tên file bắt đầu bằng tên nhóm, không nén, data > 50 MB thì để link Drive — Ai: Huy Lê — Hạn: 21/12
 - [x] **N5a** Kịch bản demo 5 phút: chuẩn bị, bảng thời gian, xử lý sự cố — Ai: Trí Đào — Hạn: 20/12 — Bằng chứng: `docs/slide_va_demo_tri_dao.md`
 - [ ] **N5** Tập demo 5 phút trên 1 laptop: mở sẵn báo cáo, slide, code (chế độ sáng), dashboard — Ai: cả nhóm; Trí Đào viết kịch bản demo — Hạn: 23/12
 
 ## Tùy chọn (chỉ làm nếu còn thời gian)
-- [ ] **I1** Sai số trung vị % theo nhóm giá và nhóm thương hiệu trên test — Ai: Trí Phan — Hạn: 19/12
-- [ ] **I2** Hiệu chỉnh Bonferroni cho 10 ANOVA, khoảng tin cậy cho các hệ số tương quan chính — Ai: Trí Phan — Hạn: 19/12
+- [x] **I1** (✅ 15/12: notebook 07, `bao_cao/bang/nb07_sai_so_theo_nhom.csv`) Sai số trung vị % theo nhóm giá và nhóm thương hiệu trên test — Ai: **Trí Đào làm thay Trí Phan** (giao lại 15/12) — Hạn: 19/12
+- [x] **I2** (✅ 15/12: notebook 07, Bonferroni + Holm không đổi kết luận nào; khoảng tin cậy 13 cặp tương quan) Hiệu chỉnh Bonferroni cho 10 ANOVA, khoảng tin cậy cho các hệ số tương quan chính — Ai: **Trí Đào làm thay Trí Phan** (giao lại 15/12) — Hạn: 19/12

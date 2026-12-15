@@ -26,7 +26,7 @@ Phần đã xong: mục 1, 2, 4, hình quy trình, rà sheet 00–07 và 12 củ
 | **18/12** | Slide phần dữ liệu + EDA | Dàn ý ở `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 4; hình `bao_cao/hinh/hinh_00`–`hinh_06`. |
 | **20/12** | **10 câu hỏi–đáp phần mình** → `docs/hoi_dap/hoi_dap_huy.md` | Chủ đề: cào dữ liệu, captcha, làm sạch, thiếu dữ liệu / ngoại lai, EDA. Làm mẫu theo `docs/hoi_dap/hoi_dap_tri_dao.md` (mỗi câu trả lời 30–60 giây, có số, chỉ được chỗ kiểm chứng). |
 | **20/12** | **G: gộp slide** của 3 người → `bao_cao/<tên nhóm>_Slide.pptx` | Khoảng 15 slide, 10 phút; thống nhất giao diện. Slide dashboard của Trí Đào ở `docs/slide_va_demo_tri_dao.md`. |
-| **21/12** | **N4: kiểm tra tên file nộp** | Tên file bắt đầu bằng tên nhóm, không nén; data > 50 MB thì để link Drive. |
+| **21/12** | **N4: kiểm tra tên file nộp** | Tên file bắt đầu bằng tên nhóm, không nén; data > 50 MB thì để link Drive. Kiểm tra 15/12: chưa có file nộp nào (báo cáo .docx/.pdf, slide .pptx đều chưa tạo), nên làm khi các file này xong (khoảng 21/12). Cần biết **số nhóm** để đặt tên. |
 | 23/12 | Tập lần 2 + vấn đáp chéo | Đọc toàn bộ báo cáo trước buổi này. |
 
 ---
@@ -56,13 +56,13 @@ Muốn sửa lời văn thì cứ sửa thẳng vào 2 file trên, nhưng **gi�
 
 | Hạn | Việc | File | Ghi chú |
 |---|---|---|---|
-| **15/12 – đã quá hạn** | **E3: Mục 3 Phương pháp** (khoảng 1,5 trang) | `bao_cao/noi_dung/muc3_phuong_phap.md` | Hình quy trình (Huy vẽ: `bao_cao/hinh/hinh_00_quy_trinh.png`), 6 tiêu chí chất lượng, kiểm định, khung mô hình, quy tắc chống rò rỉ. Dàn ý: `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 3. |
-| **16/12** | **E6: Mục 6 Kết luận** + tài liệu tham khảo + phụ lục phân công | `bao_cao/noi_dung/muc6_ket_luan.md` | Không ghi tham khảo repo nhóm khác (nhóm chốt A6). |
+| **15/12 – đã quá hạn** (bản zip 15/12 chưa có mục này) | **E3: Mục 3 Phương pháp** (khoảng 1,5 trang) | `bao_cao/noi_dung/muc3_phuong_phap.md` | Hình quy trình (Huy vẽ: `bao_cao/hinh/hinh_00_quy_trinh.png`), 6 tiêu chí chất lượng, kiểm định, khung mô hình, quy tắc chống rò rỉ. Dàn ý: `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 3. |
+| **16/12** (bản zip 15/12 chưa có mục này) | **E6: Mục 6 Kết luận** + tài liệu tham khảo + phụ lục phân công | `bao_cao/noi_dung/muc6_ket_luan.md` | Không ghi tham khảo repo nhóm khác (nhóm chốt A6). |
 | **16/12** | **M: rà sheet 08–11** của workbook | `bao_cao/Workbook_DS111_Lazada.xlsx` | Sheet mô hình; Huy đã rà các sheet còn lại. |
 | **17/12** | **E7: rà số mục 1, 2, 4 của Huy** | `muc1_…`, `muc2_…`, `muc4_…` | So với output notebook 01, 02. |
 | **18–19/12** | Slide phần kiểm định + mô hình, gửi Huy gộp | – | Dàn ý slide 10–13 ở kế hoạch mục 4; hình `hinh_07`–`hinh_12`. |
-| **20/12** | **H: 10 câu hỏi–đáp phần mình + gộp cả nhóm** | `docs/hoi_dap/hoi_dap_tri_phan.md` → gộp vào `docs/hoi_dap_van_dap.md` | Hướng dẫn chi tiết và câu hỏi gợi ý: `docs/huong_dan_tri_phan.md` mục 2. |
-| 19/12 (tùy chọn) | I1, I2 | – | Chỉ làm khi đã xong hết phần trên. |
+| **20/12** | **Ôn bộ hỏi–đáp phần kiểm định + mô hình** | `docs/hoi_dap/hoi_dap_kiem_dinh_mo_hinh.md`, `docs/hoi_dap_van_dap.md` | Từ 15/12 **Trí Đào làm thay** việc H (soạn 10 câu phần kiểm định, mô hình và gộp cả nhóm). Trí Phan đọc kỹ để tự trả lời được khi thầy hỏi. |
+| – | I1, I2 (tùy chọn) | `notebooks/07_…` | Từ 15/12 **Trí Đào làm thay**. Trí Phan đọc kết quả để biết. |
 
 **Cách gửi bài:** tốt nhất là push lên `main` (`git add …`, `git commit -m "…"`, `git push origin main`; bị từ chối thì `git pull --rebase origin main` rồi push lại). Nếu không push được thì gửi Trí Đào file `.md` qua Zalo như lần trước, nhưng **phải viết trên bản đã pull** để số đúng 1498 dòng.
 

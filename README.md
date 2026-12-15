@@ -1,6 +1,6 @@
 # Tai nghe Bluetooth trên Lazada – Đồ án DS111 (Phân tích dữ liệu)
 
-Đồ án môn **DS111 – Phân tích dữ liệu**. Nhóm tự cào dữ liệu tai nghe Bluetooth trên Lazada Việt Nam, rồi làm sạch, phân tích khám phá (EDA), kiểm định (tương quan, ANOVA) và xây mô hình dự đoán giá.
+Đồ án môn **DS111 – Phân tích dữ liệu**, nhóm … (ngành …). Nhóm tự cào dữ liệu tai nghe Bluetooth trên Lazada Việt Nam, rồi làm sạch, phân tích khám phá (EDA), kiểm định (tương quan, ANOVA) và xây mô hình dự đoán giá.
 
 ## 1. Đề tài
 
@@ -8,7 +8,7 @@
 
 > Người mua tai nghe Bluetooth trên Lazada: sản phẩm này có đang bán ở giá hợp lý so với những gì trang sản phẩm cho thấy không? Yếu tố nào đi cùng giá và lượt bán?
 
-Bốn loại phân tích theo Bài 01: **mô tả** (EDA, notebook 02), **chẩn đoán** (tương quan, ANOVA, notebook 03), **dự đoán** (hồi quy log giá, notebook 05–06), **đề xuất** (khuyến nghị cho người mua, đang làm ở báo cáo).
+Bốn loại phân tích theo Bài 01: **mô tả** (EDA, notebook 02), **chẩn đoán** (tương quan, ANOVA, notebook 03), **dự đoán** (hồi quy log giá, notebook 05–06), **đề xuất** (khuyến nghị cho người mua, báo cáo mục 5.3: `bao_cao/noi_dung/muc5_3_khuyen_nghi.md`).
 
 ## 2. Dữ liệu
 
@@ -63,58 +63,68 @@ Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy t
 
 ## 5. Cách chạy
 
-Môi trường: **Python 3.13** (bản 3.14 chưa cài được seaborn).
+Môi trường: **Python 3.13** (bản 3.14 chưa cài được seaborn). Các lệnh chạy ở thư mục gốc repo (riêng notebook chạy trong `notebooks/`).
 
 ```
 python -m pip install -r requirements.txt
-cd notebooks
-python -m jupyter nbconvert --to notebook --execute --inplace 01_lam_sach_du_lieu.ipynb
+python -m pip install openpyxl          # chỉ cần cho tools/tao_workbook.py
 ```
 
-Chạy lần lượt `01 → 02 → 03 → 04 → 05 → 06` theo lệnh trên. Notebook 06 đọc công thức M2c do notebook 05 lưu trong `Model/` (dự phòng `models/kho_cong_thuc.json`), nên phải chạy 05 trước 06.
+1. Chạy notebook theo thứ tự `01 → 02 → 03 → 04 → 05 → 06` (phải chạy 05 trước 06, vì 06 đọc công thức M2c do 05 lưu trong `Model/`):
+   ```
+   cd notebooks
+   python -m jupyter nbconvert --to notebook --execute --inplace 01_lam_sach_du_lieu.ipynb
+   ```
+   Có thể thay notebook 04 bằng `python src/tao_abt.py` (ra bảng đặc trưng giống hệt notebook 04).
+2. Bảng mô tả 16 cột và hình quy trình: `python tools/bang_mo_ta_du_lieu.py`, `python tools/ve_hinh_quy_trinh.py`.
+3. Dữ liệu cho dashboard: `python src/xuat_power_bi.py` (ghi `dashboard/du_lieu/`, tự kiểm tra khóa).
+4. Workbook: `python tools/tao_workbook.py` (ghi `bao_cao/Workbook_DS111_Lazada.xlsx`).
+5. Dashboard: mở `dashboard/DS111_Lazada_TaiNghe.pbix` bằng Power BI Desktop, bấm **Refresh**; khi dashboard đang mở, chạy `python tools/doi_chieu_power_bi.py` để đối chiếu số.
 
-Có thể thay notebook 04 bằng một lệnh tạo bảng đặc trưng (chạy ở thư mục gốc repo, ra file giống hệt notebook 04):
-
-```
-python src/tao_abt.py
-```
-
-Kiểm tra tự động tình trạng notebook, dữ liệu và checklist nộp bài: `python tools/kiem_tra_tien_do.py`. Việc còn lại trước khi nộp: `CHECKLIST.md`.
+Kiểm tra tình trạng notebook, dữ liệu và checklist nộp bài: `python tools/kiem_tra_tien_do.py`.
 
 ## 6. Cấu trúc thư mục
 
 ```
 DoAn_DS111/
 ├─ README.md                  ← file này
+├─ CHECKLIST.md               ← việc còn lại, người làm, hạn
 ├─ PIPELINE_DO_AN.md          ← kế hoạch GĐ0–GĐ8, quy tắc kỹ thuật
 ├─ PHAN_CONG_CONG_VIEC.md     ← phân công, trạng thái
 ├─ TIEN_DO.md                 ← nhật ký theo ngày
 ├─ KICH_BAN_PHAN_TICH.md      ← kịch bản phân tích có mã
+├─ GOP_Y_NOTEBOOK_04.md       ← góp ý cho notebook 04
+├─ NOTE DATASET.txt           ← ghi chú yêu cầu đồ án
 ├─ requirements.txt
-├─ scraper/                   ← code cào dữ liệu + README mô tả cách cào
+├─ scraper/                   ← code cào dữ liệu, log, README mô tả cách cào
 ├─ data/
-│  ├─ raw/                    ← dữ liệu thô, từ điển dữ liệu
+│  ├─ raw/                    ← dữ liệu thô, từ điển dữ liệu, trang chi tiết (details_dom/)
 │  ├─ clean/                  ← tập sạch, kết quả dự đoán
-│  └─ data_model/             ← bảng đặc trưng (ABT) cho mô hình
-├─ notebooks/                 ← 01 làm sạch, 02 EDA, 03 kiểm định, 04 đặc trưng, 05 mô hình, 06 so sánh mô hình
-├─ src/                       ← dac_trung.py, mo_hinh_gia.py (lớp OOP), tao_abt.py
-├─ models/                    ← kho công thức, mô hình đã lưu (JSON), nhật ký thí nghiệm
+│  └─ data_model/             ← bảng đặc trưng (ABT), từ điển đặc trưng
+├─ notebooks/                 ← 01 làm sạch, 02 EDA, 03 tương quan + ANOVA, 04 đặc trưng, 05 mô hình, 06 so sánh mô hình
+├─ src/                       ← dac_trung.py, mo_hinh_gia.py (lớp OOP), tao_abt.py, xuat_power_bi.py
 ├─ Model/                     ← mô hình M2c dùng thật (JSON), trọng số, so sánh 3 mô hình
-├─ dashboard/                 ← dashboard Power BI (.pbix, .pbip), dữ liệu xuất, đối chiếu số, hướng dẫn
+├─ models/                    ← kho công thức, mô hình đã lưu (JSON), bảng thí nghiệm
+├─ dashboard/
+│  ├─ DS111_Lazada_TaiNghe.pbix          ← bản nộp
+│  ├─ DS111_Lazada_TaiNghe.pbix.pbip     ← project (kèm thư mục .Report, .SemanticModel)
+│  ├─ du_lieu/                ← 1 Fact, 8 Dim, 4 bảng Ref (CSV)
+│  ├─ doi_chieu_so_lieu.csv, ket_qua_doi_chieu.csv   ← số đúng từ Python và kết quả đối chiếu
+│  ├─ theme_ds111.json, THIET_KE_DASHBOARD.md
+│  └─ _sao_luu_*              ← bản sao lưu khi dựng
 ├─ bao_cao/
-│  ├─ hinh/                   ← 12 hình chính từ notebook + 3 ảnh dashboard
-│  ├─ bang/                   ← bảng notebook xuất ra (cho workbook, dashboard)
-│  ├─ so_lieu/                ← bảng mô tả 16 cột cốt lõi
 │  ├─ noi_dung/               ← bản nháp từng mục báo cáo (Markdown)
+│  ├─ hinh/                   ← hình quy trình, 12 hình từ notebook, 3 ảnh dashboard
+│  ├─ bang/                   ← bảng notebook 01, 03 xuất ra (cho workbook)
+│  ├─ so_lieu/                ← bảng mô tả 16 cột cốt lõi
 │  └─ Workbook_DS111_Lazada.xlsx
-├─ docs/                      ← kế hoạch báo cáo/slide, hỏi–đáp, kịch bản demo, so sánh với repo tham khảo
-├─ CHECKLIST.md               ← việc còn lại, người làm, hạn
-└─ tools/                     ← kiểm tra tiến độ, tạo workbook, dựng/đối chiếu dashboard
+├─ docs/                      ← kế hoạch báo cáo/slide, hỏi–đáp, slide và kịch bản demo, tài liệu họp, hướng dẫn
+└─ tools/                     ← kiểm tra tiến độ, bảng mô tả, hình quy trình, tạo workbook, dựng/đối chiếu dashboard
 ```
 
 ### Hình cho báo cáo (`bao_cao/hinh/`)
 
-Các hình được lưu tự động khi chạy notebook (hàm `luu_hinh` ở ô đầu mỗi notebook).
+Các hình từ notebook được lưu tự động khi chạy notebook (hàm `luu_hinh` ở ô đầu mỗi notebook). Hình quy trình `hinh_00_quy_trinh.png` vẽ bằng `tools/ve_hinh_quy_trinh.py`; ảnh `dashboard_trang1–3.png` chụp từ Power BI.
 
 | File | Nội dung | Notebook |
 |---|---|---|
@@ -131,19 +141,19 @@ Các hình được lưu tự động khi chạy notebook (hàm `luu_hinh` ở �
 | `hinh_11_test_gia_that_va_du_doan.png` | Giá thật và giá dự đoán trên test | 05, mục 6 |
 | `hinh_12_so_sanh_3_mo_hinh_cv.png` | So sánh 3 kiểu mô hình bằng CV | 06, mục 5 |
 
-## 7. Phân công
+## 7. Nhóm và phân công
 
-Chi tiết trong `PHAN_CONG_CONG_VIEC.md` (mục 1b) và `CHECKLIST.md`.
+Nhóm …, ngành …. Chi tiết việc và hạn: `CHECKLIST.md` (mục "Phân công") và `PHAN_CONG_CONG_VIEC.md`.
 
-| Họ tên | Phần đã làm | Phần báo cáo, slide (GĐ7–GĐ8) |
-|---|---|---|
-| Trí Đào | làm sạch, EDA, mô hình bản đầu, README, công cụ kiểm tra; **dashboard Power BI** | mục 5.4, slide dashboard, demo |
-| Huy Lê | cào dữ liệu, chạy lại notebook 01–03, notebook 04 | mục 1, 2, 4; hình quy trình; gộp slide |
-| Trí Phan | ANOVA (notebook 03), cải tiến mô hình (notebook 05, 06) | mục 3, 5.1–5.3, 6; khuyến nghị; gộp hỏi–đáp |
+| Họ tên | MSSV | Phần đã làm | Phần báo cáo, slide (GĐ7–GĐ8) |
+|---|---|---|---|
+| Đào Xuân Minh Trí | 24521826 | làm sạch, EDA (27/11); notebook 04 bổ sung, 05, 06 bản đầu; README, công cụ kiểm tra; **dashboard Power BI** | báo cáo mục 5.4; slide dashboard; kịch bản demo; gom thông tin nhóm; xuất PDF, merge lên `main` |
+| Lê Minh Huy | 24520667 | cào dữ liệu (scraper), chạy lại notebook 01–03, notebook 04 | báo cáo mục 1, 2, 4; hình quy trình; rà workbook sheet dữ liệu; slide dữ liệu + EDA, **gộp slide**; kiểm tra tên file nộp |
+| Phan Minh Trí | 24521843 | ANOVA (notebook 03), cải tiến mô hình (notebook 05, 06) | báo cáo mục 3, 5.1–5.3, 6; **khuyến nghị cho người mua**; rà workbook sheet mô hình; slide kiểm định + mô hình; **gộp bộ hỏi–đáp** |
 
 ## 8. Tài liệu liên quan
 
 - [`PIPELINE_DO_AN.md`](PIPELINE_DO_AN.md): pipeline, lộ trình, trạng thái từng giai đoạn.
 - [`TIEN_DO.md`](TIEN_DO.md): nhật ký công việc theo ngày.
-- [`docs/so_sanh_voi_repo_tham_khao.md`](docs/so_sanh_voi_repo_tham_khao.md): so sánh với một repo tham khảo cùng môn và kế hoạch cải thiện.
 - [`scraper/README.md`](scraper/README.md): cách thu thập dữ liệu.
+- [`dashboard/THIET_KE_DASHBOARD.md`](dashboard/THIET_KE_DASHBOARD.md): thiết kế dashboard, DAX, cách đối chiếu số.

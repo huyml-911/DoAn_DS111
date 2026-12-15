@@ -5,6 +5,17 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 15/12/2026 (tối) – Chạy nhiều agent: N1, N2, H, I1, I2; điền A1; rà số E7 (Trí Đào + Claude)
+- **A1:** điền họ tên + MSSV vào `docs/hop_nhom_14_12.md`: Đào Xuân Minh Trí 24521826, Phan Minh Trí 24521843, Lê Minh Huy 24520667. **Còn thiếu số nhóm và ngành.**
+- **Giao lại:** H, I1, I2 chuyển từ Trí Phan sang **Trí Đào làm thay Trí Phan** (ghi trong `CHECKLIST.md`). E3, E6: kiểm tra mọi nhánh và bản zip, **Trí Phan chưa làm**.
+- **N1:** chạy lại notebook 01–06 trên bản chép (Python 3.13.5, pandas 2.3.2, scikit-learn 1.7.2): 0 ô lỗi; 15 file dữ liệu/bảng khớp bản commit (sai số 1e-9); text output 02–06 không đổi, kể cả Gradient Boosting.
+- **N2:** README rà mọi số theo 1498 dòng (không số nào sai), cấu trúc thư mục theo thực tế, cách chạy 5 bước, họ tên + MSSV; bỏ link so sánh repo nhóm khác (A6). `requirements.txt` chưa có `openpyxl` (cần cho `tools/tao_workbook.py`).
+- **H:** `docs/hoi_dap/hoi_dap_kiem_dinh_mo_hinh.md` (12 câu kiểm định + mô hình) và file gộp `docs/hoi_dap_van_dap.md` (Phần I 5 câu chung, Phần II chờ Huy, Phần III, Phần IV của Trí Đào). Rà số tự động: mọi số đều có nguồn.
+- **I1, I2:** `notebooks/07_bo_sung_sai_so_va_bonferroni.ipynb` (0 ô lỗi; chạy lại M2c ra đúng R² 0,562 / 0,478). I1: sai số trung vị cao nhất ở hai đầu giá (> 455 nghìn: 68,2%; ≤ 124 nghìn: 52,8%; 124–223 nghìn: 30,3%, trên `tap`). I2: Bonferroni và Holm không đổi kết luận nào trong 10 ANOVA; trong 13 khoảng tin cậy tương quan chỉ cặp tổng bán shop – lượt bán chứa 0. Bản nháp `bao_cao/noi_dung/bo_sung_i1_i2.md`.
+- **E7:** rà tự động mục 1, 2, 4, 5.1–5.4: mọi số đều có trong output. Còn mục 3, 6.
+- **N4:** chưa có file nộp nào (docx, pdf, pptx) nên Huy chưa thể làm; đã ghi vào `docs/nhac_viec_huy_tri_phan.md`.
+- Còn lại: Trí Phan – E3 (quá hạn), E6, M sheet 08–11, đọc lại 5.1–5.3 và hỏi–đáp; Huy – đọc lại mục 1, 2, 4, 10 câu hỏi–đáp, slide; cả nhóm – số nhóm, ngành; Claude – F1 ngày 18/12.
+
 ## 15/12/2026 – Loại tin Kinera, chạy lại notebook 01–06 (Trí Đào + Claude)
 - Quyết định nhóm (CHECKLIST A4–A6): **bỏ** tin Kinera Verdandi 77,2 triệu; **giữ** câu cam kết dùng AI ghi cụ thể (bản Huy viết); **không ghi** việc tham khảo repo nhóm khác.
 - Notebook 01 mục B.5: thêm bước `B5-loại tin` (theo `item_id`, có assert). Tập sạch 1498 dòng (đợt 1: 441, đợt 2: 1057), 333 shop, 1382 dòng có lượt bán. Skew giá 8,22 (trước 31,2: một mình tin Kinera gây phần lớn độ lệch); giá trung vị vẫn 223.439 đ.

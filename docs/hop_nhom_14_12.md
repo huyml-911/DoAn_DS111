@@ -8,9 +8,11 @@ Mỗi người điền dòng của mình (ngành theo template: KHDL / CNTT / HT
 
 | STT | Họ tên | MSSV | Ngành |
 |---|---|---|---|
-| 1 | Đào … Trí | | |
-| 2 | Phan … Trí | | |
-| 3 | Lê … Huy | | |
+| 1 | Đào Xuân Minh Trí | 24521826 | … |
+| 2 | Phan Minh Trí | 24521843 | … |
+| 3 | Lê Minh Huy | 24520667 | … |
+
+(✅ 15/12: họ tên, MSSV do Trí Đào cung cấp. **Còn thiếu: số nhóm và ngành.**)
 
 - Số nhóm (theo danh sách của thầy): **Nhóm …**
 - Tên file nộp sẽ là `Nhom<số>_Bao_cao.docx`, `Nhom<số>_Bao_cao.pdf`, `Nhom<số>_Slide.pptx` (template: tên sản phẩm bắt đầu bằng tên nhóm).
