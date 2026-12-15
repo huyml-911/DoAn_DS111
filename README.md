@@ -1,6 +1,6 @@
 # Tai nghe Bluetooth trên Lazada – Đồ án DS111 (Phân tích dữ liệu)
 
-Đồ án môn **DS111 – Phân tích dữ liệu**, nhóm … (ngành …). Nhóm tự cào dữ liệu tai nghe Bluetooth trên Lazada Việt Nam, rồi làm sạch, phân tích khám phá (EDA), kiểm định (tương quan, ANOVA) và xây mô hình dự đoán giá.
+Đồ án môn **DS111 – Phân tích dữ liệu**, nhóm 30, lớp DS111.R11 (ngành Khoa học máy tính). Nhóm tự cào dữ liệu tai nghe Bluetooth trên Lazada Việt Nam, rồi làm sạch, phân tích khám phá (EDA), kiểm định (tương quan, ANOVA) và xây mô hình dự đoán giá.
 
 ## 1. Đề tài
 
@@ -143,7 +143,7 @@ Các hình từ notebook được lưu tự động khi chạy notebook (hàm `l
 
 ## 7. Nhóm và phân công
 
-Nhóm …, ngành …. Chi tiết việc và hạn: `CHECKLIST.md` (mục "Phân công") và `PHAN_CONG_CONG_VIEC.md`.
+Nhóm 30, lớp DS111.R11, ngành Khoa học máy tính (KHMT). Chi tiết việc và hạn: `CHECKLIST.md` (mục "Phân công") và `PHAN_CONG_CONG_VIEC.md`.
 
 | Họ tên | MSSV | Phần đã làm | Phần báo cáo, slide (GĐ7–GĐ8) |
 |---|---|---|---|

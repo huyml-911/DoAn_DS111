@@ -4,7 +4,7 @@
      15/12 Claude (phiên Trí Đào) thay số theo dữ liệu 1498 dòng (notebook 02, 03, 05, 06), sửa câu "OLS cân bằng tốt nhất"
      cho đúng kết quả mới, thay phụ lục bằng phân công thật (CHECKLIST.md, README mục 7) và thêm tham khảo [5]–[6]
      theo docs/KE_HOACH_BAO_CAO_SLIDE.md. Không ghi tham khảo repo nhóm khác (A6). Trí Phan cần đọc lại.
-     [1] trùng với [1] ở mục 1, 2 của Huy (lazada.vn). Khi đổ Word: TLTK dùng style TLTK; thiếu số nhóm và ngành. -->
+     [1] trùng với [1] ở mục 1, 2 của Huy (lazada.vn). Khi đổ Word: TLTK dùng style TLTK. -->
 
 ## 6. Kết luận
 
@@ -29,7 +29,7 @@
 
 ## Phụ lục: phân công nhiệm vụ
 
-Nhóm …, ngành ….
+Nhóm 30, lớp DS111.R11, ngành Khoa học máy tính (KHMT).
 
 | STT | Thành viên | MSSV | Nhiệm vụ |
 |---:|---|---|---|

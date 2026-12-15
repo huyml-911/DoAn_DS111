@@ -51,7 +51,7 @@ Hướng dẫn chi tiết phần Trí Phan (khuyến nghị, gộp hỏi–đáp
 Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số trong mục mình viết (E7), đọc toàn bộ báo cáo trước buổi vấn đáp.
 
 ## A. Thông tin cần nhóm chốt
-- [ ] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) (điền vào `docs/hop_nhom_14_12.md` mục 1; cần trước 18/12 để làm bìa; ✅ 15/12 đã có họ tên + MSSV 3 người, **còn thiếu số nhóm và ngành**) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
+- [x] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) (điền vào `docs/hop_nhom_14_12.md` mục 1; cần trước 18/12 để làm bìa; ✅ 15/12 đủ: Nhóm 30, lớp DS111.R11, ngành KHMT, họ tên + MSSV 3 người) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
 - [x] **A2** Hạn nộp và ngày thuyết trình (✅ nộp 22/12, thuyết trình 24/12) — Ai: Trí Đào (gom thông tin) — Hạn: 13/12
 - [x] **A3** Ai dựng file Power BI — Ai: ✅ Trí Đào
 - [x] **A4** Giữ hay bỏ tin Kinera 77,2 triệu (✅ 15/12: **BỎ** – loại ở notebook 01 mục B.5, chạy lại notebook 01–06, cập nhật mọi số) — Ai: cả nhóm (họp) — Hạn: 14/12
@@ -85,10 +85,10 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`
 - [x] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
-- [ ] **M** Rà nội dung từng sheet, viết sheet 00 mục lục (Huy đã rà sheet 00–07, 12; còn sheet 08–11 của Trí Phan) — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
+- [x] **M** Rà nội dung từng sheet, viết sheet 00 mục lục (✅ 15/12: Huy rà đủ 13 sheet, gồm cả sheet 08–11 thay Trí Phan – Trí Đào xác nhận) — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
 
 ## F–H. Sản phẩm nộp
-- [ ] **F1** Đổ nội dung vào đúng file template của thầy (giữ style) — Ai: Claude, Trí Đào kiểm tra — Hạn: 18/12 — Bằng chứng: `bao_cao/*_Bao_cao.docx`
+- [ ] **F1** Đổ nội dung vào đúng file template của thầy (giữ style) (16/12: đã có **bản gọn** `bao_cao/noi_dung_gon/` – thân bài gần đủ 10 trang theo Word (kết thúc trang 10, cách mép trên 24,4 cm), 12 hình, 2 bảng + phụ lục bảng ANOVA; gộp và đổ thử bằng `python tools/gop_bao_cao.py --gon` + pandoc + `tools/dinh_dang_docx.ps1`; còn: Huy, Trí Phan đọc lại bản gọn (17/12), ghép trang bìa của template, ra bản chính thức 18/12) — Ai: Claude, Trí Đào kiểm tra — Hạn: 18/12 — Bằng chứng: `bao_cao/*_Bao_cao.docx`
 - [ ] **F2** Kiểm tra 5–10 trang, không có code trong thân bài, tài liệu tham khảo đúng style — Ai: cả nhóm — Hạn: 19/12
 - [ ] **F3** Xuất PDF — Ai: Trí Đào — Hạn: 21/12 — Bằng chứng: `bao_cao/*_Bao_cao.pdf`
 - [ ] **G** Slide (khoảng 15 slide, 10 phút) — Ai: mỗi người làm slide phần mình; Huy Lê gộp và thống nhất giao diện — Hạn: 20/12 — Bằng chứng: `bao_cao/*_Slide.pptx`

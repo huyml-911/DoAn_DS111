@@ -8,13 +8,13 @@ Mỗi người điền dòng của mình (ngành theo template: KHDL / CNTT / HT
 
 | STT | Họ tên | MSSV | Ngành |
 |---|---|---|---|
-| 1 | Đào Xuân Minh Trí | 24521826 | … |
-| 2 | Phan Minh Trí | 24521843 | … |
-| 3 | Lê Minh Huy | 24520667 | … |
+| 1 | Đào Xuân Minh Trí | 24521826 | KHMT |
+| 2 | Phan Minh Trí | 24521843 | KHMT |
+| 3 | Lê Minh Huy | 24520667 | KHMT |
 
-(✅ 15/12: họ tên, MSSV do Trí Đào cung cấp. **Còn thiếu: số nhóm và ngành.**)
+(✅ 15/12: Trí Đào cung cấp đủ: **Nhóm 30**, lớp **DS111.R11**, ngành **KHMT** (Khoa học máy tính).)
 
-- Số nhóm (theo danh sách của thầy): **Nhóm …**
+- Số nhóm (theo danh sách của thầy): **Nhóm 30** – lớp DS111.R11
 - Tên file nộp sẽ là `Nhom<số>_Bao_cao.docx`, `Nhom<số>_Bao_cao.pdf`, `Nhom<số>_Slide.pptx` (template: tên sản phẩm bắt đầu bằng tên nhóm).
 
 ## 2. Tin Kinera 77,2 triệu: giữ hay bỏ? (A4) – 5 phút

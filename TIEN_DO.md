@@ -5,6 +5,24 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 16/12/2026 (sau) – Nâng bản gọn lên sát 10 trang (Trí Đào + Claude)
+- Trí Đào muốn dùng tối đa 10 trang. Xem repo tham khảo: không có commit mới từ 12/12, vẫn chỉ có bản nháp Markdown theo chương, chưa có Word – không có mẫu để so; bám template của thầy.
+- Bổ sung vào bản gọn: bảng đủ 16 cột đưa lại vào mục 2 (template cho phép 1–2 trang mô tả cột; bỏ Bảng PL1, bảng ANOVA thành Bảng PL1), thêm bước lấy lại danh sách đợt 2 và ghi chú khuyết; mục 4 thêm hình 02 (tập trung doanh số), hình 03 (giá – lượt bán) và đoạn độ vững + hạn chế; mục 5 thêm hình 09 (tương tác ANOVA hai yếu tố), kiểm tra độ nhạy + Nested CV, hình 11 (giá thật – dự đoán, kéo giá về giữa, mốc 93,5%), hình 12 (CV ngẫu nhiên vs theo shop), khuyến nghị dạng 5 gạch đầu dòng.
+- Word đếm: **thân bài kết thúc trang 10, cách mép trên 24,4 cm** (3.4xx chữ, 12 hình, 2 bảng); TLTK bắt đầu trang 10, tổng 11 trang. Đã thử thêm hình 11 cỡ 13 cm thì tràn sang trang 11, nên dùng 10,5 cm. Rà số tự động 7 file: mọi số đều có trong output.
+- Lưu ý: thân bài đã sát giới hạn; nếu ai thêm chữ thì bỏ hình 11 (giá thật – dự đoán) để lấy chỗ.
+
+## 16/12/2026 – Rút gọn báo cáo xuống 7 trang (Trí Đào + Claude)
+- Trí Đào chọn: Claude rút gọn toàn bộ. Bản gọn ở `bao_cao/noi_dung_gon/` (7 file: mục 1–6 + `phu_luc_bang.md`); bản dài `bao_cao/noi_dung/` giữ nguyên để ôn vấn đáp.
+- Thân bài 7.156 → 2.701 chữ; 13 → 7 hình (giữ quy trình, thương hiệu, điểm sao, heatmap 3 hệ số, 10 ANOVA, hệ số OLS, dashboard; bỏ hình 01, 02, 03, 09, 11, 12, số liệu các hình bỏ vẫn giữ trong lời); bảng 16 cột và bảng 10 ANOVA chuyển xuống phụ lục (Bảng PL1, PL2), thân bài giữ bảng 8 cột chính và bảng so sánh 4 mô hình.
+- Word đếm (bản đổ thử `bao_cao/nhap/bao_cao_gon_nhap.docx`): **thân bài trang 1–7** (Kết luận ở trang 7), TLTK và phụ lục trang 8–10. Rà số tự động 7 file: mọi số đều có trong output.
+- Công cụ: `tools/gop_bao_cao.py --gon` (độ rộng cột bảng theo nội dung, giữ độ rộng hình đặt trong nguồn), `tools/style_template.lua` (bỏ số [n] gõ tay ở TLTK vì style TLTK tự đánh số; chữ trong bảng dùng style riêng), `tools/dinh_dang_docx.ps1` (Word: chữ bảng cỡ 11 giãn đơn, bảng rộng hết khổ có kẻ, ảnh căn giữa).
+- Còn lại cho F1: Huy, Trí Phan đọc bản gọn (17/12); ghép trang bìa của template (Nhóm 30, DS111.R11, 3 thành viên KHMT); ra `bao_cao/Nhom30_Bao_cao.docx` ngày 18/12.
+
+## 15/12/2026 (khuya) – Chốt thông tin nhóm, gộp thử báo cáo (Trí Đào + Claude)
+- A1 xong: **Nhóm 30**, lớp **DS111.R11**, ngành **KHMT**; điền vào `docs/hop_nhom_14_12.md`, README, phụ lục mục 6. M xong: Huy rà đủ 13 sheet workbook (Trí Đào xác nhận).
+- `tools/gop_bao_cao.py` (mới): gộp 8 file `bao_cao/noi_dung/` theo thứ tự template → `bao_cao/nhap/bao_cao_gop.md` (bỏ ghi chú biên tập, bỏ số heading để Word tự đánh, đánh số lại 13 hình và 3 bảng liên tục). `tools/style_template.lua` (mới): lọc pandoc gán style BT, - G1, + G2, TLTK của template. Đổ thử bằng pandoc với `--reference-doc` là template → `bao_cao/nhap/bao_cao_gop_nhap.docx` (không cần cài python-docx).
+- Word đếm trang: **thân bài khoảng 24 trang** (Giới thiệu + Mô tả dữ liệu trang 1–5, Phương pháp 6, Thăm dò 7–10, Kết quả 11–23, Kết luận 24), trong khi template chỉ cho **5–10 trang**. Thân bài 7.156 chữ, 13 hình rộng 15 cm, 3 bảng. Cần rút gọn khoảng 60% trước khi làm bản Word chính thức (F1).
+
 ## 15/12/2026 (20:15 trở đi) – Trí Phan đẩy mục 3, mục 6 lên main (Trí Phan + Claude)
 - Commit `ca154d3` (Trí Phan, tải lên qua web): thay file `docs/tri_phan_zip_15_12/Trich_xuat_ANOVA_MoHinh_KhuyenNghi.md`, thêm Phương pháp, Kết luận, tài liệu tham khảo, phụ lục phân công. Toàn bộ số vẫn theo dữ liệu cũ 1499 dòng (19 biến, R² 0,551 / 0,523, sai số 37,5%; 6 tiêu chí: Đầy đủ 84,4%, Chính xác 94,2%); phần 5.1–5.3 giữ số cũ (bản đã sửa ở `muc5_ket_qua.md` vẫn là bản dùng).
 - Claude tạo `bao_cao/noi_dung/muc3_phuong_phap.md` và `muc6_ket_luan.md`: thay số theo 1498 dòng (6 tiêu chí: Đầy đủ 82,6 → 85,6%, Chính xác 93,8 → 95,8%, Kịp thời 60,7%; ABT 1498 × 42; M2c 21 biến; `tap` 1198/300, KS p = 0,82; `tap_shop` 1191/307, KS p = 0,65; shop lớn 18,6%; ρ giá gốc 0,944), kiểm từng ý với code (`src/mo_hinh_gia.py`: 4 lớp + `MoHinhGia` trừu tượng + `KiemChungHopDen`; nhật ký 17 dòng; nạp lại lệch 0 đồng). Mục 6: sửa câu "OLS cân bằng tốt nhất" theo kết quả mới; phụ lục phân công thay các ô "[Thành viên 1–3]" (ghi sai việc) bằng phân công thật; thêm tham khảo pandas và slide môn học.
