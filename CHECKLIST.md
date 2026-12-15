@@ -80,7 +80,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [x] **K2** Dựng trang 2 "Yếu tố đi cùng giá và lượt bán" — Ai: Trí Đào — Hạn: 15/12
 - [x] **K3** Dựng trang 3 "Giá này có hợp lý không?" — Ai: Trí Đào — Hạn: 16/12 — Bằng chứng: `dashboard/*.pbix`
 - [x] **K4** Ghi kết quả đối chiếu số Power BI so với Python (✅ chạy lại 15/12 trên 1498 dòng: 72/72) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
-- [ ] **K5** Chụp ảnh 3 trang cho báo cáo và slide (**làm lại** sau khi loại Kinera 15/12: mở .pbip → Refresh → Save as .pbix) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
+- [x] **K5** Chụp ảnh 3 trang cho báo cáo và slide (✅ chụp lại 15/12 trên 1498 dòng; .pbix lưu lại 15/12) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
 
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`
