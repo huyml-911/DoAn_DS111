@@ -1,9 +1,9 @@
 ﻿cot,mo_ta,kieu,pct_co,so_gia_tri_khac
-item_id,Mã sản phẩm Lazada,object,100.0,1499
-name,Tên sản phẩm,object,100.0,1484
-brand,Thương hiệu đã sửa lỗi nhập liệu (xem B.10.2); trống → No Brand,object,100.0,206
-seller_name,Tên shop,object,100.0,334
-url,Đường dẫn sản phẩm,object,100.0,1499
+item_id,Mã sản phẩm Lazada,object,100.0,1498
+name,Tên sản phẩm,object,100.0,1483
+brand,Thương hiệu đã sửa lỗi nhập liệu (xem B.10.2); trống → No Brand,object,100.0,205
+seller_name,Tên shop,object,100.0,333
+url,Đường dẫn sản phẩm,object,100.0,1498
 dot_thu_thap,"1 = listing 13/11/2026 (444 SP), 2 = listing 19/11/2026",int64,100.0,2
 search_query,Từ khóa tìm kiếm tìm ra sản phẩm,object,100.0,5
 search_page,Trang kết quả tìm kiếm (không dùng làm biến giải thích lượt bán vì Lazada xếp theo độ phổ biến → rò rỉ),Int64,100.0,12
@@ -23,9 +23,9 @@ lazmall_inferred,1 nếu is_lazmall được suy ra,int64,100.0,2
 is_authentic_guarantee,"1 nếu có huy hiệu cam kết chính hãng (trùng is_lazmall, không dùng chung trong một mô hình)",Int64,100.0,2
 waterproof_group,Không khai báo / Có (không rõ cấp) / Có mã IP,object,100.0,3
 has_warranty,"1 có bảo hành, 0 ""Không bảo hành"", trống nếu không có thông tin",Int64,99.5,2
-price,Giá bán (VND),int64,100.0,839
-log_price,log10(giá),float64,100.0,839
-original_price,"Giá gốc (VND), không có thì = giá bán",float64,100.0,781
+price,Giá bán (VND),int64,100.0,838
+log_price,log10(giá),float64,100.0,838
+original_price,"Giá gốc (VND), không có thì = giá bán",float64,100.0,780
 discount_pct,% giảm (0 nếu không giảm),float64,100.0,88
 has_discount,1 nếu có giá gốc/giảm giá,int64,100.0,2
 price_outlier,"1 nếu log10(giá) ngoài ngưỡng IQR (B.5), vẫn giữ dòng",int64,100.0,2
@@ -43,10 +43,10 @@ positive_seller_rating,% đánh giá tích cực của shop,float64,98.6,21
 ship_on_time_rate,% giao trong 48h,float64,86.9,34
 store_sold_num,Tổng đã bán của shop,float64,84.7,263
 log_store_sold,log10(tổng đã bán của shop),float64,84.7,263
-shop_age_years,Số năm shop hoạt động,float64,46.6,13
+shop_age_years,Số năm shop hoạt động,float64,46.7,13
 has_shop_age,1 nếu có hiển thị tuổi shop,int64,100.0,2
-repurchase_rate,% khách mua lại của shop,float64,68.7,49
-response_minutes,Thời gian phản hồi chat TB (phút),float64,44.8,24
+repurchase_rate,% khách mua lại của shop,float64,68.8,49
+response_minutes,Thời gian phản hồi chat TB (phút),float64,44.9,24
 shipping_fee,Phí giao tiêu chuẩn (VND) tại thời điểm thu thập,float64,92.8,40
 bluetooth_version_num,Phiên bản Bluetooth [3;6],float64,75.6,10
 battery_hours_clean,Giờ pin hợp lệ [2;100],float64,29.2,53

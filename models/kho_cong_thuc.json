@@ -4,7 +4,7 @@
     "phien_ban": 1,
     "mo_ta": "Mốc: chỉ hệ số chặn",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [],
@@ -16,7 +16,7 @@
     "phien_ban": 1,
     "mo_ta": "Cơ sở: nhóm thương hiệu",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -37,7 +37,7 @@
     "phien_ban": 1,
     "mo_ta": "Đầy đủ: 28 đặc trưng của notebook 04",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -274,7 +274,7 @@
     "phien_ban": 1,
     "mo_ta": "M2 + tương tác thương hiệu × LazMall",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -514,9 +514,9 @@
   {
     "ten": "M2b_gon",
     "phien_ban": 1,
-    "mo_ta": "M2 bỏ 9 biến có p ≥ 0,05 (F-test HC3 trên train)",
+    "mo_ta": "M2 bỏ 7 biến có p ≥ 0,05 (F-test HC3 trên train)",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -551,6 +551,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "trung_vi",
         "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "rating_score",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Điểm sao (trống khi chưa có đánh giá)"
       },
       {
         "ten": "log_sold",
@@ -623,6 +631,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "bo_dong",
         "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có điểm sao (cờ khuyết của rating_score)"
       },
       {
         "ten": "has_sold",
@@ -674,14 +690,14 @@
       }
     ],
     "tuong_tac": [],
-    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + rating_score + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_rating + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
   },
   {
     "ten": "M3b_tuong_tac_gon",
     "phien_ban": 1,
     "mo_ta": "M2b + LazMall + tương tác thương hiệu × LazMall",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -716,6 +732,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "trung_vi",
         "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "rating_score",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Điểm sao (trống khi chưa có đánh giá)"
       },
       {
         "ten": "log_sold",
@@ -788,6 +812,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "bo_dong",
         "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có điểm sao (cờ khuyết của rating_score)"
       },
       {
         "ten": "has_sold",
@@ -852,14 +884,14 @@
         "is_lazmall"
       ]
     ],
-    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + is_lazmall + C(brand_group, Treatment('Không thương hiệu')):is_lazmall"
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + rating_score + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_rating + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + is_lazmall + C(brand_group, Treatment('Không thương hiệu')):is_lazmall"
   },
   {
     "ten": "M2b_da_thuc",
     "phien_ban": 1,
     "mo_ta": "M2b + bình phương căn giữa (% shop tích cực, % giảm)",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -894,6 +926,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "trung_vi",
         "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "rating_score",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Điểm sao (trống khi chưa có đánh giá)"
       },
       {
         "ten": "log_sold",
@@ -966,6 +1006,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "bo_dong",
         "mo_ta": "1 nếu có % giao đúng hạn"
+      },
+      {
+        "ten": "has_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có điểm sao (cờ khuyết của rating_score)"
       },
       {
         "ten": "has_sold",
@@ -1033,14 +1081,14 @@
       }
     ],
     "tuong_tac": [],
-    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + positive_seller_rating_bp + discount_pct_bp"
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + rating_score + log_sold + n_variants_capped + phi_ship_100k + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_rating + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành')) + positive_seller_rating_bp + discount_pct_bp"
   },
   {
     "ten": "M2c_gon_chan_ship",
     "phien_ban": 1,
     "mo_ta": "M2b với phí vận chuyển chặn trên ở 100 nghìn",
     "nguoi_tao": "nhóm DS111",
-    "ngay_tao": "2026-12-13",
+    "ngay_tao": "2026-12-15",
     "bien_muc_tieu": "price",
     "bien_doi_muc_tieu": "log10",
     "danh_sach_bien": [
@@ -1075,6 +1123,14 @@
         "muc_tham_chieu": null,
         "xu_ly_thieu": "trung_vi",
         "mo_ta": "% giảm hiển thị"
+      },
+      {
+        "ten": "rating_score",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "trung_vi",
+        "mo_ta": "Điểm sao (trống khi chưa có đánh giá)"
       },
       {
         "ten": "log_sold",
@@ -1149,6 +1205,14 @@
         "mo_ta": "1 nếu có % giao đúng hạn"
       },
       {
+        "ten": "has_rating",
+        "loai": "so",
+        "bien_doi": "none",
+        "muc_tham_chieu": null,
+        "xu_ly_thieu": "bo_dong",
+        "mo_ta": "1 nếu có điểm sao (cờ khuyết của rating_score)"
+      },
+      {
         "ten": "has_sold",
         "loai": "so",
         "bien_doi": "none",
@@ -1198,6 +1262,6 @@
       }
     ],
     "tuong_tac": [],
-    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + log_sold + n_variants_capped + phi_ship_chan + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
+    "cong_thuc": "np.log10(price) ~ positive_seller_rating + ship_on_time_rate + bluetooth_version_num + discount_pct + rating_score + log_sold + n_variants_capped + phi_ship_chan + kw_anc + kw_man_hinh_led + name_mentions_big_brand + has_battery + has_bluetooth + has_ship_rate + has_rating + has_sold + C(brand_group, Treatment('Không thương hiệu')) + C(product_group, Treatment('Không dây (TWS)')) + C(location_group, Treatment('Nước ngoài')) + C(waterproof_group, Treatment('Không khai báo')) + C(warranty_group, Treatment('Không bảo hành'))"
   }
 ]

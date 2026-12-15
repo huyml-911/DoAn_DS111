@@ -40,7 +40,7 @@ SHEET = [
      [('data/data_model/tu_dien_dac_trung.csv', None)], 'Trí Phan', 'Mô hình'),
     ('09_Thi_nghiem', 'Nhật ký thí nghiệm mô hình: mỗi lần huấn luyện / đánh giá ghi một dòng (notebook 05)',
      [('models/bang_thi_nghiem.csv', None)], 'Trí Phan', 'Mô hình'),
-    ('10_He_so_OLS', 'Hệ số mô hình OLS M2c (huấn luyện lại trên toàn bộ 1499 dòng), sai số chuẩn HC3, % thay đổi giá',
+    ('10_He_so_OLS', 'Hệ số mô hình OLS M2c (huấn luyện lại trên toàn bộ tập sạch), sai số chuẩn HC3, % thay đổi giá',
      [('dashboard/du_lieu/Ref_HeSo_OLS.csv', None)], 'Trí Phan', 'Mô hình'),
     ('11_So_sanh_mo_hinh', 'Hồi quy tuyến tính / cây quyết định / Gradient Boosting: CV trên train và test (notebook 06)',
      [('dashboard/du_lieu/Ref_SoSanhMoHinh.csv', None)], 'Trí Phan', 'Mô hình'),
@@ -133,9 +133,10 @@ def main():
     m = muc_luc
     m['A1'] = 'Workbook đồ án DS111 – Tai nghe Bluetooth trên Lazada (dữ liệu tự thu thập)'
     m['A1'].font = Font(bold=True, size=14)
+    _raw = doc('data/raw/lazada_tai_nghe_1500.csv'); _sach = doc('data/clean/lazada_tai_nghe_clean.csv')
     thong_tin = [
         ('Nhóm', 'Trí Đào, Trí Phan, Huy Lê'),
-        ('Dữ liệu', 'Tự cào từ lazada.vn, 2 đợt (13/11 và 19/11/2026): thô 1550 dòng × 80 cột → tập sạch 1499 dòng × 66 cột'),
+        ('Dữ liệu', f'Tự cào từ lazada.vn, 2 đợt (13/11 và 19/11/2026): thô {len(_raw)} dòng × {_raw.shape[1]} cột → tập sạch {len(_sach)} dòng × {_sach.shape[1]} cột'),
         ('Mã nguồn', 'https://github.com/huyml-911/DoAn_DS111 (notebook 01–06, src/, tools/)'),
         ('Cách tạo', f'python tools/tao_workbook.py – ngày tạo {date.today():%d/%m/%Y}. Mọi số do Python ghi từ bảng notebook đã tính, không có công thức Excel'),
         ('Cách đọc', 'Mỗi sheet một bước của quy trình: hiểu dữ liệu → làm sạch → kiểm định → mô hình. Cột "Nguồn" cho biết số lấy từ đâu để kiểm lại'),

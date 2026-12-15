@@ -105,10 +105,10 @@ def sua_visual(v):
         v['visual']['query'] = {'queryState': {'Values': {'projections': [f('buoc'), f('mo_ta'), f('so_dong')]}},
                                 'sortDefinition': {'sort': [{'field': f('buoc')['field'], 'direction': 'Ascending'}]}}
         v['visual'].pop('objects', None); v.pop('filterConfig', None)
-        dat_tieu_de(v, 'Nhật ký làm sạch 1550 → 1499 dòng: 43 bước, số dòng (hoặc ô) ảnh hưởng ở từng bước (bảng tĩnh)')
+        dat_tieu_de(v, 'Nhật ký làm sạch 1550 → 1498 dòng: 44 bước, số dòng (hoặc ô) ảnh hưởng ở từng bước (bảng tĩnh)')
         doi.append('phễu → bảng')
     if td.startswith('Giảm giá sâu chưa chắc'):
-        dat_tieu_de(v, 'Lượt bán trung vị theo mức giảm – nhóm 1–30% bằng 0 do một shop giảm đồng loạt 23% (bỏ shop đó, η² từ 0,138 còn 0,051)')
+        dat_tieu_de(v, 'Lượt bán trung vị theo mức giảm – nhóm 1–30% bằng 0 do một shop giảm đồng loạt 23% (bỏ shop đó, η² từ 0,137 còn 0,051)')
         bat_nhan(v); doi.append('tiêu đề + nhãn')
     if td.startswith('Ít đánh giá thì điểm 5,0'):
         bat_nhan(v); doi.append('nhãn')

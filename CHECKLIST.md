@@ -54,9 +54,9 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
 - [x] **A2** Hạn nộp và ngày thuyết trình (✅ nộp 22/12, thuyết trình 24/12) — Ai: Trí Đào (gom thông tin) — Hạn: 13/12
 - [x] **A3** Ai dựng file Power BI — Ai: ✅ Trí Đào
-- [ ] **A4** Giữ hay bỏ tin Kinera 77,2 triệu — Ai: cả nhóm (họp) — Hạn: 14/12
-- [ ] **A5** Câu cam kết dùng AI (ghi ở mục Giới thiệu và slide 3) — Ai: cả nhóm (họp) — Hạn: 14/12
-- [ ] **A6** Có ghi đã tham khảo cách tổ chức repo của nhóm khác không — Ai: cả nhóm (họp) — Hạn: 14/12
+- [x] **A4** Giữ hay bỏ tin Kinera 77,2 triệu (✅ 15/12: **BỎ** – loại ở notebook 01 mục B.5, chạy lại notebook 01–06, cập nhật mọi số) — Ai: cả nhóm (họp) — Hạn: 14/12
+- [x] **A5** Câu cam kết dùng AI (ghi ở mục Giới thiệu và slide 3) (✅ 15/12: **GIỮ** câu cam kết ghi cụ thể – bản Huy viết trong mục 1, bỏ câu tham khảo [2] theo A6) — Ai: cả nhóm (họp) — Hạn: 14/12
+- [x] **A6** Có ghi đã tham khảo cách tổ chức repo của nhóm khác không (✅ 15/12: **KHÔNG ghi** – bỏ câu tham khảo và mục [2] trong mục 1, tài liệu tham khảo) — Ai: cả nhóm (họp) — Hạn: 14/12
 - [x] **A0** Tài liệu họp 14/12: bảng điền thông tin, đề xuất cho A4 và A6, 2 bản nháp câu cam kết AI — Ai: Claude, Trí Đào chủ trì — Hạn: 14/12 — Bằng chứng: `docs/hop_nhom_14_12.md`
 
 ## B–E. Nội dung báo cáo (bản nháp Markdown, chưa đổ vào template)
@@ -79,8 +79,8 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [x] **K1** Dựng trang 1 "Thị trường" — Ai: Trí Đào — Hạn: 14/12
 - [x] **K2** Dựng trang 2 "Yếu tố đi cùng giá và lượt bán" — Ai: Trí Đào — Hạn: 15/12
 - [x] **K3** Dựng trang 3 "Giá này có hợp lý không?" — Ai: Trí Đào — Hạn: 16/12 — Bằng chứng: `dashboard/*.pbix`
-- [x] **K4** Ghi kết quả đối chiếu số Power BI so với Python — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
-- [x] **K5** Chụp ảnh 3 trang cho báo cáo và slide — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
+- [ ] **K4** Ghi kết quả đối chiếu số Power BI so với Python (**làm lại** sau khi loại Kinera 15/12: mở .pbip → Refresh → Save as .pbix) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `dashboard/ket_qua_doi_chieu.csv`
+- [ ] **K5** Chụp ảnh 3 trang cho báo cáo và slide (**làm lại** sau khi loại Kinera 15/12: mở .pbip → Refresh → Save as .pbix) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/hinh/dashboard_trang*.png`
 
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`

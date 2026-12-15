@@ -122,7 +122,7 @@ BO_LOC_CHUNG = [('c', 'Dim_Dot', 'ten_dot'), ('c', 'Dim_ThuongHieu', 'brand_grou
 
 
 def trang_1():
-    vs = [chu((20, 10, 1880, 60), ['Thị trường tai nghe Bluetooth trên Lazada – 1499 sản phẩm, 2 đợt (13/11 và 19/11/2026)'], 20, True)]
+    vs = [chu((20, 10, 1880, 60), ['Thị trường tai nghe Bluetooth trên Lazada – 1498 sản phẩm, 2 đợt (13/11 và 19/11/2026)'], 20, True)]
     vs += bo_loc(BO_LOC_CHUNG)
     vs += the(['Số sản phẩm', 'Số shop', 'Giá trung vị', 'Lượt bán trung vị', '% LazMall'])
     vs.append(visual('clusteredColumnChart', (300, 250, 780, 400),
@@ -137,7 +137,7 @@ def trang_1():
                      'Doanh số tập trung vào vài shop (% lượt bán trong bộ lọc)', (('m', M, 'Tổng lượt bán'), 'Descending'), z=3))
     vs.append(visual('clusteredBarChart', (1100, 670, 800, 390),
                      {'Category': [('c', 'Ref_PheuLamSach', 'buoc')], 'Y': [('s', 'Ref_PheuLamSach', 'so_dong')]},
-                     'Làm sạch 1550 → 1499 dòng: số dòng ảnh hưởng ở từng bước (bảng tĩnh, không đổi theo bộ lọc)', z=4))
+                     'Làm sạch 1550 → 1498 dòng: số dòng ảnh hưởng ở từng bước (bảng tĩnh, không đổi theo bộ lọc)', z=4))
     return 'Thị trường', vs
 
 

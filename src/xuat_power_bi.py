@@ -91,7 +91,7 @@ def tao_ref():
         k = re.match(r"C\((\w+), Treatment\(.*?\)\)\[T\.(.*)\]$", t.strip())
         return f'{k.group(1)} = {k.group(2)}' if k else t.strip()
     hs.insert(1, 'bien_ngan', hs.bien.map(ten_ngan))
-    hs['ghi_chu'] = 'M2c huấn luyện lại trên toàn bộ 1499 dòng (notebook 05 mục 7), sai số chuẩn HC3'
+    hs['ghi_chu'] = f'M2c huấn luyện lại trên toàn bộ {len(doc("data/clean/lazada_tai_nghe_clean.csv"))} dòng (notebook 05 mục 7), sai số chuẩn HC3'
     ref['Ref_HeSo_OLS'] = hs
     ss = ref['Ref_SoSanhMoHinh']
     doi = {'Unnamed: 0': 'mo_hinh', 'CV ngẫu nhiên': 'cv_ngau_nhien', 'CV theo shop': 'cv_theo_shop',

@@ -15,42 +15,42 @@ Bốn loại phân tích theo Bài 01: **mô tả** (EDA, notebook 02), **chẩn
 | | File | Kích thước |
 |---|---|---|
 | Dữ liệu thô (tự cào, 2 đợt 13/11 và 19/11/2026, 5 từ khóa) | `data/raw/lazada_tai_nghe_1500.csv` | 1550 dòng × 80 cột, 1513 dòng có trang chi tiết |
-| Tập sạch (notebook 01) | `data/clean/lazada_tai_nghe_clean.csv` | 1499 dòng × 66 cột; 1383 dòng có lượt bán |
+| Tập sạch (notebook 01) | `data/clean/lazada_tai_nghe_clean.csv` | 1498 dòng × 66 cột; 1382 dòng có lượt bán (nhóm đã loại tin Kinera 77,2 triệu ngày 15/12) |
 | Bảng đặc trưng cho mô hình (notebook 04 hoặc `src/tao_abt.py`) | `data/data_model/lazada_tai_nghe_abt.csv` | chia train/test 80/20, thêm cột chia theo shop `tap_shop` |
-| Kết quả dự đoán giá (bàn giao cho dashboard) | `data/clean/ket_qua_du_doan.csv` | 1499 dòng |
+| Kết quả dự đoán giá (bàn giao cho dashboard) | `data/clean/ket_qua_du_doan.csv` | 1498 dòng |
 
 Cách cào, từng đợt, từng từ khóa: `scraper/README.md`. Từ điển dữ liệu: `data/raw/data_dictionary_lazada.csv`.
 
 ## 3. Câu hỏi và câu trả lời
 
-Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy từ output notebook đã chạy (n = 1499; câu hỏi về lượt bán dùng 1383 dòng có lượt bán). Đây là **liên hệ thống kê, không phải nhân quả**.
+Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy từ output notebook đã chạy (n = 1498; câu hỏi về lượt bán dùng 1382 dòng có lượt bán). Đây là **liên hệ thống kê, không phải nhân quả**.
 
 | # | Câu hỏi | Chỉ số dùng để trả lời | Notebook / mục | Câu trả lời ngắn |
 |---|---|---|---|---|
-| Q1 | Giá có quyết định lượt bán không? | Spearman ρ, Pearson, Kendall; lượt bán trung vị theo tứ phân vị giá; tách theo đợt | 02 mục 3.1; 03 A.3, D | **Không.** ρ = −0,169 trên toàn bộ nhưng ≈ 0 trong từng đợt. Lượt bán trung vị theo 4 nhóm giá: 64,5 / 9 / 14 / 18, chỉ nhóm rẻ nhất (≤ 124 nghìn) bán tốt hơn rõ. |
-| Q2 | Nhóm thương hiệu, LazMall, nơi gửi khác nhau thế nào? | Giá, lượt bán trung vị; ANOVA một yếu tố (η²) + Tukey; ANOVA hai yếu tố | 02 mục 3.2, 4.2; 03 B, C.2 | Thương hiệu khác biệt lớn về giá (**η² = 0,342**; giá trung vị thương hiệu lớn 478 nghìn, hàng không thương hiệu 147 nghìn) nhưng rất nhỏ về lượt bán (η² = 0,011). LazMall không có nghĩa là đắt hơn (tương tác thương hiệu × LazMall p < 0,0001). Nơi gửi liên quan tới lượt bán (η² = 0,077), hàng nước ngoài bán thấp nhất. |
+| Q1 | Giá có quyết định lượt bán không? | Spearman ρ, Pearson, Kendall; lượt bán trung vị theo tứ phân vị giá; tách theo đợt | 02 mục 3.1; 03 A.3, D | **Không.** ρ = −0,168 trên toàn bộ nhưng ≈ 0 trong từng đợt. Lượt bán trung vị theo 4 nhóm giá: 64,5 / 9 / 13,5 / 18, chỉ nhóm rẻ nhất (≤ 124 nghìn) bán tốt hơn rõ. |
+| Q2 | Nhóm thương hiệu, LazMall, nơi gửi khác nhau thế nào? | Giá, lượt bán trung vị; ANOVA một yếu tố (η²) + Tukey; ANOVA hai yếu tố | 02 mục 3.2, 4.2; 03 B, C.2 | Thương hiệu khác biệt lớn về giá (**η² = 0,344**; giá trung vị thương hiệu lớn 476 nghìn, hàng không thương hiệu 147 nghìn) nhưng rất nhỏ về lượt bán (η² = 0,011). LazMall không có nghĩa là đắt hơn (tương tác thương hiệu × LazMall p < 0,0001). Nơi gửi liên quan tới lượt bán (η² = 0,077), hàng nước ngoài bán thấp nhất. |
 | Q3 | Điểm sao có đáng tin không? | Tỉ lệ đạt 5,0 sao theo số đánh giá; so Pearson với Spearman/Kendall | 02 mục 3.3; 03 A.4 | **Ít đáng tin khi ít đánh giá:** 76% đạt 5,0 sao khi có 1–9 đánh giá, so với 10% khi có từ 200 đánh giá (n = 986). Nên xem số đánh giá trước. |
-| Q4 | Giảm giá sâu có giúp bán chạy hơn không? | Phân bố % giảm; Spearman; ANOVA + Tukey | 02 mục 3.4; 03 B | **Chưa có bằng chứng.** % giảm dồn ở 50% và 23%; ρ(% giảm, giá) = −0,45, tức giảm sâu là cách trình bày của hàng rẻ. η² = 0,138 nhưng chủ yếu do một shop giảm đồng loạt 23%; bỏ shop đó còn 0,051. |
-| Q5 | Niêm yết đầy đủ thông tin có liên quan tới lượt bán không? | Lượt bán trung vị theo số thông số khai (0–5); ANOVA + ANOVA hai yếu tố | 02 mục 4.1; 03 C.1 | **Có nhưng nhỏ:** khai đủ 5/5 bán trung vị 123,5 so với 15,5 khi khai 0 (hàng không thương hiệu); η² = 0,053, rõ nhất ở hàng trong nước. Chỉ vững ở đợt 1. |
-| Q6 | Doanh số tập trung hay phân tán? | Tỉ lệ lượt bán của top sản phẩm, top shop; hệ số Gini | 02 mục 2.3 | **Rất tập trung:** top 10% sản phẩm chiếm 87,2% lượt bán; 5/309 shop chiếm 61,1%; Gini khoảng 0,91. |
-| Q7 | Tính năng quảng cáo trong tên gắn với mức giá nào? | Giá và lượt bán trung vị có / không có từ khóa | 02 mục 3.5 | ANC đắt khoảng 1,6 lần (350 so với 219 nghìn), AI dịch khoảng 1,9 lần (395 so với 207 nghìn), nhưng không bán hơn. Màn hình/LED là dấu hiệu hàng rẻ (159 so với 237 nghìn). |
+| Q4 | Giảm giá sâu có giúp bán chạy hơn không? | Phân bố % giảm; Spearman; ANOVA + Tukey | 02 mục 3.4; 03 B | **Chưa có bằng chứng.** % giảm dồn ở 50% và 23%; ρ(% giảm, giá) = −0,45, tức giảm sâu là cách trình bày của hàng rẻ. η² = 0,137 nhưng chủ yếu do một shop giảm đồng loạt 23%; bỏ shop đó còn 0,051. |
+| Q5 | Niêm yết đầy đủ thông tin có liên quan tới lượt bán không? | Lượt bán trung vị theo số thông số khai (0–5); ANOVA + ANOVA hai yếu tố | 02 mục 4.1; 03 C.1 | **Có nhưng nhỏ:** khai đủ 5/5 bán trung vị 123,5 so với 17 khi khai 0 (hàng không thương hiệu); η² = 0,053, rõ nhất ở hàng trong nước. Chỉ vững ở đợt 1. |
+| Q6 | Doanh số tập trung hay phân tán? | Tỉ lệ lượt bán của top sản phẩm, top shop; hệ số Gini | 02 mục 2.3 | **Rất tập trung:** top 10% sản phẩm chiếm 87,2% lượt bán; 5/308 shop chiếm 61,1%; Gini khoảng 0,91. |
+| Q7 | Tính năng quảng cáo trong tên gắn với mức giá nào? | Giá và lượt bán trung vị có / không có từ khóa | 02 mục 3.5 | ANC đắt khoảng 1,6 lần (350 so với 219 nghìn), AI dịch khoảng 1,9 lần (395 so với 207 nghìn), nhưng không bán hơn. Màn hình/LED là dấu hiệu hàng rẻ (159 so với 236 nghìn). |
 | Q8 | Hàng không thương hiệu "mượn tên" hãng lớn bán giá nào, có chạy không? | Như Q7 | 02 mục 3.5 | 54 sản phẩm, giá trung vị khoảng 365 nghìn (đắt hơn hàng thường) nhưng bán kém: trung vị 9,5 so với 27. n nhỏ, chỉ là gợi ý. |
-| Q9 | Dự đoán giá được tới đâu, yếu tố nào quyết định giá? | R² trên log10 giá (CV trên train, test, test shop mới); sai số trung vị theo % giá; hệ số OLS | 05 mục 3–6; 06 mục 5–7 | OLS M2c (19 biến) đạt **R² test 0,551**, với shop mới **0,523**; sai số trung vị 46,2% / 37,5% giá. Thương hiệu đứng đầu (thương hiệu lớn đắt khoảng 2,4 lần hàng không thương hiệu), sau đó là uy tín shop, nơi gửi, phí ship. Gradient Boosting chỉ hơn 0,011 ở CV theo shop nên giữ OLS. |
+| Q9 | Dự đoán giá được tới đâu, yếu tố nào quyết định giá? | R² trên log10 giá (CV trên train, test, test shop mới); sai số trung vị theo % giá; hệ số OLS | 05 mục 3–6; 06 mục 5–7 | OLS M2c (21 biến) đạt **R² test 0,562**, với shop mới **0,478**; sai số trung vị 45,7% / 61,3% giá. Thương hiệu đứng đầu (thương hiệu lớn đắt khoảng 2,3 lần hàng không thương hiệu), sau đó là uy tín shop, nơi gửi, phí ship. Gradient Boosting hơn 0,025 ở CV theo shop, chưa tới ngưỡng 0,03 đặt trước nên giữ OLS; với shop mới, Random Forest và Gradient Boosting không hơn OLS về R². |
 
 ## 4. Kết quả chính
 
 | Kết quả | Giá trị | Nguồn |
 |---|---|---|
-| Ảnh hưởng của nhóm thương hiệu tới log giá (ANOVA) | η² = 0,342 | notebook 03, Tổng kết |
+| Ảnh hưởng của nhóm thương hiệu tới log giá (ANOVA) | η² = 0,344 | notebook 03, Tổng kết |
 | Ảnh hưởng của nhóm thương hiệu tới log lượt bán | η² = 0,011 | notebook 03, Tổng kết |
-| Tương quan giá – lượt bán (Spearman) | ρ = −0,169 toàn bộ, ≈ 0 trong từng đợt | notebook 03, Tổng kết |
-| OLS M2c: CV ngẫu nhiên / CV theo shop trên train | R² 0,618 / 0,575 | notebook 05, Tổng kết |
-| OLS M2c: test `tap` / test shop mới `tap_shop` | R² **0,551** / **0,523** | notebook 05, Tổng kết |
-| Mốc M0 (chỉ dự đoán trung bình) trên test `tap` | R² −0,001 | notebook 05, Tổng kết |
-| Cây quyết định (sâu 5): CV theo shop / test `tap` / test `tap_shop` | 0,410 / 0,570 / 0,376 | notebook 06, Tổng kết |
-| Gradient Boosting (100 cây): CV theo shop / test `tap` / test `tap_shop` | 0,587 / 0,654 / 0,576 | notebook 06, Tổng kết |
-| Tin "đáng xem lại" cho người mua (giá thật / dự đoán ≥ 2 hoặc ≤ 0,5) | 177 + 155 trên 1499 tin | notebook 05, Tổng kết |
-| Dashboard Power BI: đối chiếu measure DAX với Python (9 chỉ số × 8 ngữ cảnh lọc) | khớp **72/72** | `dashboard/ket_qua_doi_chieu.csv` |
+| Tương quan giá – lượt bán (Spearman) | ρ = −0,168 toàn bộ, ≈ 0 trong từng đợt | notebook 03, Tổng kết |
+| OLS M2c: CV ngẫu nhiên / CV theo shop trên train | R² 0,624 / 0,573 | notebook 05, Tổng kết |
+| OLS M2c: test `tap` / test shop mới `tap_shop` | R² **0,562** / **0,478** | notebook 05, Tổng kết |
+| Mốc M0 (chỉ dự đoán trung bình) trên test `tap` | R² −0,000 | notebook 05, Tổng kết |
+| Cây quyết định (sâu 7): CV theo shop / test `tap` / test `tap_shop` | 0,430 / 0,612 / −0,105 | notebook 06, Tổng kết |
+| Gradient Boosting (300 cây): CV theo shop / test `tap` / test `tap_shop` | 0,597 / 0,707 / 0,425 | notebook 06, Tổng kết |
+| Tin "đáng xem lại" cho người mua (giá thật / dự đoán ≥ 2 hoặc ≤ 0,5) | 181 + 155 trên 1498 tin | notebook 05, Tổng kết |
+| Dashboard Power BI: đối chiếu measure DAX với Python (9 chỉ số × 8 ngữ cảnh lọc) | khớp **72/72** (13/12, trước khi loại Kinera; cần chạy lại sau khi Refresh) | `dashboard/ket_qua_doi_chieu.csv` |
 
 ## 4b. Dashboard Power BI và workbook Excel
 

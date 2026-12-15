@@ -25,7 +25,7 @@ Mỗi người điền dòng của mình (ngành theo template: KHDL / CNTT / HT
 3. Mô hình dùng log giá và sai số trung vị theo %, ít bị một tin cực đắt kéo lệch.
 4. Bỏ tin này thì phải chạy lại notebook 01 → 06 và **sửa mọi con số** trong báo cáo, dashboard, workbook, trong khi chỉ còn 8 ngày tới hạn nộp.
 
-Quyết định của nhóm: ☐ Giữ (ghi vào hạn chế)  ☐ Bỏ (phải chạy lại toàn bộ trước 16/12)
+Quyết định của nhóm: ☐ Giữ (ghi vào hạn chế)  ☑ **Bỏ** (Trí Đào chốt 15/12). Đã loại ở notebook 01 mục B.5 (bước `B5-loại tin`), chạy lại notebook 01–06 và cập nhật số trong notebook, README, dashboard, workbook, các bản nháp.
 
 ## 3. Câu cam kết dùng AI (A5) – 10 phút
 
@@ -39,7 +39,7 @@ Template bắt buộc đoạn 2 của mục Giới thiệu phải cam kết minh
 
 Lưu ý khi chọn: thầy vấn đáp từng người, nên ai cũng phải tự giải thích được phần mình viết, kể cả phần AI soạn nháp.
 
-Quyết định: ☐ Bản A  ☐ Bản B  ☐ Sửa thành: …
+Quyết định: ☑ **Giữ câu cam kết ghi cụ thể** (Trí Đào chốt 15/12): dùng đoạn Huy viết trong `bao_cao/noi_dung/muc1_gioi_thieu.md` (giống Bản A, có ghi script cào chạy qua Claude in Chrome), bỏ câu tham khảo [2] theo mục 4.
 
 ## 4. Có ghi việc tham khảo repo nhóm khác không? (A6) – 5 phút
 
@@ -50,7 +50,7 @@ Quyết định: ☐ Bản A  ☐ Bản B  ☐ Sửa thành: …
 
 Lý do: nếu thầy biết repo đó mà nhóm không ghi, sẽ khó giải thích vì sao workbook và cách đối chiếu dashboard giống ý tưởng của họ. Ghi ra thì an toàn và đúng tinh thần minh bạch của template.
 
-Quyết định: ☐ Ghi  ☐ Không ghi
+Quyết định: ☐ Ghi  ☑ **Không ghi** (Trí Đào chốt 15/12). Việc kéo theo: bỏ câu "nhóm chỉ tham khảo cách tổ chức tài liệu … [2]" trong đoạn cam kết mục 1 (`bao_cao/noi_dung/muc1_gioi_thieu.md`, đang ở nhánh `huy-muc2-quy-trinh`) và không đưa mục [2] vào tài liệu tham khảo.
 
 ## 5. Nhắc lịch – 5 phút
 

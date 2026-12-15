@@ -9,7 +9,7 @@ lazmall_inferred,thông tin,1 nếu is_lazmall được suy ra từ huy hiệu,i
 log_price,mục tiêu,MỤC TIÊU: log10(giá),float64,0.0,
 positive_seller_rating,đặc trưng – định lượng,% đánh giá tích cực của shop,float64,1.4,trung vị + chuẩn hóa
 ship_on_time_rate,đặc trưng – định lượng,% giao đúng hạn,float64,13.1,trung vị + chuẩn hóa
-shop_age_years,đặc trưng – định lượng,Số năm shop hoạt động,float64,53.4,trung vị + chuẩn hóa
+shop_age_years,đặc trưng – định lượng,Số năm shop hoạt động,float64,53.3,trung vị + chuẩn hóa
 bluetooth_version_num,đặc trưng – định lượng,Phiên bản Bluetooth,float64,24.4,trung vị + chuẩn hóa
 battery_hours_clean,đặc trưng – định lượng,Giờ pin (đã bỏ giá trị phi lý),float64,70.8,trung vị + chuẩn hóa
 discount_pct,đặc trưng – định lượng,% giảm hiển thị,float64,0.0,trung vị + chuẩn hóa

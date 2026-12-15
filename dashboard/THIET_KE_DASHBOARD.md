@@ -28,7 +28,7 @@ File nộp: `dashboard/DS111_Lazada_TaiNghe.pbix`.
 | `Dim_*` (8 bảng) | giữ nguyên |
 | `Ref_*` (4 bảng) | giữ nguyên |
 
-Bấm **Close & Apply**. Kiểm tra nhanh: `Fact_SanPham` có **1499 dòng**.
+Bấm **Close & Apply**. Kiểm tra nhanh: `Fact_SanPham` có **1498 dòng**.
 
 Mẹo (giống nhóm tham khảo, không bắt buộc): tạo tham số *Manage Parameters → New* tên `ThuMucDuLieu` = đường dẫn tới `dashboard\du_lieu`, rồi trong mỗi truy vấn sửa nguồn thành `File.Contents(ThuMucDuLieu & "\Fact_SanPham.csv")`. Khi đổi máy chỉ cần sửa một chỗ.
 
@@ -132,7 +132,7 @@ Nguyên tắc chung:
 | Trái giữa | Column chart | Trục: `Dim_NhomGia[nhom_gia]`; Giá trị: `Số sản phẩm` | Giá phân bố thế nào? (4 nhóm bằng nhau theo tứ phân vị) |
 | Phải giữa | Clustered column | Trục: `Dim_ThuongHieu[brand_group]`; Legend: `Fact_SanPham[is_lazmall]`; Giá trị: `Giá trung vị` | Thương hiệu lớn đắt hơn khoảng 3 lần; LazMall không có nghĩa là đắt hơn |
 | Trái dưới | Bar chart, Top N = 10 | Trục: `Fact_SanPham[seller_name]`; Giá trị: `% lượt bán của nhóm` | Doanh số tập trung vào vài shop |
-| Phải dưới | Bar chart | `Ref_PheuLamSach`: trục `buoc`, giá trị `so_dong` | Làm sạch: 1550 → 1499 dòng (bảng tĩnh, không đổi theo bộ lọc) |
+| Phải dưới | Bar chart | `Ref_PheuLamSach`: trục `buoc`, giá trị `so_dong` | Làm sạch: 1550 → 1498 dòng (bảng tĩnh, không đổi theo bộ lọc) |
 | Cạnh trái | 4 slicer | `Dim_Dot[ten_dot]`, `Dim_ThuongHieu[brand_group]`, `Dim_LoaiTaiNghe[product_group]`, `Dim_NoiGui[location_group]` | – |
 
 ### Trang 2 · Yếu tố đi cùng giá và lượt bán (Q3, Q4, Q7, Q8)
@@ -158,13 +158,13 @@ Nguyên tắc chung:
 
 Ghi chú bắt buộc trên trang 3 (Text box): *"Giá dự đoán ngoài mẫu: mỗi sản phẩm được chấm bởi mô hình không học sản phẩm đó (5 phần, notebook 05 mục 8). 'Đắt/rẻ hơn hẳn' = tỉ số ≥ 2 hoặc ≤ 0,5. Đây là gợi ý để xem kỹ hơn, không phải kết luận tin đó bán sai giá."*
 
-Hệ số trong `Ref_HeSo_OLS` là mô hình **huấn luyện lại trên toàn bộ 1499 dòng** (notebook 05 mục 7), nên hơi khác bảng hệ số **trên tập train** trong báo cáo (ví dụ thương hiệu lớn +132,8% so với +140,7%). Khi trình bày nói rõ điểm này.
+Hệ số trong `Ref_HeSo_OLS` là mô hình **huấn luyện lại trên toàn bộ 1498 dòng** (notebook 05 mục 7), nên hơi khác bảng hệ số **trên tập train** trong báo cáo (ví dụ thương hiệu lớn +126,9% so với +131,4%). Khi trình bày nói rõ điểm này.
 
 ## 5. Đối chiếu số với Python (K4)
 
 Đây là câu trả lời chính khi thầy hỏi "làm sao biết dashboard đúng?".
 
-**Cách tự động (đã làm 13/12/2026: khớp 72/72, chênh lớn nhất 0,00005 do Python làm tròn 4 chữ số):** mở dashboard trong Power BI Desktop rồi chạy
+**Cách tự động (đã làm 13/12/2026 trên dữ liệu 1499 dòng: khớp 72/72; phải chạy lại sau khi loại Kinera 15/12, chênh lớn nhất 0,00005 do Python làm tròn 4 chữ số):** mở dashboard trong Power BI Desktop rồi chạy
 ```
 python tools/doi_chieu_power_bi.py
 ```
@@ -180,7 +180,7 @@ Script hỏi thẳng engine của Power BI đang mở (Analysis Services cục b
 3. Chép file thành `dashboard/ket_qua_doi_chieu.csv`, điền cột `gia_tri_power_bi`. Cột `khop` ghi `Có` nếu chênh ≤ 0,01 (số đếm phải bằng tuyệt đối).
 4. Mục tiêu: **72/72 khớp**. Nếu lệch, thường do: quên bước 0.3 (dấu thập phân), slicer lấy cột của Fact thay vì Dim, hoặc quan hệ đang để hai chiều.
 
-Một vài giá trị đúng để thử nhanh (Toàn bộ): Số sản phẩm 1499 · Số shop 334 · Giá trung vị 223.439 · Lượt bán trung vị 25 · % LazMall 61,9 · % đạt 5 sao 44,1 · đắt hơn hẳn 177 · rẻ hơn hẳn 155.
+Một vài giá trị đúng để thử nhanh (Toàn bộ): Số sản phẩm 1498 · Số shop 333 · Giá trung vị 223.439 · Lượt bán trung vị 25 · % LazMall 61,9 · % đạt 5 sao 44,1 · đắt hơn hẳn 181 · rẻ hơn hẳn 155.
 
 ## 6. Chụp ảnh cho báo cáo và slide (K5)
 
@@ -191,10 +191,10 @@ Mỗi trang để chế độ *View → Fit to page*, chụp toàn trang (Snippi
 
 | Thầy hỏi về | Trả lời ngắn |
 |---|---|
-| Mục tiêu | Goal – Metric – Key Result cho từng trang. Trang 1: hiểu thị trường (KPI: số SP, giá trung vị, % LazMall). Trang 2: yếu tố đi cùng giá/lượt bán (η², % đạt 5 sao). Trang 3: giúp người mua nhận ra tin giá bất thường (177 / 155 tin) |
+| Mục tiêu | Goal – Metric – Key Result cho từng trang. Trang 1: hiểu thị trường (KPI: số SP, giá trung vị, % LazMall). Trang 2: yếu tố đi cùng giá/lượt bán (η², % đạt 5 sao). Trang 3: giúp người mua nhận ra tin giá bất thường (181 / 155 tin) |
 | Bố cục | Chữ Z, từ tổng quan tới chi tiết; slicer đồng bộ 3 trang; mỗi visual trả lời một câu hỏi, tiêu đề là câu hỏi hoặc kết luận |
 | Màu | Bảng màu cố định theo nhóm thương hiệu, **trùng với hình Python** trong báo cáo (theme `theme_ds111.json`); tối đa 5 màu; không 3D |
-| Dữ liệu | Star Schema: 1 Fact (1499 sản phẩm), 8 Dim, quan hệ 1:* một chiều; bảng Ref tính sẵn không nối quan hệ. Python xuất và tự kiểm tra khóa (`src/xuat_power_bi.py`) |
+| Dữ liệu | Star Schema: 1 Fact (1498 sản phẩm), 8 Dim, quan hệ 1:* một chiều; bảng Ref tính sẵn không nối quan hệ. Python xuất và tự kiểm tra khóa (`src/xuat_power_bi.py`) |
 | Độ tin cậy | Đối chiếu 9 measure × 8 ngữ cảnh = 72 số giữa DAX và Python (`ket_qua_doi_chieu.csv`) |
 | Công cụ | Power BI Desktop, DAX, Power Query; Python (pandas) chuẩn bị dữ liệu; có dùng AI (Claude) hỗ trợ viết script xuất dữ liệu, gợi ý DAX và bố cục, còn nhóm tự dựng và kiểm tra |
 | Giới hạn | Measure động là liên hệ trong bộ lọc, không phải nhân quả; dữ liệu cắt ngang 2 đợt (13/11 và 19/11/2026); giá dự đoán có sai số trung vị khoảng 46% |
