@@ -51,7 +51,7 @@ Hướng dẫn chi tiết phần Trí Phan (khuyến nghị, gộp hỏi–đáp
 Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số trong mục mình viết (E7), đọc toàn bộ báo cáo trước buổi vấn đáp.
 
 ## A. Thông tin cần nhóm chốt
-- [ ] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
+- [ ] **A1** Số nhóm, họ tên, MSSV, ngành từng người (cho bìa và phụ lục phân công) (điền vào `docs/hop_nhom_14_12.md` mục 1; cần trước 18/12 để làm bìa) — Ai: Trí Đào (gom thông tin) — Hạn: 14/12
 - [x] **A2** Hạn nộp và ngày thuyết trình (✅ nộp 22/12, thuyết trình 24/12) — Ai: Trí Đào (gom thông tin) — Hạn: 13/12
 - [x] **A3** Ai dựng file Power BI — Ai: ✅ Trí Đào
 - [x] **A4** Giữ hay bỏ tin Kinera 77,2 triệu (✅ 15/12: **BỎ** – loại ở notebook 01 mục B.5, chạy lại notebook 01–06, cập nhật mọi số) — Ai: cả nhóm (họp) — Hạn: 14/12
@@ -70,7 +70,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [ ] **E5** Mục 5 Kết quả phân tích (kiểm định, mô hình, dashboard) — Ai: Trí Phan (5.1–5.3; mục 5.4 ở việc E54) — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_ket_qua.md`
 - [x] **E54** Mục 5.4 Dashboard và workbook (bản nháp, Trí Đào đọc lại và sửa thành lời của mình) — Ai: Trí Đào — Hạn: 17/12 — Bằng chứng: `bao_cao/noi_dung/muc5_4_dashboard_workbook.md`
 - [ ] **E6** Mục 6 Kết luận + tài liệu tham khảo + phụ lục phân công — Ai: Trí Phan — Hạn: 16/12 — Bằng chứng: `bao_cao/noi_dung/muc6_ket_luan.md`
-- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết) — Hạn: 17/12
+- [ ] **E7** Rà số: mọi con số trong bản nháp đều có trong output notebook — Ai: cả nhóm (mỗi người rà mục mình viết; ✅ mục 5.4 Trí Đào đã rà 15/12 trên dữ liệu 1498 dòng; còn mục 1–4 của Huy, 3, 5.1–5.3, 6 của Trí Phan) — Hạn: 17/12
 
 ## J–K. Dashboard Power BI
 - [x] **J1** Script xuất dữ liệu Star Schema + kiểm tra khóa — Ai: Claude — Bằng chứng: `src/xuat_power_bi.py`, `dashboard/du_lieu/Fact_SanPham.csv`
