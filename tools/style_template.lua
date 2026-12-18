@@ -22,6 +22,8 @@ local function list_items(items, ten_cap1, ten_cap2, so_thu_tu)
 end
 function Pandoc(doc)
   local out = {}
+  -- -M tltk=true: cả file là danh sách tài liệu tham khảo (dùng khi ghép vào template)
+  if doc.meta.tltk then trong_tltk = true end
   for _, b in ipairs(doc.blocks) do
     if b.t == 'Header' then
       trong_tltk = (b.level == 1 and pandoc.utils.stringify(b):find('THAM KHẢO') ~= nil)

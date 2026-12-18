@@ -5,6 +5,11 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 18/12/2026 – Bản Word chính thức (F1) (Trí Đào + Claude)
+- `tools/tao_bao_cao_word.py` (mới): gộp bản gọn → tách 4 phần (thân bài, TLTK, phụ lục phân công, phụ lục bảng) → pandoc (reference-doc = template, chép ra `_template.docx` vì pandoc không đọc được đường dẫn có dấu) → `tools/ghep_bao_cao_word.ps1` (mới, Word COM): chép đúng file template, điền bìa (tên đề tài in hoa 3 dòng, Nhóm 30 – Lớp DS111.R11, bảng 3 thành viên KHMT, "TP. HỒ CHÍ MINH – 12/2026"), xóa dòng "Chú ý: mẫu rút gọn", đổi header IE313 → DS111, footer "Đào X.M. Trí – Phan M. Trí – Lê M. Huy" + số trang, thay nội dung section 2 (thân bài, bắt đầu trang mới, đánh số từ 1) và section 3 (TLTK, phụ lục phân công, phụ lục bảng), định dạng bảng, giữ tiêu đề/chú thích bảng đi cùng bảng.
+- Kết quả `bao_cao/Nhom30_Bao_cao.docx`: 13 trang = bìa + **thân bài 10 trang** (Trang 1–10, Kết luận ở trang 10) + TLTK và 2 phụ lục (3 trang). Xem từng trang bằng PDF: sửa 2 lỗi lần đầu (thay nhầm dòng "ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH"; thân bài chạy lên trang bìa vì section 2 không bắt đầu trang mới). Rà số trên văn bản Word: mọi số đều có trong output; không còn chữ mẫu của template.
+- Huy, Trí Phan chưa push góp ý bản gọn (hạn 17/12). Sửa bản gọn thì chạy lại script để ra bản Word mới.
+
 ## 16/12/2026 (khuya) – Slide bản demo bằng LaTeX Beamer (Trí Đào + Claude)
 - `slides/Nhom30_Slide_demo.tex` → `.pdf`: 17 slide chính + 2 dự phòng, 16:9, theme metropolis, font TeX Gyre Heros; theo dàn ý `docs/KE_HOACH_BAO_CAO_SLIDE.md` mục 4 (bìa, nội dung, giới thiệu + cam kết, 2 slide dữ liệu, quy trình, 2 slide thăm dò, tương quan, ANOVA 1 và 2 yếu tố, khung OOP + chống rò rỉ, hệ số OLS, so sánh mô hình, dashboard, kết luận – khuyến nghị – hạn chế, DEMO, hỏi – đáp; dự phòng: bảng 10 ANOVA, sai số theo nhóm giá). Nhãn người trình bày ở góc phải mỗi slide.
 - Biên dịch bằng `xelatex` 2 lần (latexmk lỗi vì đường dẫn có "Đồ án"); xem từng slide ở 80 dpi, sửa tràn khung cam kết, sơ đồ OOP chồng chữ, tiêu đề dài. Rà số tự động: mọi số trên slide đều có trong output.

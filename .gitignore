@@ -29,3 +29,5 @@ slides/*.fls
 slides/*.fdb_latexmk
 slides/*.xdv
 slides/*.synctex.gz
+bao_cao/nhap/_*
+~$*

@@ -4,6 +4,8 @@
 
 **MỚI 16/12 – slide bản demo:** `slides/Nhom30_Slide_demo.pdf` (LaTeX Beamer, nguồn `slides/Nhom30_Slide_demo.tex`, hướng dẫn `slides/README.md`). Góc phải trên mỗi slide ghi người trình bày. Huy: slide 2–7 (giới thiệu, dữ liệu, quy trình, thăm dò); Trí Phan: slide 8–13 và 15 (kiểm định, mô hình, kết luận); Trí Đào: slide 14 và demo. Mỗi người xem slide của mình, góp ý hoặc sửa thẳng file `.tex` trước **19/12**, để 20/12 tập thuyết trình lần 1.
 
+**MỚI 18/12 – đã có bản Word chính thức** `bao_cao/Nhom30_Bao_cao.docx` (đúng template của thầy: bìa, header/footer, thân bài 10 trang). Bản Word được tạo tự động từ bản gọn `bao_cao/noi_dung_gon/`, nên **muốn sửa thì sửa file `.md` trong bản gọn** (không sửa trực tiếp file Word), push lên, rồi báo Trí Đào chạy lại `python -X utf8 tools/tao_bao_cao_word.py` (cần Pandoc và Word). Hạn góp ý báo cáo: **19/12** (F2 – cả nhóm kiểm tra).
+
 **Hạn chung:** nộp sáng **T3 22/12**, thuyết trình **T5 24/12**. Bản nháp đủ 6 mục trước **T5 17/12**. Ngày 18/12 Claude đổ toàn bộ `bao_cao/noi_dung/*.md` vào template Word, nên **mục nào chưa có trong repo trước tối 17/12 thì sẽ không có trong bản Word**.
 
 **Trước khi làm gì cũng phải lấy bản mới nhất** (trong thư mục repo của bạn):
