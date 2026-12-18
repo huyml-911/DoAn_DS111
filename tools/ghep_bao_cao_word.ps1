@@ -66,17 +66,24 @@ try {
     ThayTrongVung $s.Footers.Item($k).Range 'Họ tên SV thứ 1 – Họ tên SV thứ 2' 'Đào X.M. Trí – Phan M. Trí – Lê M. Huy'
   } }
 
-  # ---- Định dạng bảng nội dung (bỏ bảng bìa), chữ trong bảng, ảnh căn giữa
-  try { $st = $d.Styles.Item('Bang') } catch { $st = $null }
-  if ($st) { $st.Font.Size = 11; $pf = $st.ParagraphFormat; $pf.LineSpacingRule = 0; $pf.SpaceBefore = 0; $pf.SpaceAfter = 0; $pf.FirstLineIndent = 0; $pf.LeftIndent = 0 }
+  # ---- Định dạng theo mẫu của thầy
+  $batDau = $d.Sections.Item(1).Range.End
+  # chữ trong bảng nội dung (bỏ bảng bìa): style BT, cỡ 11, giãn đơn, không thụt đầu dòng; bảng rộng hết khổ, có kẻ, giữ liền với chú thích bên dưới
   for ($i = 2; $i -le $d.Tables.Count; $i++) {
     $x = $d.Tables.Item($i); $x.PreferredWidthType = 2; $x.PreferredWidth = 100; $x.Borders.Enable = $true
     $x.Rows.Item(1).Range.Font.Bold = $true; $x.Rows.Item(1).HeadingFormat = -1; $x.Rows.AllowBreakAcrossPages = 0
+    $rg = $x.Range; $rg.Font.Size = 11
+    $pf = $rg.ParagraphFormat; $pf.FirstLineIndent = 0; $pf.LeftIndent = 0; $pf.SpaceBefore = 0; $pf.SpaceAfter = 0; $pf.LineSpacingRule = 0; $pf.KeepWithNext = -1; $pf.Alignment = 0
   }
-  foreach ($h in $d.InlineShapes) { if ($h.Range.Start -gt $d.Sections.Item(1).Range.End) { $h.Range.ParagraphFormat.Alignment = 1 } }
-  # tiêu đề phụ lục và chú thích bảng luôn đi cùng bảng ngay sau
-  foreach ($p in $d.Paragraphs) { $t = $p.Range.Text.Trim()
-    if ($t.StartsWith('Bảng ') -or $t -eq 'PHỤ LỤC BẢNG SỐ LIỆU' -or $t -eq 'PHỤ LỤC PHÂN CÔNG NHIỆM VỤ') { $p.KeepWithNext = -1 } }
+  foreach ($p in $d.Paragraphs) {
+    if ($p.Range.Start -lt $batDau) { continue }
+    $t = $p.Range.Text.Trim()
+    if ($p.Range.InlineShapes.Count -gt 0) { $p.Alignment = 1; $p.FirstLineIndent = 0; $p.KeepWithNext = -1; continue }   # ảnh: căn giữa, đi cùng chú thích
+    if ($t -match '^(Hình|Bảng) (PL)?\d+\.') {   # chú thích: như mẫu "Hình 1. ..." / "Bảng 1. ...": BT, căn giữa, nghiêng
+      $p.Style = 'BT'; $p.Alignment = 1; $p.FirstLineIndent = 0; $p.Range.Font.Italic = $true; $p.Range.Font.Bold = $false
+    }
+    if ($t -eq 'PHỤ LỤC BẢNG SỐ LIỆU' -or $t -eq 'PHỤ LỤC PHÂN CÔNG NHIỆM VỤ') { $p.KeepWithNext = -1 }
+  }
   $d.Fields.Update() | Out-Null
   $d.Save()
 

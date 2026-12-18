@@ -28,14 +28,14 @@ Mục tiêu là log10(giá), nên hệ số b đọc thành giá thay đổi (10
 
 **Hình 10.** Hệ số OLS M2c đọc theo % thay đổi giá (khoảng tin cậy 95%, HC3)
 
-**Bảng 2. So sánh các mô hình trên cùng 21 biến (R² trên thang log10)**
-
 | Mô hình | CV theo shop | Test `tap` | Test `tap_shop` (shop mới) | Sai số trung vị (shop mới) |
 |---|---:|---:|---:|---:|
 | **Hồi quy OLS M2c (chính)** | 0,573 | 0,562 | **0,478** | 61,3% |
 | Cây quyết định (sâu 7) | 0,430 | 0,612 | −0,105 | 61,6% |
 | Gradient Boosting (300 cây) | **0,597** | 0,707 | 0,425 | 55,7% |
 | Random Forest (kiểm chứng) | 0,569 | 0,705 | 0,474 | 47,5% |
+
+**Bảng 2. So sánh các mô hình trên cùng 21 biến (R² trên thang log10)**
 
 Trên tập test `tap`, M2c đạt R² 0,562 với sai số trung vị 45,7% giá, so với 93,5% của mốc dự đoán bằng giá trung bình. Mô hình có xu hướng kéo giá về giữa: hàng rất rẻ bị đoán cao lên, hàng rất đắt bị đoán thấp xuống (Hình 11).
 

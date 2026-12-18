@@ -5,7 +5,7 @@
 
 # TÀI LIỆU THAM KHẢO
 
-[1] Lazada Việt Nam, danh mục và trang chi tiết sản phẩm tai nghe Bluetooth do nhóm tự thu thập, https://www.lazada.vn, truy cập 13/11/2026 và 19/11/2026.
+[1] Lazada Việt Nam – danh mục và trang chi tiết sản phẩm tai nghe Bluetooth (dữ liệu nhóm tự thu thập). Link: https://www.lazada.vn (Ngày truy cập: 13/11/2026 và 19/11/2026).
 
 [2] F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion et al., "Scikit-learn: Machine Learning in Python", *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011.
 
@@ -15,14 +15,12 @@
 
 [5] W. McKinney, "Data Structures for Statistical Computing in Python", *Proceedings of the 9th Python in Science Conference (SciPy)*, pp. 56–61, 2010.
 
-[6] Slide bài giảng môn DS111 – Phân tích dữ liệu, Bài 01–05.
+[6] Trường Đại học Công nghệ Thông tin, Slide bài giảng môn DS111 – Phân tích dữ liệu, Bài 01–05, 2026.
 
 # PHỤ LỤC PHÂN CÔNG NHIỆM VỤ
 
-Nhóm 30, lớp DS111.R11, ngành Khoa học máy tính (KHMT).
-
-| STT | Thành viên | MSSV | Nhiệm vụ |
-|---:|---|---|---|
-| 1 | Đào Xuân Minh Trí | 24521826 | Viết lại notebook làm sạch và EDA (01, 02); bổ sung notebook 04, bản đầu notebook 05, 06; dashboard Power BI và đối chiếu số; mục 5.4; kịch bản demo; công cụ kiểm tra tiến độ, README. Làm thay Trí Phan: gộp bộ hỏi–đáp, phân tích bổ sung I1, I2 (notebook 07). |
-| 2 | Phan Minh Trí | 24521843 | Kiểm định tương quan và ANOVA (notebook 03); cải tiến mô hình (notebook 05, 06); báo cáo mục 3, 5.1–5.3 (kết quả và khuyến nghị cho người mua), mục 6. |
-| 3 | Lê Minh Huy | 24520667 | Viết scraper và thu thập dữ liệu 2 đợt; chạy lại notebook 01–03, notebook 04 (chuẩn bị đặc trưng); báo cáo mục 1, 2, 4 và hình quy trình; rà workbook; gộp slide. |
+| STT | Thành viên | Nhiệm vụ |
+|---:|---|---|
+| 1 | Đào Xuân Minh Trí | Viết lại notebook làm sạch và EDA (01, 02); bổ sung notebook 04, bản đầu notebook 05, 06; dashboard Power BI và đối chiếu số; mục 5.4; kịch bản demo; công cụ kiểm tra tiến độ, README. Làm thay Trí Phan: gộp bộ hỏi–đáp, phân tích bổ sung I1, I2 (notebook 07). |
+| 2 | Phan Minh Trí | Kiểm định tương quan và ANOVA (notebook 03); cải tiến mô hình (notebook 05, 06); báo cáo mục 3, 5.1–5.3 (kết quả và khuyến nghị cho người mua), mục 6. |
+| 3 | Lê Minh Huy | Viết scraper và thu thập dữ liệu 2 đợt; chạy lại notebook 01–03, notebook 04 (chuẩn bị đặc trưng); báo cáo mục 1, 2, 4 và hình quy trình; rà workbook; gộp slide. |

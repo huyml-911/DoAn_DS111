@@ -1,16 +1,14 @@
 # GIỚI THIỆU
 
-Người mua tai nghe Bluetooth trên Lazada thường gặp cùng một loại sản phẩm với mức giá chênh nhau nhiều lần, trong khi điểm sao gần như sản phẩm nào cũng cao. Đồ án đứng ở góc nhìn người mua để trả lời hai câu hỏi: yếu tố nào đi cùng giá và lượt bán, và một tin đăng có đang bán ở mức giá hợp lý hay không. Nhóm tự thu thập 1550 tin đăng trên Lazada Việt Nam trong hai đợt (13/11 và 19/11/2026), làm sạch còn 1498 tin, rồi phân tích thăm dò, kiểm định bằng tương quan Pearson, Spearman, Kendall và ANOVA, và xây mô hình hồi quy tuyến tính (OLS) dự đoán log giá, có mô hình hộp đen để kiểm chứng. Nhóm thương hiệu giải thích phần lớn nhất khác biệt về giá (η² = 0,344), điểm sao bị thổi phồng ở sản phẩm ít đánh giá, và giá hầu như không quyết định lượt bán. Mô hình OLS đạt R² 0,562 trên tập kiểm tra và 0,478 với các shop chưa gặp; từ đó nhóm đánh dấu những tin có giá cao hoặc thấp hơn hẳn mức dự đoán để người mua xem lại.
+Đồ án đứng ở góc nhìn người mua tai nghe Bluetooth trên Lazada để trả lời hai câu hỏi: yếu tố nào đi cùng giá và lượt bán, và một tin đăng có đang bán ở mức giá hợp lý hay không. Nhóm tự thu thập 1550 tin đăng trên Lazada Việt Nam trong hai đợt (13/11 và 19/11/2026), làm sạch còn 1498 tin, rồi phân tích thăm dò, kiểm định bằng tương quan Pearson, Spearman, Kendall và ANOVA, và xây mô hình hồi quy tuyến tính (OLS) dự đoán log giá, có hộp đen kiểm chứng. Nhóm thương hiệu giải thích phần lớn nhất khác biệt về giá (η² = 0,344), điểm sao bị thổi phồng ở sản phẩm ít đánh giá, và giá hầu như không quyết định lượt bán. Mô hình OLS đạt R² 0,562 trên tập kiểm tra và 0,478 với các shop chưa gặp, dùng để đánh dấu tin có giá cao hoặc thấp hơn hẳn mức dự đoán.
 
-Bộ dữ liệu do nhóm tự thu thập từ các tin đăng công khai trên lazada.vn [1] bằng script do nhóm xây dựng; code thu thập, nhật ký chạy và dữ liệu thô được nộp kèm làm minh chứng. Đề tài do nhóm tự chọn, không dựa trên đề tài hay bộ dữ liệu có sẵn. Nhóm có sử dụng trợ lý AI Claude (Anthropic) để hỗ trợ viết và rà soát code (kể cả script thu thập dữ liệu, chạy qua tiện ích Claude in Chrome trên trình duyệt của nhóm), chuẩn bị dữ liệu cho dashboard và workbook, soạn bản nháp một số đoạn văn và đối chiếu số liệu trong báo cáo với kết quả chạy. Mọi kết quả đều do nhóm chạy lại, kiểm tra và chịu trách nhiệm; các thành viên giải thích được từng bước đã làm.
+Bộ dữ liệu do nhóm tự thu thập từ các tin đăng công khai trên lazada.vn [1] bằng script do nhóm xây dựng; code, nhật ký chạy và dữ liệu thô được nộp kèm làm minh chứng. Đề tài do nhóm tự chọn, không dựa trên đề tài hay bộ dữ liệu có sẵn. Nhóm có sử dụng trợ lý AI Claude (Anthropic) để hỗ trợ viết và rà soát code (kể cả script thu thập dữ liệu), chuẩn bị dữ liệu cho dashboard, soạn bản nháp một số đoạn văn và đối chiếu số liệu với kết quả chạy. Mọi kết quả đều do nhóm chạy lại, kiểm tra và chịu trách nhiệm; các thành viên giải thích được từng bước đã làm.
 
 # MÔ TẢ BỘ DỮ LIỆU
 
 Bộ dữ liệu do nhóm tự thu thập trên Lazada Việt Nam [1]. Đợt 1 (13/11/2026) lấy 444 sản phẩm với từ khóa "tai nghe bluetooth"; đợt 2 (19/11/2026) lấy thêm 1106 sản phẩm với 5 từ khóa về tai nghe không dây, nhét tai, chụp tai và true wireless. Mỗi sản phẩm được lấy qua hai bước: trang kết quả tìm kiếm (tên, giá, giá gốc, % giảm, lượt bán, điểm sao, nơi gửi, LazMall) và trang chi tiết (thông tin shop, số đánh giá, phí giao hàng, bảo hành, thông số kỹ thuật). Script nghỉ ngẫu nhiên 8–20 giây giữa hai sản phẩm và dừng khi gặp captcha, không tự giải hay né. Vì trình duyệt tự động bị captcha, nhóm chuyển sang script JavaScript đọc phần chữ hiển thị trong Chrome thật. Nhóm cũng cào lại 149 trang chi tiết bị quá thời gian chờ (lấy thêm được 116). Do lấy từ chữ trên thẻ sản phẩm, danh sách đợt 2 ban đầu thiếu mã sản phẩm, thương hiệu và LazMall, nên ngày 28–29/11 nhóm lấy lại theo đúng nguồn JSON của đợt 1 (khớp 788/1106 sản phẩm), rồi đồng nhất hai đợt (múi giờ, định dạng số, cách viết thương hiệu). Dữ liệu thô từng đợt, nhật ký chạy và ảnh chụp captcha được giữ làm minh chứng.
 
 Bộ thô có **1550 dòng × 80 cột**. Sau khi làm sạch còn **1498 dòng × 66 cột** (441 dòng đợt 1, 1057 dòng đợt 2) của 333 shop: loại 37 dòng không có trang chi tiết, 1 linh kiện không phải tai nghe, 13 tin trùng và 1 tin giá cực đoan (Kinera Verdandi 77,2 triệu, 0 lượt bán, nhóm quyết định loại). Tập sạch có 55 cột số và 11 cột chữ; 19 cột còn ô trống. Thông số do shop tự khai được để trống kèm cờ `has_*`; ô trống chỉ được điền bằng trung vị bên trong bước mô hình, học từ tập huấn luyện. Bảng 1 mô tả 16 cột cốt lõi dùng trong phân tích; đủ 80 cột của bộ thô nằm trong từ điển dữ liệu nộp kèm.
-
-**Bảng 1. Mười sáu cột cốt lõi của tập dữ liệu sạch (1498 dòng; phạm vi và % khuyết tính bằng code)**
 
 | STT | Tên cột | Kiểu dữ liệu | Phạm vi | % khuyết | Giải thích |
 |-----------|----------------------|------------|----------------------------------|-----------|----------------------------------|
@@ -30,6 +28,8 @@ Bộ thô có **1550 dòng × 80 cột**. Sau khi làm sạch còn **1498 dòng 
 | 14 | bluetooth_version_num | Số thực | 3 – 6; trung vị 5,3 | 24,4 | Phiên bản Bluetooth khai trên trang |
 | 15 | battery_hours_clean | Số thực | 2 – 100; trung vị 14 giờ | 70,8 | Thời lượng pin khai (đã bỏ giá trị phi lý) |
 | 16 | warranty_months | Số thực | 0 – 24; trung vị 0 tháng | 1 | Số tháng bảo hành (0 = không bảo hành) |
+
+**Bảng 1. Mười sáu cột cốt lõi của tập dữ liệu sạch (1498 dòng; phạm vi và % khuyết tính bằng code)**
 
 Giá lệch phải rất mạnh (từ 15 nghìn đến 14,99 triệu đồng) nên mọi phân tích về giá dùng log10 của giá; 20 tin có giá ngoài ngưỡng IQR được gắn cờ `price_outlier` nhưng vẫn giữ lại. Các thông số kỹ thuật do shop tự khai nên khuyết nhiều (pin khuyết 70,8%, Bluetooth 24,4%); việc shop có khai hay không cũng là thông tin, nên mô hình dùng thêm cờ `has_battery`, `has_bluetooth` bên cạnh giá trị.
 
@@ -85,14 +85,14 @@ Mục tiêu là log10(giá), nên hệ số b đọc thành giá thay đổi (10
 
 ![Hình 9. Hệ số OLS M2c đọc theo % thay đổi giá (khoảng tin cậy 95%, HC3).](../../bao_cao/hinh/hinh_10_he_so_ols_m2c.png){width=10.5cm}
 
-**Bảng 2. So sánh các mô hình trên cùng 21 biến (R² trên thang log10)**
-
 | Mô hình | CV theo shop | Test `tap` | Test `tap_shop` (shop mới) | Sai số trung vị (shop mới) |
 |---------------------------|-----------:|----------:|-------------------------:|-------------------------:|
 | **Hồi quy OLS M2c (chính)** | 0,573 | 0,562 | **0,478** | 61,3% |
 | Cây quyết định (sâu 7) | 0,430 | 0,612 | −0,105 | 61,6% |
 | Gradient Boosting (300 cây) | **0,597** | 0,707 | 0,425 | 55,7% |
 | Random Forest (kiểm chứng) | 0,569 | 0,705 | 0,474 | 47,5% |
+
+**Bảng 2. So sánh các mô hình trên cùng 21 biến (R² trên thang log10)**
 
 Trên tập test `tap`, M2c đạt R² 0,562 với sai số trung vị 45,7% giá, so với 93,5% của mốc dự đoán bằng giá trung bình. Mô hình có xu hướng kéo giá về giữa: hàng rất rẻ bị đoán cao lên, hàng rất đắt bị đoán thấp xuống (Hình 10).
 
@@ -124,7 +124,7 @@ Dashboard Power BI có ba trang: thị trường, yếu tố đi cùng giá và 
 
 # TÀI LIỆU THAM KHẢO
 
-[1] Lazada Việt Nam, danh mục và trang chi tiết sản phẩm tai nghe Bluetooth do nhóm tự thu thập, https://www.lazada.vn, truy cập 13/11/2026 và 19/11/2026.
+[1] Lazada Việt Nam – danh mục và trang chi tiết sản phẩm tai nghe Bluetooth (dữ liệu nhóm tự thu thập). Link: https://www.lazada.vn (Ngày truy cập: 13/11/2026 và 19/11/2026).
 
 [2] F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion et al., "Scikit-learn: Machine Learning in Python", *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011.
 
@@ -134,21 +134,17 @@ Dashboard Power BI có ba trang: thị trường, yếu tố đi cùng giá và 
 
 [5] W. McKinney, "Data Structures for Statistical Computing in Python", *Proceedings of the 9th Python in Science Conference (SciPy)*, pp. 56–61, 2010.
 
-[6] Slide bài giảng môn DS111 – Phân tích dữ liệu, Bài 01–05.
+[6] Trường Đại học Công nghệ Thông tin, Slide bài giảng môn DS111 – Phân tích dữ liệu, Bài 01–05, 2026.
 
 # PHỤ LỤC PHÂN CÔNG NHIỆM VỤ
 
-Nhóm 30, lớp DS111.R11, ngành Khoa học máy tính (KHMT).
-
-| STT | Thành viên | MSSV | Nhiệm vụ |
-|----------:|-----------------|-----------|----------------------------------|
-| 1 | Đào Xuân Minh Trí | 24521826 | Viết lại notebook làm sạch và EDA (01, 02); bổ sung notebook 04, bản đầu notebook 05, 06; dashboard Power BI và đối chiếu số; mục 5.4; kịch bản demo; công cụ kiểm tra tiến độ, README. Làm thay Trí Phan: gộp bộ hỏi–đáp, phân tích bổ sung I1, I2 (notebook 07). |
-| 2 | Phan Minh Trí | 24521843 | Kiểm định tương quan và ANOVA (notebook 03); cải tiến mô hình (notebook 05, 06); báo cáo mục 3, 5.1–5.3 (kết quả và khuyến nghị cho người mua), mục 6. |
-| 3 | Lê Minh Huy | 24520667 | Viết scraper và thu thập dữ liệu 2 đợt; chạy lại notebook 01–03, notebook 04 (chuẩn bị đặc trưng); báo cáo mục 1, 2, 4 và hình quy trình; rà workbook; gộp slide. |
+| STT | Thành viên | Nhiệm vụ |
+|----------:|-----------------|----------------------------------|
+| 1 | Đào Xuân Minh Trí | Viết lại notebook làm sạch và EDA (01, 02); bổ sung notebook 04, bản đầu notebook 05, 06; dashboard Power BI và đối chiếu số; mục 5.4; kịch bản demo; công cụ kiểm tra tiến độ, README. Làm thay Trí Phan: gộp bộ hỏi–đáp, phân tích bổ sung I1, I2 (notebook 07). |
+| 2 | Phan Minh Trí | Kiểm định tương quan và ANOVA (notebook 03); cải tiến mô hình (notebook 05, 06); báo cáo mục 3, 5.1–5.3 (kết quả và khuyến nghị cho người mua), mục 6. |
+| 3 | Lê Minh Huy | Viết scraper và thu thập dữ liệu 2 đợt; chạy lại notebook 01–03, notebook 04 (chuẩn bị đặc trưng); báo cáo mục 1, 2, 4 và hình quy trình; rà workbook; gộp slide. |
 
 # PHỤ LỤC BẢNG SỐ LIỆU
-
-**Bảng PL1. Kết quả 10 kiểm định ANOVA một yếu tố (ANOVA và Kruskal–Wallis cùng kết luận ở cả 10 giả thuyết)**
 
 | Mã | Giả thuyết kiểm định | $n$ | $F$ | $p$-value | $\eta^2$ | Kết luận chính (Tukey HSD & độ vững) |
 |-----------|-------------------------------|----------:|----------:|----------:|----------:|----------------------------------|
@@ -162,3 +158,5 @@ Nhóm 30, lớp DS111.R11, ngành Khoa học máy tính (KHMT).
 | **H8** | `log Lượt bán` ~ Mức giảm giá | 1.382 | 54,87 | 5,7e-43 | 0,137 | 21–40% thấp nhất (do 1 shop lớn; bỏ shop $\eta^2 = 0,051$) |
 | **H9** | `log Lượt bán` ~ Khai thông tin | 1.382 | 38,72 | 4,3e-17 | **0,053** | **Vững:** khai nhiều (4–5) bán cao hơn vừa (3) và ít (0–2) |
 | **H10** | `Điểm sao` ~ Nhóm thương hiệu | 986 | 7,95 | 3,8e-04 | 0,016 | TH lớn cao hơn không TH (+0,127) và TH nhỏ (+0,100) |
+
+**Bảng PL1. Kết quả 10 kiểm định ANOVA một yếu tố (ANOVA và Kruskal–Wallis cùng kết luận ở cả 10 giả thuyết)**

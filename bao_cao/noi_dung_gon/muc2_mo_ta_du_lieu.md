@@ -5,8 +5,6 @@ Bộ dữ liệu do nhóm tự thu thập trên Lazada Việt Nam [1]. Đợt 1 
 
 Bộ thô có **1550 dòng × 80 cột**. Sau khi làm sạch còn **1498 dòng × 66 cột** (441 dòng đợt 1, 1057 dòng đợt 2) của 333 shop: loại 37 dòng không có trang chi tiết, 1 linh kiện không phải tai nghe, 13 tin trùng và 1 tin giá cực đoan (Kinera Verdandi 77,2 triệu, 0 lượt bán, nhóm quyết định loại). Tập sạch có 55 cột số và 11 cột chữ; 19 cột còn ô trống. Thông số do shop tự khai được để trống kèm cờ `has_*`; ô trống chỉ được điền bằng trung vị bên trong bước mô hình, học từ tập huấn luyện. Bảng 1 mô tả 16 cột cốt lõi dùng trong phân tích; đủ 80 cột của bộ thô nằm trong từ điển dữ liệu nộp kèm.
 
-**Bảng 1. Mười sáu cột cốt lõi của tập dữ liệu sạch (1498 dòng; phạm vi và % khuyết tính bằng code)**
-
 | STT | Tên cột | Kiểu dữ liệu | Phạm vi | % khuyết | Giải thích |
 |---|---|---|---|---|---|
 | 1 | price | Số nguyên | 15.000 – 14.990.000; trung vị 223.439 đồng | 0 | Giá bán đang hiển thị (biến mục tiêu của mô hình, dùng log10) |
@@ -25,5 +23,7 @@ Bộ thô có **1550 dòng × 80 cột**. Sau khi làm sạch còn **1498 dòng 
 | 14 | bluetooth_version_num | Số thực | 3 – 6; trung vị 5,3 | 24,4 | Phiên bản Bluetooth khai trên trang |
 | 15 | battery_hours_clean | Số thực | 2 – 100; trung vị 14 giờ | 70,8 | Thời lượng pin khai (đã bỏ giá trị phi lý) |
 | 16 | warranty_months | Số thực | 0 – 24; trung vị 0 tháng | 1 | Số tháng bảo hành (0 = không bảo hành) |
+
+**Bảng 1. Mười sáu cột cốt lõi của tập dữ liệu sạch (1498 dòng; phạm vi và % khuyết tính bằng code)**
 
 Giá lệch phải rất mạnh (từ 15 nghìn đến 14,99 triệu đồng) nên mọi phân tích về giá dùng log10 của giá; 20 tin có giá ngoài ngưỡng IQR được gắn cờ `price_outlier` nhưng vẫn giữ lại. Các thông số kỹ thuật do shop tự khai nên khuyết nhiều (pin khuyết 70,8%, Bluetooth 24,4%); việc shop có khai hay không cũng là thông tin, nên mô hình dùng thêm cờ `has_battery`, `has_bluetooth` bên cạnh giá trị.

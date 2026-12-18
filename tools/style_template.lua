@@ -38,8 +38,8 @@ function Pandoc(doc)
       end
       table.insert(out, bt({pandoc.Para(noi)}, trong_tltk and 'TLTK' or 'BT'))
     elseif b.t == 'Table' then
-      -- chữ trong bảng: style BT (giãn dòng đơn) thay vì Normal (1,5 dòng)
-      table.insert(out, pandoc.walk_block(b, {Plain = function(x) return pandoc.Div({pandoc.Para(x.content)}, {['custom-style'] = 'Bang'}) end}))
+      -- chữ trong bảng: style BT của template (cỡ chữ, khoảng cách chỉnh trực tiếp ở bước Word)
+      table.insert(out, pandoc.walk_block(b, {Plain = function(x) return pandoc.Div({pandoc.Para(x.content)}, {['custom-style'] = 'BT'}) end}))
     elseif b.t == 'BulletList' then
       for _, x in ipairs(list_items(b.content, '- G1', '+ G2', false)) do table.insert(out, x) end
     elseif b.t == 'OrderedList' then
