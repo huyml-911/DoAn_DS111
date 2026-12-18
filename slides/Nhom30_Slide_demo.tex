@@ -1,134 +1,193 @@
-% Slide thuyết trình đồ án DS111 – Nhóm 30 (BẢN DEMO, 16/12/2026)
-% Biên dịch:  latexmk -xelatex -interaction=nonstopmode -file-line-error Nhom30_Slide_demo.tex
+% Slide thuyết trình đồ án DS111 – Nhóm 30 (bản demo, phong cách slide UIT – 18/12/2026)
+% Biên dịch (2 lần):  xelatex Nhom30_Slide_demo.tex
 % Mọi số lấy từ bản gọn báo cáo (bao_cao/noi_dung_gon/, đã rà với output notebook) và bao_cao/bang/*.csv.
-% Hình dùng trực tiếp bao_cao/hinh/ (không chép). Góc phải trên mỗi slide ghi người trình bày.
+% Hình dùng trực tiếp ../bao_cao/hinh/; logo UIT ở slides/logo/.
 \documentclass[aspectratio=169,11pt]{beamer}
-\usetheme[progressbar=frametitle,numbering=fraction,block=fill,sectionpage=none]{metropolis}
 \usepackage{fontspec}
-\setsansfont{TeX Gyre Heros}[Scale=0.95]
-\setmainfont{TeX Gyre Termes}
-\usepackage{booktabs,siunitx,tikz,xcolor}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{Carlito}}  % Carlito: bản tương đương Calibri có trong TeX Live
+\usefonttheme{professionalfonts}
+\usepackage{unicode-math}
+\IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}}{\setmathfont{Latin Modern Math}}  % như slide mẫu
+\usepackage{booktabs,tikz,xcolor,tcolorbox}
 \usetikzlibrary{positioning,arrows.meta,calc}
-\graphicspath{{../bao_cao/hinh/}}
+\graphicspath{{../bao_cao/hinh/}{logo/}}
 
-% màu: xanh đậm của hình trong đồ án (#1c5cab), cam (#eb6834) cho điểm nhấn
-\definecolor{xanh}{HTML}{1C5CAB}
-\definecolor{cam}{HTML}{EB6834}
+% ---------- màu theo slide mẫu UIT ----------
+\definecolor{xanh}{HTML}{1755A6}
+\definecolor{xanhdam}{HTML}{0E2F63}
+\definecolor{cam}{HTML}{F26828}
+\definecolor{chu}{HTML}{222222}
 \definecolor{xam}{HTML}{6B6B6B}
-\setbeamercolor{frametitle}{bg=xanh,fg=white}
-\setbeamercolor{progress bar}{fg=cam,bg=xanh!30}
-\setbeamercolor{title separator}{fg=cam}
+\definecolor{nenhop}{HTML}{E8EEF7}
+
+\setbeamercolor{normal text}{fg=chu}
+\setbeamercolor{structure}{fg=xanh}
 \setbeamercolor{alerted text}{fg=cam}
-\setbeamercolor{block title}{bg=xanh!12,fg=xanh}
-\setbeamercolor{block body}{bg=xanh!4}
-\setbeamertemplate{caption}{\raggedright\insertcaption\par}
-\setbeamerfont{caption}{size=\scriptsize}
-\sisetup{output-decimal-marker={,},group-separator={.},group-minimum-digits=4}
+\setbeamerfont{normal text}{size=\small}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.95cm,text margin right=0.95cm}
+\setbeamertemplate{itemize item}{\color{chu}\textendash}
+\setbeamertemplate{itemize subitem}{\color{xam}\textendash}
+\setbeamertemplate{enumerate item}{\color{xanh}\bfseries\insertenumlabel.}
+\setlength{\leftmargini}{1.1em}
 
-% tên người trình bày ở góc phải trên
-\newcommand{\nguoi}[1]{\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=north east,font=\scriptsize\bfseries,text=white,fill=cam,rounded corners=2pt,inner sep=2pt]
-    at ([xshift=-2mm,yshift=-1.6mm]current page.north east) {#1};\end{tikzpicture}}
-\newcommand{\nguon}[1]{\par\vfill{\tiny\color{xam}Nguồn: #1}}
+\newcommand{\chantrang}{Giá và lượt bán tai nghe trên Lazada \textperiodcentered{} DS111 Phân tích dữ liệu}
 
-\title{Phân tích giá và lượt bán tai nghe Bluetooth trên Lazada}
-\subtitle{Góc nhìn người mua: yếu tố nào đi cùng giá, và giá này có hợp lý không?}
-\author{Nhóm 30 -- Lớp DS111.R11\\[2pt]
-  {\small Đào Xuân Minh Trí (24521826) \textperiodcentered{} Phan Minh Trí (24521843) \textperiodcentered{} Lê Minh Huy (24520667)}}
-\institute{Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM \textperiodcentered{} DS111 -- Phân tích dữ liệu}
-\date{12/2026}
+% ---------- khung slide nội dung: viền xanh trên, logo trường, chân trang 3 khối ----------
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[xanh] (current page.north west) rectangle ([yshift=-0.11cm]current page.north east);
+    \node[anchor=north east,inner sep=0] (lg) at ([xshift=-0.35cm,yshift=-0.25cm]current page.north east)
+      {\includegraphics[height=0.95cm]{uit_xanh.png}};
+    \node[anchor=east,align=right,font=\fontsize{6.5}{7.5}\selectfont\bfseries,text=xam] at ([xshift=-0.12cm]lg.west)
+      {TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\\ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH};
+    \fill[xanhdam] (current page.south west) rectangle ([xshift=0.3\paperwidth,yshift=0.36cm]current page.south west);
+    \fill[xanh] ([xshift=0.3\paperwidth]current page.south west) rectangle ([xshift=0.88\paperwidth,yshift=0.36cm]current page.south west);
+    \fill[cam] ([xshift=0.88\paperwidth]current page.south west) rectangle ([yshift=0.36cm]current page.south east);
+    \node[text=white,font=\fontsize{6.5}{7}\selectfont] at ([xshift=0.59\paperwidth,yshift=0.18cm]current page.south west) {\chantrang};
+    \node[text=white,font=\fontsize{7}{7}\selectfont\bfseries] at ([xshift=-0.06\paperwidth,yshift=0.18cm]current page.south east) {\insertframenumber};
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{}
+
+% ---------- tiêu đề: nhãn cam nhỏ (mục · người trình bày) + tiêu đề xanh in hoa + gạch cam ----------
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.38cm}%
+  \parbox{0.63\paperwidth}{%
+  {\color{cam}\fontsize{7.5}{8}\selectfont\bfseries\MakeUppercase{\insertframesubtitle}\par}\vspace{1pt}%
+  {\color{xanh}\fontsize{14}{16}\selectfont\bfseries\MakeUppercase{\insertframetitle}\par}}\par%
+  \vspace{4pt}{\color{cam}\rule{1.25cm}{1.6pt}}\vspace{-2pt}}
+
+\newcommand{\hop}[1]{\begin{tcolorbox}[colback=nenhop,colframe=nenhop,boxrule=0pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt]\footnotesize #1\end{tcolorbox}}
+\newcommand{\so}[2]{{\color{chu}\fontsize{15}{16}\selectfont\bfseries #1}\par{\footnotesize\color{xam}#2}\par}
+\newcommand{\nguon}[1]{\par\vfill{\fontsize{5.5}{6.5}\selectfont\color{xam}Nguồn: #1}\vspace{0.25cm}}
+
+% ---------- slide chuyển mục: nền xanh, số mục, gạch cam, logo trắng ----------
+\newcommand{\chuyenmuc}[2]{%
+  {\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]
+     \fill[xanh] (current page.south west) rectangle (current page.north east);
+     \node[anchor=south east,inner sep=0] at ([xshift=-0.9cm,yshift=0.8cm]current page.south east) {\includegraphics[height=1.9cm]{uit_trang.png}};
+   \end{tikzpicture}}
+   \begin{frame}[plain]
+     \vspace*{1.7cm}
+     {\color{white}\fontsize{24}{26}\selectfont\bfseries #1\par}\vspace{4pt}
+     {\color{cam}\rule{1.6cm}{3pt}}\par\vspace{14pt}
+     {\color{white}\fontsize{22}{26}\selectfont\bfseries\MakeUppercase{#2}\par}
+   \end{frame}}}
 
 \begin{document}
 
-\maketitle
+% ================= BÌA =================
+{\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]
+   \node[anchor=north west,inner sep=0] at ([xshift=0.9cm,yshift=-0.5cm]current page.north west) {\includegraphics[height=1.75cm]{uit_20nam.png}};
+   \node[anchor=north east,align=right,font=\fontsize{8}{10}\selectfont\bfseries,text=xam] at ([xshift=-0.9cm,yshift=-0.75cm]current page.north east)
+     {ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN};
+   \fill[cam] ([yshift=1.38cm]current page.south west) rectangle ([yshift=1.46cm]current page.south east);
+   \fill[xanh] (current page.south west) rectangle ([yshift=1.38cm]current page.south east);
+   \node[anchor=west,text=white,font=\footnotesize] at ([xshift=0.9cm,yshift=0.69cm]current page.south west) {TP. Hồ Chí Minh, 12/2026};
+   \node[anchor=east,text=white,font=\footnotesize] at ([xshift=-0.9cm,yshift=0.69cm]current page.south east) {DS111 -- Phân tích dữ liệu \textperiodcentered{} Lớp DS111.R11};
+ \end{tikzpicture}}
+\begin{frame}[plain]
+  \vspace*{1.35cm}
+  {\color{cam}\small\bfseries BÁO CÁO ĐỒ ÁN \textperiodcentered{} NHÓM 30\par}\vspace{3pt}
+  {\color{xanh}\fontsize{19}{22}\selectfont\bfseries PHÂN TÍCH GIÁ VÀ LƯỢT BÁN TAI NGHE BLUETOOTH TRÊN LAZADA\par}\vspace{5pt}
+  {\normalsize Góc nhìn người mua: yếu tố nào đi cùng giá, và giá này có hợp lý không?\par}\vspace{8pt}
+  {\small\textbf{Sinh viên thực hiện}:\par\vspace{2pt}
+  \begin{itemize}\setlength{\itemsep}{-2pt}\setlength{\topsep}{0pt}
+    \item Đào Xuân Minh Trí -- 24521826
+    \item Phan Minh Trí -- 24521843
+    \item Lê Minh Huy -- 24520667
+  \end{itemize}}
+\end{frame}}
 
-% ---------------------------------------------------------------
-\begin{frame}{Nội dung}
-\nguoi{Huy}
+% ================= NỘI DUNG =================
+\begin{frame}{Nội dung trình bày}
+\vspace{-4pt}
 \begin{columns}[T]
-\column{0.55\textwidth}
-\begin{enumerate}
-  \item Giới thiệu và cam kết
-  \item Bộ dữ liệu tự thu thập
-  \item Quy trình phân tích
-  \item Phân tích thăm dò
-  \item Kiểm định: tương quan và ANOVA
-  \item Mô hình dự đoán giá
-  \item Dashboard Power BI
-  \item Kết luận, khuyến nghị, hạn chế
-  \item Demo (5 phút) và hỏi -- đáp
+\column{0.5\textwidth}
+\begin{enumerate}\setlength{\itemsep}{5pt}
+  \item {\color{xanh}\bfseries GIỚI THIỆU}\\{\footnotesize\color{xam}Bài toán và cam kết}
+  \item {\color{xanh}\bfseries BỘ DỮ LIỆU}\\{\footnotesize\color{xam}Thu thập và làm sạch}
+  \item {\color{xanh}\bfseries PHƯƠNG PHÁP}\\{\footnotesize\color{xam}Quy trình, khung mô hình, chống rò rỉ}
+  \item {\color{xanh}\bfseries THĂM DÒ VÀ KIỂM ĐỊNH}\\{\footnotesize\color{xam}Phát hiện chính, tương quan, ANOVA}
 \end{enumerate}
-\column{0.42\textwidth}
-\begin{block}{Phân công trình bày}
-\small
-\textbf{Huy Lê}: mục 1--4\\
-\textbf{Trí Phan}: mục 5, 6, 8\\
-\textbf{Trí Đào}: mục 7 và demo
-\end{block}
+\column{0.46\textwidth}
+\begin{enumerate}\setcounter{enumi}{4}\setlength{\itemsep}{5pt}
+  \item {\color{xanh}\bfseries MÔ HÌNH DỰ ĐOÁN GIÁ}\\{\footnotesize\color{xam}OLS và các mô hình đối chứng}
+  \item {\color{xanh}\bfseries DASHBOARD VÀ KẾT LUẬN}\\{\footnotesize\color{xam}Khuyến nghị cho người mua, hạn chế}
+  \item {\color{xanh}\bfseries DEMO}
+\end{enumerate}
+\vspace{6pt}
+\hop{\textbf{Trình bày:} Huy Lê (1--4, phần thăm dò) \textperiodcentered{} Trí Phan (kiểm định, 5, kết luận) \textperiodcentered{} Trí Đào (dashboard, demo)}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Giới thiệu}
-\begin{frame}{Bài toán: người mua khó biết giá nào là hợp lý}
-\nguoi{Huy}
-\begin{itemize}
+% ================= 01 GIỚI THIỆU =================
+\chuyenmuc{01}{Giới thiệu}
+
+\begin{frame}{Người mua khó biết giá nào là hợp lý}{Giới thiệu \textperiodcentered{} Huy Lê}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}
   \item \textbf{Hai câu hỏi:} (1) yếu tố nào đi cùng giá và lượt bán? (2) một tin đăng có đang bán ở mức giá hợp lý không?
-  \item \textbf{Cách làm:} tự thu thập \num{1550} tin $\rightarrow$ làm sạch còn \num{1498} $\rightarrow$ thăm dò $\rightarrow$ kiểm định (Pearson, Spearman, Kendall, ANOVA) $\rightarrow$ hồi quy tuyến tính OLS trên log giá, hộp đen để kiểm chứng.
-  \item \textbf{Kết quả chính:} thương hiệu giải thích nhiều nhất khác biệt về giá ($\eta^2 = 0{,}344$); OLS đạt $R^2 = 0{,}562$ trên tập test, $0{,}478$ với shop mới.
+  \item \textbf{Cách làm:} tự thu thập \textrightarrow{} làm sạch \textrightarrow{} thăm dò \textrightarrow{} kiểm định (Pearson, Spearman, Kendall, ANOVA) \textrightarrow{} hồi quy tuyến tính OLS trên log giá, hộp đen để kiểm chứng.
 \end{itemize}
-\begin{alertblock}{Cam kết}
-\footnotesize Dữ liệu tự thu thập trên lazada.vn, không dựa trên dự án mẫu. Có dùng trợ lý AI Claude hỗ trợ code và đối chiếu số liệu; mọi kết quả do nhóm chạy lại và giải thích được.
-\end{alertblock}
+\vspace{6pt}
+\hop{\textbf{Cam kết.} Dữ liệu tự thu thập trên lazada.vn, không dựa trên dự án mẫu. Có dùng trợ lý AI Claude hỗ trợ code và đối chiếu số liệu; mọi kết quả do nhóm chạy lại và giải thích được.}
+\column{0.36\textwidth}
+\so{1.498 tin}{làm sạch từ 1.550 tin, 2 đợt (13/11 và 19/11/2026)}
+\vspace{3pt}{\color{xam!40}\rule{\linewidth}{0.4pt}}\vspace{2pt}
+\so{η² = 0,344}{thương hiệu giải thích nhiều nhất khác biệt về giá}
+\vspace{3pt}{\color{xam!40}\rule{\linewidth}{0.4pt}}\vspace{2pt}
+\so{R² = 0,562}{OLS trên tập test; 0,478 với shop chưa gặp}
+\end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Bộ dữ liệu}
-\begin{frame}{Thu thập: 2 đợt trên Lazada, dừng khi gặp captcha}
-\nguoi{Huy}
+% ================= 02 BỘ DỮ LIỆU =================
+\chuyenmuc{02}{Bộ dữ liệu}
+
+\begin{frame}{Thu thập 2 đợt, dừng khi gặp captcha}{Bộ dữ liệu \textperiodcentered{} Huy Lê}
 \begin{columns}[T]
-\column{0.5\textwidth}
-\begin{itemize}
+\column{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}
   \item \textbf{Đợt 1} (13/11/2026): 444 sản phẩm, từ khóa ``tai nghe bluetooth''.
-  \item \textbf{Đợt 2} (19/11/2026): thêm \num{1106} sản phẩm, 5 từ khóa.
+  \item \textbf{Đợt 2} (19/11/2026): thêm 1.106 sản phẩm, 5 từ khóa.
   \item Mỗi sản phẩm 2 bước: trang tìm kiếm + trang chi tiết (shop, đánh giá, phí ship, bảo hành, thông số).
   \item Nghỉ ngẫu nhiên 8--20 giây; gặp captcha thì dừng, không né.
 \end{itemize}
-\column{0.47\textwidth}
-\begin{itemize}
-  \item Trình duyệt tự động bị captcha $\rightarrow$ chuyển sang script JavaScript đọc chữ trong Chrome thật.
-  \item 28--29/11: lấy lại danh sách đợt 2 theo nguồn JSON của đợt 1 (khớp 788/\num{1106}); cào lại 149 trang chi tiết lỗi, được thêm 116.
-  \item Dữ liệu thô, nhật ký chạy, ảnh captcha được nộp kèm làm minh chứng.
+\column{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item Trình duyệt tự động bị captcha \textrightarrow{} chuyển sang script JavaScript đọc chữ trong Chrome thật.
+  \item 28--29/11: lấy lại danh sách đợt 2 theo nguồn JSON của đợt 1 (khớp 788/1.106); cào lại 149 trang chi tiết lỗi, được thêm 116.
 \end{itemize}
+\vspace{4pt}
+\hop{Dữ liệu thô, nhật ký chạy và ảnh chụp captcha được nộp kèm làm minh chứng.}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{Làm sạch: \num{1550}\,×\,80 $\rightarrow$ \num{1498}\,×\,66, chất lượng tăng ở cả 6 tiêu chí}
-\nguoi{Huy}
+\begin{frame}{Làm sạch: 1.550 × 80 \textrightarrow{} 1.498 × 66}{Bộ dữ liệu \textperiodcentered{} Huy Lê}
 \begin{columns}[T]
-\column{0.46\textwidth}
-\small
+\column{0.47\textwidth}
+\footnotesize
 \begin{tabular}{@{}lr@{}}
 \toprule
-Bước loại dòng & Số dòng \\
+\textbf{Bước loại dòng} & \textbf{Số dòng} \\
 \midrule
 Không có trang chi tiết & 37 \\
 Linh kiện, không phải tai nghe & 1 \\
 Tin đăng trùng & 13 \\
 Giá cực đoan (Kinera 77,2 triệu) & 1 \\
 \midrule
-Còn lại (đợt 1: 441; đợt 2: \num{1057}) & \num{1498} \\
+Còn lại (đợt 1: 441; đợt 2: 1.057) & \textbf{1.498} \\
 \bottomrule
 \end{tabular}
 
 \medskip
 333 shop; 55 cột số, 11 cột chữ. Ô trống giữ NaN kèm cờ \texttt{has\_*}; chỉ điền trung vị bên trong Pipeline, học từ train.
-\column{0.5\textwidth}
-\small
+\column{0.48\textwidth}
+\footnotesize
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Tiêu chí chất lượng & Trước (\%) & Sau (\%) \\
+\textbf{Tiêu chí chất lượng} & \textbf{Trước (\%)} & \textbf{Sau (\%)} \\
 \midrule
 Đầy đủ & 82,6 & 85,6 \\
 Duy nhất & 99,6 & 100,0 \\
@@ -140,71 +199,91 @@ Kịp thời & 60,4 & \alert{60,7} \\
 \end{tabular}
 
 \medskip
-\footnotesize Kịp thời vẫn thấp: hai đợt chụp ở hai ngày khác nhau, lượt bán bị Lazada làm tròn (``7.9K'').
+{\color{xam}Kịp thời vẫn thấp: hai đợt chụp ở hai ngày khác nhau, lượt bán bị Lazada làm tròn (``7.9K'').}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Quy trình phân tích}
-\begin{frame}{Quy trình: thăm dò song song kiểm định, chọn mô hình bằng CV theo shop}
-\nguoi{Huy}
+% ================= 03 PHƯƠNG PHÁP =================
+\chuyenmuc{03}{Phương pháp}
+
+\begin{frame}{Quy trình phân tích}{Phương pháp \textperiodcentered{} Huy Lê}
 \centering
-\includegraphics[width=0.86\textwidth]{hinh_00_quy_trinh.png}
-\nguon{hình nhóm tự vẽ, \texttt{bao\_cao/hinh/hinh\_00\_quy\_trinh.png}}
+\includegraphics[width=0.84\textwidth]{hinh_00_quy_trinh.png}\par
+{\footnotesize\color{xam}Chọn mô hình bằng cross-validation theo shop; tập test chỉ dùng một lần.}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Phân tích thăm dò}
-\begin{frame}{Thương hiệu lớn đắt hơn khoảng 3,2 lần nhưng không bán nhiều hơn}
-\nguoi{Huy}
+\begin{frame}{Khung mô hình OOP và chống rò rỉ}{Phương pháp \textperiodcentered{} Trí Phan}
+\begin{columns}[T]
+\column{0.5\textwidth}
 \centering
-\includegraphics[width=0.95\textwidth]{hinh_04_so_sanh_nhom_thuong_hieu.png}
-\begin{itemize}\small
-  \item Giá trung vị: thương hiệu lớn 476 nghìn, không thương hiệu 147 nghìn; lượt bán trung vị 25 so với 31,5.
+\begin{tikzpicture}[font=\scriptsize,
+  lop/.style={draw=xanh,fill=nenhop,rounded corners=1pt,inner sep=3pt,minimum width=24mm,align=center},
+  truu/.style={lop,dashed,fill=cam!10,draw=cam},
+  ->,>={Stealth[length=1.6mm]},draw=xanh]
+  \node[lop] (bien) at (0,0) {\texttt{BienSo}\\khai báo biến};
+  \node[lop] (mau) at (0,-1.3) {\texttt{MauCongThuc}\\công thức, lưu JSON};
+  \node[lop] (kho) at (0,-2.6) {\texttt{KhoCongThuc}\\M0 \textrightarrow{} M2c, nhật ký};
+  \node[truu] (mh) at (3.6,-1.3) {\texttt{MoHinhGia}\\(lớp trừu tượng)};
+  \node[lop,minimum width=20mm] (ols) at (2.6,-3.9) {\texttt{HoiQuyTuyenTinh}\\OLS (chính)};
+  \node[lop,minimum width=20mm] (hd) at (5.1,-3.9) {\texttt{HopDen}\\Random Forest};
+  \draw (bien) -- (mau); \draw (mau) -- (kho); \draw (mau) -- (mh);
+  \draw (mh) -- (ols); \draw (mh) -- (hd);
+\end{tikzpicture}
+\column{0.46\textwidth}
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item Mục tiêu $y = \log_{10}(\text{giá})$; hệ số $b$ đọc là \[\Delta\% = (10^{b} - 1)\times 100\%.\]
+  \item Bỏ giá gốc: $\rho = 0{,}944$ với giá (rò rỉ).
+  \item Chia trước mọi bước học: \texttt{tap} (1.198/300) và \texttt{tap\_shop} (1.191/307, không trùng shop).
+  \item Điền thiếu, chuẩn hóa, one-hot nằm trong Pipeline; test dùng một lần.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ================= 04 THĂM DÒ VÀ KIỂM ĐỊNH =================
+\chuyenmuc{04}{Thăm dò và kiểm định}
+
+\begin{frame}{Thương hiệu lớn đắt hơn, không bán hơn}{Phân tích thăm dò \textperiodcentered{} Huy Lê}
+\centering
+\includegraphics[width=0.84\textwidth]{hinh_04_so_sanh_nhom_thuong_hieu.png}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Giá trung vị gấp khoảng 3,2 lần: thương hiệu lớn 476 nghìn, không thương hiệu 147 nghìn; lượt bán trung vị 25 so với 31,5.
   \item Doanh số rất tập trung: 10\% sản phẩm chiếm 87,2\% lượt bán (Gini khoảng 0,91).
   \item LazMall không đồng nghĩa cao cấp: thương hiệu nhỏ 84\% là LazMall nhưng giá trung vị khoảng 170 nghìn.
 \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{Điểm 5,0 sao bị thổi phồng khi sản phẩm có ít đánh giá}
-\nguoi{Huy}
+\begin{frame}{Điểm 5,0 sao bị thổi phồng}{Phân tích thăm dò \textperiodcentered{} Huy Lê}
 \centering
-\includegraphics[width=0.9\textwidth]{hinh_05_diem_sao_theo_so_danh_gia.png}
-\begin{itemize}\small
+\includegraphics[width=0.78\textwidth]{hinh_05_diem_sao_theo_so_danh_gia.png}
+\begin{itemize}\setlength{\itemsep}{2pt}
   \item 76\% sản phẩm có 1--9 đánh giá đạt tròn 5,0 sao; nhóm từ 200 đánh giá chỉ 10\%, điểm hội tụ về khoảng 4,8.
   \item Giá chỉ tương quan âm yếu với lượt bán (Spearman $-0{,}17$), gần 0 trong từng đợt.
   \item \% giảm gắn với giá ($-0{,}45$) và dồn ở đúng 50\%, 23\%: nhãn ``-50\%'' chủ yếu là cách trình bày giá của hàng rẻ.
 \end{itemize}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Kiểm định}
-\begin{frame}{Ba hệ số tương quan cho cùng bức tranh, trừ khi dữ liệu lệch}
-\nguoi{Trí Phan}
+\begin{frame}{Ba hệ số tương quan}{Kiểm định \textperiodcentered{} Trí Phan}
 \centering
-\includegraphics[width=\textwidth]{hinh_07_heatmap_pearson_spearman_kendall.png}
+\includegraphics[width=0.95\textwidth]{hinh_07_heatmap_pearson_spearman_kendall.png}
 \begin{columns}[T]
-\column{0.5\textwidth}\small
+\column{0.5\textwidth}
 \textbf{Đi cùng log giá:} giờ pin $\rho = 0{,}529$; \% shop tích cực $0{,}488$; Bluetooth $0{,}410$; \% giảm $-0{,}450$.
-\column{0.48\textwidth}\small
+\column{0.46\textwidth}
 \textbf{Khác dấu:} sao -- lượt bán $r = +0{,}069$ nhưng $\rho = -0{,}248$ (31 sản phẩm dưới 4 sao kéo Pearson).
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{ANOVA một yếu tố: thương hiệu quyết định mặt bằng giá}
-\nguoi{Trí Phan}
+\begin{frame}{Thương hiệu quyết định mặt bằng giá}{ANOVA một yếu tố \textperiodcentered{} Trí Phan}
 \begin{columns}[c]
 \column{0.52\textwidth}
 \includegraphics[width=\textwidth]{hinh_08_ket_qua_10_anova.png}
-\column{0.46\textwidth}
-\small
+\column{0.44\textwidth}
+\footnotesize
 \begin{tabular}{@{}llr@{}}
 \toprule
-Biến & Yếu tố & $\eta^2$ \\
+\textbf{Biến} & \textbf{Yếu tố} & $\boldsymbol{\eta^2}$ \\
 \midrule
-log giá & thương hiệu & \textbf{0,344} \\
+log giá & thương hiệu & \alert{\textbf{0,344}} \\
 log giá & LazMall & 0,068 \\
 log lượt bán & nơi gửi & 0,077 \\
 log lượt bán & mức giảm giá & 0,137 \\
@@ -213,88 +292,51 @@ log lượt bán & khai thông tin & 0,053 \\
 \end{tabular}
 
 \medskip
-\footnotesize \texttt{stats.f\_oneway} với nhóm tự tách; Kruskal--Wallis cùng kết luận 10/10; Bonferroni không đổi kết luận nào. Mức giảm giá còn 0,051 khi bỏ 1 shop lớn.
+{\color{xam}\texttt{stats.f\_oneway} với nhóm tự tách; Kruskal--Wallis cùng kết luận 10/10; Bonferroni không đổi kết luận nào. Mức giảm giá còn 0,051 khi bỏ 1 shop lớn.}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{ANOVA hai yếu tố: tác động của LazMall đổi chiều theo thương hiệu}
-\nguoi{Trí Phan}
+\begin{frame}{LazMall đổi chiều theo thương hiệu}{ANOVA hai yếu tố \textperiodcentered{} Trí Phan}
 \begin{columns}[c]
 \column{0.5\textwidth}
 \includegraphics[width=\textwidth]{hinh_09_tuong_tac_thuong_hieu_lazmall.png}
-\column{0.48\textwidth}
-\small
-\begin{itemize}
+\column{0.46\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}
   \item Giá $\sim$ thương hiệu $\times$ LazMall: tương tác có ý nghĩa ($F = 20{,}1$).
   \item LazMall \textbf{đắt hơn} ở hàng không thương hiệu, \textbf{rẻ hơn} ở thương hiệu nhỏ, \textbf{không khác} ở thương hiệu lớn.
   \item Lượt bán $\sim$ nguồn hàng $\times$ mức khai thông tin ($F = 13{,}78$): hàng trong nước khai càng đủ thì bán càng cao.
-  \item Độ vững: tương tác thương hiệu $\times$ LazMall chỉ có ý nghĩa ở đợt 1 $\Rightarrow$ đọc thận trọng.
 \end{itemize}
+\hop{Độ vững: tương tác thương hiệu $\times$ LazMall chỉ có ý nghĩa ở đợt 1 \textrightarrow{} đọc thận trọng.}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Mô hình dự đoán giá}
-\begin{frame}{Khung mô hình hướng đối tượng và quy tắc chống rò rỉ}
-\nguoi{Trí Phan}
-\begin{columns}[T]
-\column{0.5\textwidth}
-\centering
-\begin{tikzpicture}[font=\scriptsize,
-  lop/.style={draw=xanh,fill=xanh!8,rounded corners=2pt,inner sep=3pt,minimum width=24mm,align=center},
-  truu/.style={lop,dashed,fill=cam!10,draw=cam},
-  ->,>={Stealth[length=1.6mm]}]
-  \node[lop] (bien) at (0,0) {\texttt{BienSo}\\khai báo biến};
-  \node[lop] (mau) at (0,-1.3) {\texttt{MauCongThuc}\\công thức, lưu JSON};
-  \node[lop] (kho) at (0,-2.6) {\texttt{KhoCongThuc}\\M0 $\rightarrow$ M2c, nhật ký};
-  \node[truu] (mh) at (3.6,-1.3) {\texttt{MoHinhGia}\\(lớp trừu tượng)};
-  \node[lop,minimum width=20mm] (ols) at (2.6,-3.9) {\texttt{HoiQuyTuyenTinh}\\OLS (chính)};
-  \node[lop,minimum width=20mm] (hd) at (5.1,-3.9) {\texttt{HopDen}\\Random Forest};
-  \draw (bien) -- (mau); \draw (mau) -- (kho); \draw (mau) -- (mh);
-  \draw (mh) -- (ols); \draw (mh) -- (hd);
-\end{tikzpicture}
-\column{0.48\textwidth}
-\small
-\begin{itemize}
-  \item Mục tiêu $y = \log_{10}(\text{giá})$; hệ số $b$ đọc là
-  \[\Delta\% = (10^{b} - 1)\times 100\%.\]
-  \item Bỏ giá gốc: $\rho = 0{,}944$ với giá (rò rỉ).
-  \item Chia trước mọi bước học: \texttt{tap} (\num{1198}/300) và \texttt{tap\_shop} (\num{1191}/307, không trùng shop).
-  \item Điền thiếu, chuẩn hóa, one-hot nằm trong \texttt{Pipeline}; test dùng một lần.
-\end{itemize}
-\end{columns}
-\end{frame}
+% ================= 05 MÔ HÌNH =================
+\chuyenmuc{05}{Mô hình dự đoán giá}
 
-% ---------------------------------------------------------------
-\begin{frame}{OLS M2c: thương hiệu lớn đắt hơn 131,4\% khi các yếu tố khác như nhau}
-\nguoi{Trí Phan}
+\begin{frame}{Thương hiệu lớn đắt hơn 131,4\%}{Mô hình OLS M2c \textperiodcentered{} Trí Phan}
 \begin{columns}[c]
-\column{0.4\textwidth}
+\column{0.38\textwidth}
 \centering
-\includegraphics[height=0.74\textheight]{hinh_10_he_so_ols_m2c.png}
+\includegraphics[height=0.7\textheight]{hinh_10_he_so_ols_m2c.png}
 \column{0.58\textwidth}
-\small
-\begin{itemize}
+\begin{itemize}\setlength{\itemsep}{3pt}
   \item M2c, 21 biến, chọn bằng CV theo shop (0,573): bỏ biến không ý nghĩa (F-test HC3), chặn phí ship ở 100 nghìn.
-  \item Mượn tên hãng lớn $+116{,}3\%$; bảo hành $\geq 12$ tháng $+57{,}3\%$; mỗi phiên bản Bluetooth $+20{,}0\%$; chống ồn $+19{,}1\%$; mỗi điểm \% giảm $-0{,}9\%$.
-  \item Phương sai không đồng nhất $\Rightarrow$ p-value dùng HC3; VIF lớn nhất 2,44.
-  \item Độ nhạy: bỏ 15 ngoại lai hoặc bỏ phí ship, 8 biến cốt lõi giữ dấu ($p \leq 0{,}0312$).
+  \item Khi các yếu tố khác như nhau: mượn tên hãng lớn $+116{,}3\%$; bảo hành $\geq 12$ tháng $+57{,}3\%$; mỗi phiên bản Bluetooth $+20{,}0\%$; chống ồn $+19{,}1\%$; mỗi điểm \% giảm $-0{,}9\%$.
+  \item Phương sai không đồng nhất \textrightarrow{} p-value dùng HC3; VIF lớn nhất 2,44.
 \end{itemize}
+\hop{Độ nhạy: bỏ 15 ngoại lai hoặc bỏ phí ship, 8 biến cốt lõi giữ dấu ($p \leq 0{,}0312$).}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\begin{frame}{So sánh mô hình: cây ``nhớ shop'', OLS được giữ theo quy tắc}
-\nguoi{Trí Phan}
+\begin{frame}{OLS được giữ theo quy tắc đặt trước}{Mô hình dự đoán giá \textperiodcentered{} Trí Phan}
 \begin{columns}[c]
-\column{0.56\textwidth}
-\small
+\column{0.55\textwidth}
+\footnotesize
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-$R^2$ (log10) & CV shop & Test & Shop mới \\
+\textbf{$R^2$ (log10)} & \textbf{CV shop} & \textbf{Test} & \textbf{Shop mới} \\
 \midrule
-\textbf{OLS M2c} & 0,573 & 0,562 & \textbf{0,478} \\
+\textbf{OLS M2c} & 0,573 & 0,562 & \alert{\textbf{0,478}} \\
 Cây quyết định & 0,430 & 0,612 & $-0{,}105$ \\
 Gradient Boosting & \textbf{0,597} & 0,707 & 0,425 \\
 Random Forest & 0,569 & 0,705 & 0,474 \\
@@ -302,104 +344,96 @@ Random Forest & 0,569 & 0,705 & 0,474 \\
 \end{tabular}
 
 \medskip
-\footnotesize
-\begin{itemize}
-  \item Quy tắc: chỉ thay OLS nếu hơn $\geq 0{,}03$ ở CV theo shop; GB chỉ hơn 0,025.
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Quy tắc đặt trước: chỉ thay OLS nếu hơn $\geq 0{,}03$ ở CV theo shop; GB chỉ hơn 0,025.
   \item Điểm yếu nói thật: với shop mới, sai số trung vị của OLS 61,3\%, GB 55,7\%, RF 47,5\%.
 \end{itemize}
-\column{0.42\textwidth}
+\column{0.41\textwidth}
 \includegraphics[width=\textwidth]{hinh_12_so_sanh_3_mo_hinh_cv.png}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Dashboard}
-\begin{frame}{Dashboard: người mua tự kiểm tra giá}
-\nguoi{Trí Đào}
+% ================= 06 DASHBOARD VÀ KẾT LUẬN =================
+\chuyenmuc{06}{Dashboard và kết luận}
+
+\begin{frame}{Người mua tự kiểm tra giá}{Dashboard \textperiodcentered{} Trí Đào}
 \begin{columns}[c]
 \column{0.62\textwidth}
 \includegraphics[width=\textwidth]{dashboard_trang3.png}
-\column{0.36\textwidth}
-\small
-\begin{itemize}
-  \item 3 trang: Thị trường $\rightarrow$ Yếu tố đi cùng giá $\rightarrow$ Giá có hợp lý không?
-  \item Mô hình hình sao: 1 bảng sự kiện (\num{1498}) + 8 bảng phân loại.
+\column{0.34\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 3 trang: Thị trường \textrightarrow{} Yếu tố đi cùng giá \textrightarrow{} Giá có hợp lý không?
+  \item Mô hình hình sao: 1 bảng sự kiện (1.498) + 8 bảng phân loại.
   \item DAX $\leftrightarrow$ Python: \textbf{72/72} số khớp (9 chỉ số $\times$ 8 bộ lọc).
-  \item Lọc \textbf{181} tin ``đắt hơn hẳn'', \textbf{155} tin ``rẻ hơn hẳn''.
 \end{itemize}
+\hop{Lọc \textbf{181} tin ``đắt hơn hẳn'' và \textbf{155} tin ``rẻ hơn hẳn''.}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Kết luận}
-\begin{frame}{Kết luận, khuyến nghị cho người mua và hạn chế}
-\nguoi{Trí Phan}
+\begin{frame}{Kết luận, khuyến nghị và hạn chế}{Kết luận \textperiodcentered{} Trí Phan}
 \begin{columns}[T]
-\column{0.5\textwidth}
-\begin{block}{Kết luận}
-\small
-\begin{itemize}
+\column{0.48\textwidth}
+{\color{xanh}\bfseries KẾT LUẬN}\par\vspace{2pt}
+\begin{itemize}\setlength{\itemsep}{2pt}
   \item Thương hiệu quyết định mặt bằng giá; giá và \% giảm hầu như không quyết định lượt bán.
   \item OLS giải thích khoảng 56\% biến động log giá (shop mới khoảng 48\%).
 \end{itemize}
-\end{block}
-\begin{alertblock}{Hạn chế}
-\small Liên hệ, không phải nhân quả; dữ liệu 2 thời điểm; mô hình không biết dòng cao cấp hay phổ thông.
-\end{alertblock}
-\column{0.47\textwidth}
-\begin{block}{Khuyến nghị}
-\small
-\begin{itemize}
+\vspace{6pt}
+\hop{\textbf{Hạn chế:} liên hệ, không phải nhân quả; dữ liệu 2 thời điểm; mô hình không biết dòng cao cấp hay phổ thông.}
+\column{0.48\textwidth}
+{\color{xanh}\bfseries KHUYẾN NGHỊ CHO NGƯỜI MUA}\par\vspace{2pt}
+\begin{itemize}\setlength{\itemsep}{2pt}
   \item Xem số lượt đánh giá, đừng chỉ nhìn 5,0 sao.
   \item Cảnh giác tin mượn tên hãng lớn và nhãn ``-50\%''.
   \item Thương hiệu lớn: chọn LazMall (giá gần bằng, lượt bán trung vị 32 so với 7).
   \item Nhãn ``đắt/rẻ hơn hẳn'' là gợi ý xem kỹ, không phải kết luận.
 \end{itemize}
-\end{block}
 \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------
-\section{Demo}
-\begin{frame}[standout]
-DEMO -- 5 phút\\[6pt]
-{\normalsize notebook 05 (lưu, tải lại mô hình) $\rightarrow$ Power BI 3 trang $\rightarrow$ đối chiếu 72/72 $\rightarrow$ workbook}
-\end{frame}
+% ================= 07 DEMO =================
+\chuyenmuc{07}{Demo}
 
-\begin{frame}[standout]
-Hỏi -- đáp
-\end{frame}
+% ================= CẢM ƠN =================
+{\setbeamertemplate{background}{\begin{tikzpicture}[remember picture,overlay]
+   \fill[xanh] (current page.south west) rectangle (current page.north east);
+   \node[anchor=south east,inner sep=0] at ([xshift=-0.9cm,yshift=0.8cm]current page.south east) {\includegraphics[height=1.9cm]{uit_trang.png}};
+ \end{tikzpicture}}
+\begin{frame}[plain]
+  \vspace*{2.6cm}
+  {\color{white}\fontsize{22}{26}\selectfont\bfseries CẢM ƠN THẦY VÀ CÁC BẠN ĐÃ LẮNG NGHE!\par}
+\end{frame}}
 
-% ---------------------------------------------------------------
+% ================= DỰ PHÒNG =================
 \appendix
-\begin{frame}{Dự phòng: 10 kiểm định ANOVA một yếu tố}
+\begin{frame}{10 kiểm định ANOVA một yếu tố}{Dự phòng}
 \scriptsize
 \centering
 \begin{tabular}{@{}llrrrl@{}}
 \toprule
-Mã & Giả thuyết & $n$ & $F$ & $\eta^2$ & Kết luận \\
+\textbf{Mã} & \textbf{Giả thuyết} & $\boldsymbol{n}$ & $\boldsymbol{F}$ & $\boldsymbol{\eta^2}$ & \textbf{Kết luận} \\
 \midrule
-H1 & log giá $\sim$ nhóm thương hiệu & \num{1498} & 391,89 & 0,344 & lớn, vững \\
-H2 & log giá $\sim$ LazMall & \num{1498} & 109,91 & 0,068 & trung bình \\
-H3 & log giá $\sim$ loại tai nghe & \num{1498} & 5,73 & 0,011 & nhỏ \\
-H4 & log lượt bán $\sim$ thương hiệu & \num{1382} & 7,86 & 0,011 & rất nhỏ, không vững \\
-H5 & log lượt bán $\sim$ LazMall & \num{1382} & 0,92 & 0,001 & không khác biệt \\
-H6 & log lượt bán $\sim$ nơi gửi & \num{1382} & 38,10 & 0,077 & trung bình, vững \\
-H7 & log lượt bán $\sim$ loại tai nghe & \num{1382} & 6,62 & 0,014 & nhỏ \\
-H8 & log lượt bán $\sim$ mức giảm giá & \num{1382} & 54,87 & 0,137 & bỏ 1 shop còn 0,051 \\
-H9 & log lượt bán $\sim$ khai thông tin & \num{1382} & 38,72 & 0,053 & vững \\
+H1 & log giá $\sim$ nhóm thương hiệu & 1.498 & 391,89 & 0,344 & lớn, vững \\
+H2 & log giá $\sim$ LazMall & 1.498 & 109,91 & 0,068 & trung bình \\
+H3 & log giá $\sim$ loại tai nghe & 1.498 & 5,73 & 0,011 & nhỏ \\
+H4 & log lượt bán $\sim$ thương hiệu & 1.382 & 7,86 & 0,011 & rất nhỏ, không vững \\
+H5 & log lượt bán $\sim$ LazMall & 1.382 & 0,92 & 0,001 & không khác biệt \\
+H6 & log lượt bán $\sim$ nơi gửi & 1.382 & 38,10 & 0,077 & trung bình, vững \\
+H7 & log lượt bán $\sim$ loại tai nghe & 1.382 & 6,62 & 0,014 & nhỏ \\
+H8 & log lượt bán $\sim$ mức giảm giá & 1.382 & 54,87 & 0,137 & bỏ 1 shop còn 0,051 \\
+H9 & log lượt bán $\sim$ khai thông tin & 1.382 & 38,72 & 0,053 & vững \\
 H10 & điểm sao $\sim$ thương hiệu & 986 & 7,95 & 0,016 & nhỏ \\
 \bottomrule
 \end{tabular}
 \nguon{\texttt{bao\_cao/bang/nb03\_anova\_1\_yeu\_to.csv}}
 \end{frame}
 
-\begin{frame}{Dự phòng: mô hình sai nhiều nhất ở hai đầu giá}
-\small
+\begin{frame}{Mô hình sai nhiều nhất ở hai đầu giá}{Dự phòng}
 \centering
+\footnotesize
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Nhóm giá (test \texttt{tap}) & $n$ & Sai số trung vị \\
+\textbf{Nhóm giá (test \texttt{tap})} & $\boldsymbol{n}$ & \textbf{Sai số trung vị} \\
 \midrule
 $\leq$ 124 nghìn & 79 & 52,8\% \\
 124--223 nghìn & 66 & 30,3\% \\

@@ -5,6 +5,11 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 18/12/2026 (tối) – Làm lại slide theo phong cách slide UIT (Trí Đào + Claude)
+- Theo bộ slide mẫu của Trí Đào (môn CS114, PDF xuất từ PowerPoint): lấy logo UIT (bìa 20 năm, logo xanh góc phải, logo trắng cho slide chuyển mục) và mã màu từ chính file mẫu (#1755A6, #F26828, #0E2F63) → `slides/logo/`.
+- Viết lại `slides/Nhom30_Slide_demo.tex` không dùng metropolis: bìa (nhãn cam "BÁO CÁO ĐỒ ÁN · NHÓM 30", tên đề tài xanh in hoa, 3 sinh viên, dải xanh "TP. Hồ Chí Minh, 12/2026 | DS111 · DS111.R11"), slide nội dung (viền xanh trên, tên trường + logo góc phải, nhãn cam mục · người trình bày, tiêu đề xanh in hoa + gạch cam, chân trang 3 khối có số trang), 7 slide chuyển mục nền xanh "01–07", ô nhấn nền xanh nhạt, con số lớn kiểu thẻ, slide "CẢM ƠN THẦY VÀ CÁC BẠN ĐÃ LẮNG NGHE!", 2 slide dự phòng. Font Calibri/Carlito, công thức Cambria Math. Nội dung giữ nguyên số đã kiểm.
+- 26 trang; xem từng slide, sửa: danh sách sinh viên chạm vạch cam, tiêu đề đè tên trường (thu hẹp vùng tiêu đề, rút gọn tiêu đề), số lớn dùng font toán. Rà số: mọi số đều có trong output.
+
 ## 18/12/2026 (sau) – Rà lại bản Word theo đúng mẫu của thầy (Trí Đào + Claude)
 - Trích toàn bộ chữ trong template, so từng yêu cầu. Đã đúng: bìa, header/footer (tên viết tắt như mẫu gợi ý), Heading 1/2 đúng tên mục, style BT/- G1/TLTK, thân bài 5–10 trang (10), không cảm ơn/tóm tắt/mục lục/code, tên file `Nhom30_Bao_cao.docx`, cam kết dữ liệu + AI ở đoạn 2 Giới thiệu, mô tả cột + các bước thu thập, hình quy trình tự vẽ, phụ lục phân công.
 - Sửa 6 chỗ lệch mẫu: (1) chú thích hình → style BT, căn giữa, nghiêng như "Hình 1. Quy trình PTDL" của mẫu; (2) chú thích bảng chuyển xuống **dưới bảng**, BT căn giữa nghiêng như "Bảng 1. Mô tả bộ dữ liệu…" của mẫu; (3) bỏ style tự tạo "Bang", chữ trong bảng dùng BT (cỡ 11, giãn đơn, căn trái) → file không còn style nào ngoài template; (4) bảng phụ lục phân công về đúng 3 cột STT | Thành viên | Nhiệm vụ; (5) TLTK [1] theo mẫu "Tên tiêu đề. Link: … (Ngày truy cập)", [6] thêm nơi ban hành và năm; (6) rút đoạn Giới thiệu cho gần "10 dòng/nửa trang".
