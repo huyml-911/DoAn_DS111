@@ -1,0 +1,11 @@
+﻿Giả thuyết,n,η²,p gốc,"Kết luận gốc (α=0,05)",p Bonferroni,Kết luận Bonferroni,p Holm,Kết luận Holm,Đổi kết luận?
+H1: Giá khác nhau giữa các nhóm thương hiệu,1498,0.3439484285352603,1.4492394008355988e-137,Có khác biệt,1.4492394008355988e-136,Có khác biệt,1.4492394008355988e-136,Có khác biệt,Không
+H2: Giá khác nhau giữa LazMall và shop thường,1498,0.068441808035545,7.277004525926041e-25,Có khác biệt,7.277004525926041e-24,Có khác biệt,5.821603620740833e-24,Có khác biệt,Không
+H3: Giá khác nhau giữa các loại tai nghe,1498,0.0113847367157218,0.0006702047404556,Có khác biệt,0.006702047404556001,Có khác biệt,0.0015013199389652,Có khác biệt,Không
+H4: Lượt bán khác nhau giữa các nhóm thương hiệu,1382,0.011273217039472,0.0004028171057976,Có khác biệt,0.0040281710579759995,Có khác biệt,0.0015013199389652,Có khác biệt,Không
+H5: Lượt bán khác nhau giữa LazMall và shop thường,1382,0.0006627562587767,0.3389033270797774,Không khác biệt,1.0,Không khác biệt,0.3389033270797774,Không khác biệt,Không
+H6: Lượt bán khác nhau theo nơi gửi hàng,1382,0.076597265307622,1.1807548324427862e-23,Có khác biệt,1.180754832442786e-22,Có khác biệt,8.265283827099504e-23,Có khác biệt,Không
+H7: Lượt bán khác nhau theo loại tai nghe,1382,0.014209926659379,0.0001931792498319,Có khác biệt,0.0019317924983189999,Có khác biệt,0.0009658962491594999,Có khác biệt,Không
+H8: Lượt bán khác nhau theo mức giảm giá,1382,0.1374836208281987,5.708738034780744e-43,Có khác biệt,5.7087380347807444e-42,Có khác biệt,5.13786423130267e-42,Có khác biệt,Không
+H9: Lượt bán khác nhau theo mức khai thông tin,1382,0.0531737279911497,4.3488240854397603e-17,Có khác biệt,4.3488240854397605e-16,Có khác biệt,2.609294451263856e-16,Có khác biệt,Không
+H10: Điểm sao khác nhau giữa các nhóm thương hiệu,986,0.0159201430898281,0.0003753299847413,Có khác biệt,0.003753299847413,Có khác biệt,0.0015013199389652,Có khác biệt,Không

@@ -1,0 +1,45 @@
+﻿buoc,cot,so_dong,mo_ta
+B1-chọn dòng,detail_status,37,"loại dòng pending/timeout/app_only: không có trang chi tiết, thiếu gần hết thuộc tính"
+B2-chọn dòng,product_type,1,"loại linh kiện thay thế (module Bluetooth, không phải tai nghe hoàn chỉnh)"
+B3-trùng lặp,trung_lap,13,"bỏ tin đăng lặp (trùng tên + shop với dòng phía trên), giữ tin đầu tiên"
+B3-bỏ cột,is_sponsored,1499,hằng số/rỗng
+B3-bỏ cột,in_stock,1499,hằng số/rỗng
+B3-bỏ cột,chat_response_rate,1499,hằng số/rỗng
+B3-bỏ cột,is_new_seller,1499,hằng số/rỗng
+B3-bỏ cột,co_chi_tiet,1499,hằng số/rỗng
+B3-bỏ cột,la_tai_nghe,1499,hằng số/rỗng
+B3-bỏ cột,trung_lap,1499,hằng số/rỗng
+B3-bỏ cột,star_5,1499,có dữ liệu < 15%
+B3-bỏ cột,star_4,1499,có dữ liệu < 15%
+B3-bỏ cột,star_3,1499,có dữ liệu < 15%
+B3-bỏ cột,star_2,1499,có dữ liệu < 15%
+B3-bỏ cột,star_1,1499,có dữ liệu < 15%
+B3-bỏ cột,connection,1499,có dữ liệu < 15%
+B3-bỏ cột,cod_available,1499,có dữ liệu < 15%
+B3-bỏ cột,n_promotions,1499,có dữ liệu < 15%
+B4-thời gian,crawl_time_vn,1058,đợt 2: đổi giờ UTC (ISO …Z) sang giờ Việt Nam
+B5-giảm giá,"discount_pct, original_price",147,"không có giá gốc/% giảm → không giảm giá: % giảm = 0, giá gốc = giá bán; thêm cờ has_discount"
+B5-loại tin,price,1,"loại tin Kinera Verdandi 77,2 triệu (gấp ~5 lần giá thứ hai, 0 lượt bán, 0 đánh giá) – quyết định nhóm 15/12"
+B5-ngoại lai,price_outlier,20,gắn cờ giá ngoài ngưỡng IQR trên log10(giá); giữ dòng
+B6-lượt bán,sold_num,22,"không hiện ""Đã bán"" và 0 đánh giá → 0 (cùng quy tắc script đã dùng cho đợt 2)"
+B6-lượt bán,"has_sold, sold_is_rounded, log_sold",116,"còn trống → NaN + cờ has_sold; cờ làm tròn ""K""; log10(1 + lượt bán)"
+B7-đánh giá,"rating_score, review_count",1498,dùng cặp trang chi tiết cho cả 2 đợt; điểm 0 khi chưa có đánh giá → NaN
+B7-log,log_reviews,1498,log10(1 + số đánh giá) vì có sản phẩm 0 đánh giá
+B8-suy luận,is_lazmall,283,đợt 2: is_lazmall = is_authentic_guarantee (đã kiểm chứng trên đợt 1 và ngoài mẫu theo shop); cờ lazmall_inferred
+B9-ngoại lai,battery_hours_clean,39,giờ pin < 2 hoặc > 100 → NaN; cờ battery_claim_invalid
+B9-hợp lệ,bluetooth_version_num,2,phiên bản Bluetooth ngoài [3;6] → NaN
+B9-hợp lệ,impedance_ohm,2,trở kháng ngoài [4;600] ohm (nhập nhầm đơn vị) → NaN
+B9-ngoại lai,n_variants_capped,19,số biến thể > 20 chặn ở 20
+B10-phân loại,product_group,35,sai danh mục → gán theo tên; gộp chụp tai (2 danh mục) và hở tai + một bên
+B10-thương hiệu,brand,20,"chuẩn hóa cách viết: erazer → Lenovo (dòng ERAZER của Lenovo), fiil → FIIL…"
+B10-thương hiệu,brand,1,OtterBox → Sennheiser (theo tên sản phẩm)
+B10-thương hiệu,brand,3,HTC → Lenovo (tên sản phẩm là Lenovo ERAZER)
+B10-thương hiệu,brand,74,thương hiệu trống (đợt 2) → No Brand (không suy từ tên vì không tách được hàng thật với hàng mượn tên); cờ brand_missing
+B10-thương hiệu,brand_group,1498,3 nhóm: không thương hiệu / nhỏ / lớn (danh sách ở mục A.3)
+B10-thương hiệu,name_mentions_big_brand,54,không thương hiệu nhưng tên có tên/dòng sản phẩm hãng lớn
+B10-phân loại,location_group,1498,"gộp: TP.HCM (2 cách viết) / Hà Nội / Tỉnh khác / Nước ngoài (China, HK, Hàn Quốc)"
+B10-phân loại,waterproof_group,700,"chuẩn hóa ""Có""/IPX4..8/ip54/IP67 → 3 nhóm + cấp IP dạng số; ""Not Rated"" → không khai báo"
+B10-nhất quán,has_warranty,3,"""Không bảo hành"" nhưng có số tháng → tin số tháng (cụ thể hơn), coi là có bảo hành"
+B10-tách số,response_minutes,672,"tách số phút từ ""Phản hồi nhanh: Trung bình X phút/giờ"""
+B11-đặc trưng,"kw_anc, kw_ai_dich, kw_man_hinh_led, kw_gaming, kw_chinh_hang",1498,"cờ từ khóa trong tên: chống ồn chủ động, AI dịch, màn hình/LED, gaming, tự ghi ""chính hãng"""
+B11-đặc trưng,so_thong_so_khai,1498,số thông số shop có khai (0–5)

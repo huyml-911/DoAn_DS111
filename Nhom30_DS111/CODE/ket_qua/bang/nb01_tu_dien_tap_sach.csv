@@ -1,0 +1,67 @@
+﻿cot,mo_ta,kieu,pct_co,so_gia_tri_khac
+item_id,Mã sản phẩm Lazada,object,100.0,1498
+name,Tên sản phẩm,object,100.0,1483
+brand,Thương hiệu đã sửa lỗi nhập liệu (xem B.10.2); trống → No Brand,object,100.0,205
+seller_name,Tên shop,object,100.0,333
+url,Đường dẫn sản phẩm,object,100.0,1498
+dot_thu_thap,"1 = listing 13/11/2026 (444 SP), 2 = listing 19/11/2026",int64,100.0,2
+search_query,Từ khóa tìm kiếm tìm ra sản phẩm,object,100.0,5
+search_page,Trang kết quả tìm kiếm (không dùng làm biến giải thích lượt bán vì Lazada xếp theo độ phổ biến → rò rỉ),Int64,100.0,12
+crawl_time_vn,Thời điểm lấy listing (giờ Việt Nam),datetime64[ns],100.0,79
+detail_lag_hours,Số giờ từ lúc lấy listing tới lúc lấy chi tiết,float64,100.0,57
+detail_status,ok (API) / ok_dom (đọc giao diện),object,100.0,2
+product_group,Loại tai nghe: Không dây (TWS) / Nhét tai / Chụp tai / Hở tai - một bên,object,100.0,4
+miscategorized,1 nếu shop đặt sai danh mục Lazada,int64,100.0,2
+brand_group,Không thương hiệu / Thương hiệu nhỏ / Thương hiệu lớn,object,100.0,3
+has_brand,1 nếu có thương hiệu thật,int64,100.0,2
+brand_missing,1 nếu shop không khai thương hiệu (đã coi là No Brand),int64,100.0,2
+name_mentions_big_brand,1 nếu không thương hiệu nhưng tên có tên/dòng sản phẩm hãng lớn (dấu hiệu nhái),int64,100.0,2
+location_group,Nơi gửi: TP.HCM / Hà Nội / Tỉnh khác / Nước ngoài,object,100.0,4
+is_overseas,1 nếu gửi từ nước ngoài,int64,100.0,2
+is_lazmall,"1 nếu shop LazMall (đợt 2 suy ra từ is_authentic_guarantee, B.8)",int64,100.0,2
+lazmall_inferred,1 nếu is_lazmall được suy ra,int64,100.0,2
+is_authentic_guarantee,"1 nếu có huy hiệu cam kết chính hãng (trùng is_lazmall, không dùng chung trong một mô hình)",Int64,100.0,2
+waterproof_group,Không khai báo / Có (không rõ cấp) / Có mã IP,object,100.0,3
+has_warranty,"1 có bảo hành, 0 ""Không bảo hành"", trống nếu không có thông tin",Int64,99.5,2
+price,Giá bán (VND),int64,100.0,838
+log_price,log10(giá),float64,100.0,838
+original_price,"Giá gốc (VND), không có thì = giá bán",float64,100.0,780
+discount_pct,% giảm (0 nếu không giảm),float64,100.0,88
+has_discount,1 nếu có giá gốc/giảm giá,int64,100.0,2
+price_outlier,"1 nếu log10(giá) ngoài ngưỡng IQR (B.5), vẫn giữ dòng",int64,100.0,2
+sold_num,"Lượt bán (quy từ chuỗi, có làm tròn ""K"")",float64,92.3,381
+log_sold,log10(lượt bán),float64,92.3,381
+has_sold,1 nếu Lazada có hiển thị lượt bán,int64,100.0,2
+sold_is_rounded,"1 nếu lượt bán bị làm tròn ""K""",int64,100.0,2
+rating_score,Điểm đánh giá TB trang chi tiết (trống nếu chưa có đánh giá),float64,65.8,21
+review_count,Số đánh giá trang chi tiết,float64,100.0,276
+log_reviews,log10(1 + số đánh giá),float64,100.0,276
+has_reviews,1 nếu có ít nhất 1 đánh giá,int64,100.0,2
+reviews_with_media,Số đánh giá có hình/video,float64,96.8,121
+review_tag_repurchase,Số đánh giá gắn nhãn 'Khách đã mua lại',float64,96.8,46
+positive_seller_rating,% đánh giá tích cực của shop,float64,98.6,21
+ship_on_time_rate,% giao trong 48h,float64,86.9,34
+store_sold_num,Tổng đã bán của shop,float64,84.7,263
+log_store_sold,log10(tổng đã bán của shop),float64,84.7,263
+shop_age_years,Số năm shop hoạt động,float64,46.7,13
+has_shop_age,1 nếu có hiển thị tuổi shop,int64,100.0,2
+repurchase_rate,% khách mua lại của shop,float64,68.8,49
+response_minutes,Thời gian phản hồi chat TB (phút),float64,44.9,24
+shipping_fee,Phí giao tiêu chuẩn (VND) tại thời điểm thu thập,float64,92.8,40
+bluetooth_version_num,Phiên bản Bluetooth [3;6],float64,75.6,10
+battery_hours_clean,Giờ pin hợp lệ [2;100],float64,29.2,53
+has_battery,1 nếu có giờ pin hợp lệ,int64,100.0,2
+battery_claim_invalid,1 nếu shop khai giờ pin phi lý (<2 hoặc >100),int64,100.0,2
+waterproof_ip,Cấp chống nước IP (chữ số thứ hai của mã IP),float64,10.1,6
+has_waterproof_info,1 nếu có khai chống nước,int64,100.0,2
+impedance_ohm,Trở kháng (ohm) [4;600],float64,61.5,28
+warranty_months,Thời gian bảo hành (tháng),float64,99.0,11
+has_warranty_months,1 nếu có số tháng bảo hành,int64,100.0,2
+n_variants,Số biến thể,Int64,100.0,32
+n_variants_capped,"Số biến thể, chặn trên ở 20",Int64,100.0,20
+so_thong_so_khai,"Số thông số shop có khai (Bluetooth, pin, chống nước, bảo hành, trở kháng): 0–5",int64,100.0,6
+kw_anc,"1 nếu tên có ""chống ồn chủ động""/ANC",int64,100.0,2
+kw_ai_dich,1 nếu tên quảng cáo tính năng AI dịch,int64,100.0,2
+kw_man_hinh_led,1 nếu tên có màn hình/LED/LCD,int64,100.0,2
+kw_gaming,1 nếu tên có gaming/chơi game/độ trễ thấp,int64,100.0,2
+kw_chinh_hang,"1 nếu tên tự ghi ""chính hãng""/original",int64,100.0,2

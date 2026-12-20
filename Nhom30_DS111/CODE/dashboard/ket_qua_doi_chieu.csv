@@ -1,0 +1,73 @@
+﻿ngu_canh,measure,gia_tri_python,gia_tri_power_bi,chenh_lech,khop
+Toàn bộ,Số sản phẩm,1498.0,1498.0,0.0,Có
+Toàn bộ,Số shop,333.0,333.0,0.0,Có
+Toàn bộ,Giá trung vị,223439.0,223439.0,0.0,Có
+Toàn bộ,Lượt bán trung vị,25.0,25.0,0.0,Có
+Toàn bộ,% LazMall,61.9493,61.94926568758344,3.4312416559600933e-05,Có
+Toàn bộ,% đạt 5 sao,44.1176,44.11764705882353,4.705882352595836e-05,Có
+Toàn bộ,Số tin đắt hơn hẳn,181.0,181.0,0.0,Có
+Toàn bộ,Số tin rẻ hơn hẳn,155.0,155.0,0.0,Có
+Toàn bộ,Tỉ số giá thật / dự đoán (trung vị),0.9455,0.9455,0.0,Có
+Đợt 1,Số sản phẩm,441.0,441.0,0.0,Có
+Đợt 1,Số shop,160.0,160.0,0.0,Có
+Đợt 1,Giá trung vị,105180.0,105180.0,0.0,Có
+Đợt 1,Lượt bán trung vị,87.0,87.0,0.0,Có
+Đợt 1,% LazMall,41.0431,41.043083900226755,1.6099773247901794e-05,Có
+Đợt 1,% đạt 5 sao,29.8795,29.87951807228916,1.8072289158510557e-05,Có
+Đợt 1,Số tin đắt hơn hẳn,41.0,41.0,0.0,Có
+Đợt 1,Số tin rẻ hơn hẳn,48.0,48.0,0.0,Có
+Đợt 1,Tỉ số giá thật / dự đoán (trung vị),0.877,0.877,0.0,Có
+Đợt 2,Số sản phẩm,1057.0,1057.0,0.0,Có
+Đợt 2,Số shop,241.0,241.0,0.0,Có
+Đợt 2,Giá trung vị,293000.0,293000.0,0.0,Có
+Đợt 2,Lượt bán trung vị,9.0,9.0,0.0,Có
+Đợt 2,% LazMall,70.6717,70.6717123935667,1.239356669202607e-05,Có
+Đợt 2,% đạt 5 sao,54.4658,54.46584938704028,4.938704027779295e-05,Có
+Đợt 2,Số tin đắt hơn hẳn,140.0,140.0,0.0,Có
+Đợt 2,Số tin rẻ hơn hẳn,107.0,107.0,0.0,Có
+Đợt 2,Tỉ số giá thật / dự đoán (trung vị),0.968,0.968,0.0,Có
+LazMall = 1,Số sản phẩm,928.0,928.0,0.0,Có
+LazMall = 1,Số shop,145.0,145.0,0.0,Có
+LazMall = 1,Giá trung vị,285000.0,285000.0,0.0,Có
+LazMall = 1,Lượt bán trung vị,25.0,25.0,0.0,Có
+LazMall = 1,% LazMall,100.0,100.0,0.0,Có
+LazMall = 1,% đạt 5 sao,51.4143,51.41430948419301,9.484193014941411e-06,Có
+LazMall = 1,Số tin đắt hơn hẳn,110.0,110.0,0.0,Có
+LazMall = 1,Số tin rẻ hơn hẳn,100.0,100.0,0.0,Có
+LazMall = 1,Tỉ số giá thật / dự đoán (trung vị),0.925,0.925,0.0,Có
+Loại = Không dây (TWS),Số sản phẩm,1052.0,1052.0,0.0,Có
+Loại = Không dây (TWS),Số shop,235.0,235.0,0.0,Có
+Loại = Không dây (TWS),Giá trung vị,208870.0,208870.0,0.0,Có
+Loại = Không dây (TWS),Lượt bán trung vị,28.0,28.0,0.0,Có
+Loại = Không dây (TWS),% LazMall,62.6426,62.6425855513308,1.4448669205080478e-05,Có
+Loại = Không dây (TWS),% đạt 5 sao,44.733,44.733044733044736,4.473304473862072e-05,Có
+Loại = Không dây (TWS),Số tin đắt hơn hẳn,105.0,105.0,0.0,Có
+Loại = Không dây (TWS),Số tin rẻ hơn hẳn,86.0,86.0,0.0,Có
+Loại = Không dây (TWS),Tỉ số giá thật / dự đoán (trung vị),0.948,0.948,0.0,Có
+Thương hiệu = Không thương hiệu,Số sản phẩm,512.0,512.0,0.0,Có
+Thương hiệu = Không thương hiệu,Số shop,139.0,139.0,0.0,Có
+Thương hiệu = Không thương hiệu,Giá trung vị,147372.0,147372.0,0.0,Có
+Thương hiệu = Không thương hiệu,Lượt bán trung vị,31.5,31.5,0.0,Có
+Thương hiệu = Không thương hiệu,% LazMall,19.3359,19.3359375,3.750000000124487e-05,Có
+Thương hiệu = Không thương hiệu,% đạt 5 sao,33.5294,33.52941176470588,1.1764705874384163e-05,Có
+Thương hiệu = Không thương hiệu,Số tin đắt hơn hẳn,55.0,55.0,0.0,Có
+Thương hiệu = Không thương hiệu,Số tin rẻ hơn hẳn,50.0,50.0,0.0,Có
+Thương hiệu = Không thương hiệu,Tỉ số giá thật / dự đoán (trung vị),0.9515,0.9515,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,Số sản phẩm,503.0,503.0,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,Số shop,114.0,114.0,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,Giá trung vị,170000.0,170000.0,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,Lượt bán trung vị,17.0,17.0,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,% LazMall,83.6978,83.69781312127238,1.3121272374405635e-05,Có
+Thương hiệu = Thương hiệu nhỏ,% đạt 5 sao,41.1765,41.17647058823529,2.941176470727669e-05,Có
+Thương hiệu = Thương hiệu nhỏ,Số tin đắt hơn hẳn,71.0,71.0,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,Số tin rẻ hơn hẳn,47.0,47.0,0.0,Có
+Thương hiệu = Thương hiệu nhỏ,Tỉ số giá thật / dự đoán (trung vị),0.917,0.917,0.0,Có
+Thương hiệu = Thương hiệu lớn,Số sản phẩm,483.0,483.0,0.0,Có
+Thương hiệu = Thương hiệu lớn,Số shop,99.0,99.0,0.0,Có
+Thương hiệu = Thương hiệu lớn,Giá trung vị,476000.0,476000.0,0.0,Có
+Thương hiệu = Thương hiệu lớn,Lượt bán trung vị,25.0,25.0,0.0,Có
+Thương hiệu = Thương hiệu lớn,% LazMall,84.472,84.472049689441,4.968944099914552e-05,Có
+Thương hiệu = Thương hiệu lớn,% đạt 5 sao,57.3529,57.35294117647059,4.117647058876628e-05,Có
+Thương hiệu = Thương hiệu lớn,Số tin đắt hơn hẳn,55.0,55.0,0.0,Có
+Thương hiệu = Thương hiệu lớn,Số tin rẻ hơn hẳn,58.0,58.0,0.0,Có
+Thương hiệu = Thương hiệu lớn,Tỉ số giá thật / dự đoán (trung vị),0.968,0.968,0.0,Có
