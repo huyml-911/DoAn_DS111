@@ -1,16 +1,16 @@
 % Slide thuyết trình đồ án DS111 – Nhóm 30 (bản demo, phong cách slide UIT – 18/12/2026)
 % Biên dịch (2 lần):  xelatex Nhom30_Slide_demo.tex
 % Mọi số lấy từ bản gọn báo cáo (bao_cao/noi_dung_gon/, đã rà với output notebook) và bao_cao/bang/*.csv.
-% Hình dùng trực tiếp ../bao_cao/hinh/; logo UIT ở slides/logo/.
+% Hình: thư mục hinh/ (Overleaf) hoặc ../bao_cao/hinh/ (repo); logo UIT ở slides/logo/.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{fontspec}
-\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{Carlito}}  % Carlito: bản tương đương Calibri có trong TeX Live
+\setsansfont{SourceSans3}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-RegularIt,BoldItalicFont=*-BoldIt]  % Source Sans 3 (có trong TeX Live/Overleaf); Carlito vẽ thiếu dấu mũ ở Ộ, Ệ
 \usefonttheme{professionalfonts}
 \usepackage{unicode-math}
 \IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}}{\setmathfont{Latin Modern Math}}  % như slide mẫu
 \usepackage{booktabs,tikz,xcolor,tcolorbox}
 \usetikzlibrary{positioning,arrows.meta,calc}
-\graphicspath{{../bao_cao/hinh/}{logo/}}
+\graphicspath{{hinh/}{logo/}{../bao_cao/hinh/}}  % hinh/: Overleaf; ../bao_cao/hinh/: chạy trong repo
 
 % ---------- màu theo slide mẫu UIT ----------
 \definecolor{xanh}{HTML}{1755A6}
@@ -117,14 +117,13 @@
   \item {\color{xanh}\bfseries DEMO}
 \end{enumerate}
 \vspace{6pt}
-\hop{\textbf{Trình bày:} Huy Lê (1--4, phần thăm dò) \textperiodcentered{} Trí Phan (kiểm định, 5, kết luận) \textperiodcentered{} Trí Đào (dashboard, demo)}
 \end{columns}
 \end{frame}
 
 % ================= 01 GIỚI THIỆU =================
 \chuyenmuc{01}{Giới thiệu}
 
-\begin{frame}{Người mua khó biết giá nào là hợp lý}{Giới thiệu \textperiodcentered{} Huy Lê}
+\begin{frame}{Người mua khó biết giá nào là hợp lý}{Giới thiệu}
 \begin{columns}[T]
 \column{0.58\textwidth}
 \begin{itemize}\setlength{\itemsep}{4pt}
@@ -145,7 +144,7 @@
 % ================= 02 BỘ DỮ LIỆU =================
 \chuyenmuc{02}{Bộ dữ liệu}
 
-\begin{frame}{Thu thập 2 đợt, dừng khi gặp captcha}{Bộ dữ liệu \textperiodcentered{} Huy Lê}
+\begin{frame}{Thu thập 2 đợt, dừng khi gặp captcha}{Bộ dữ liệu}
 \begin{columns}[T]
 \column{0.48\textwidth}
 \begin{itemize}\setlength{\itemsep}{4pt}
@@ -164,7 +163,7 @@
 \end{columns}
 \end{frame}
 
-\begin{frame}{Làm sạch: 1.550 × 80 \textrightarrow{} 1.498 × 66}{Bộ dữ liệu \textperiodcentered{} Huy Lê}
+\begin{frame}{Làm sạch: 1.550 × 80 \textrightarrow{} 1.498 × 66}{Bộ dữ liệu}
 \begin{columns}[T]
 \column{0.47\textwidth}
 \footnotesize
@@ -206,13 +205,13 @@ Kịp thời & 60,4 & \alert{60,7} \\
 % ================= 03 PHƯƠNG PHÁP =================
 \chuyenmuc{03}{Phương pháp}
 
-\begin{frame}{Quy trình phân tích}{Phương pháp \textperiodcentered{} Huy Lê}
+\begin{frame}{Quy trình phân tích}{Phương pháp}
 \centering
 \includegraphics[width=0.84\textwidth]{hinh_00_quy_trinh.png}\par
 {\footnotesize\color{xam}Chọn mô hình bằng cross-validation theo shop; tập test chỉ dùng một lần.}
 \end{frame}
 
-\begin{frame}{Khung mô hình OOP và chống rò rỉ}{Phương pháp \textperiodcentered{} Trí Phan}
+\begin{frame}{Khung mô hình OOP và chống rò rỉ}{Phương pháp}
 \begin{columns}[T]
 \column{0.5\textwidth}
 \centering
@@ -242,7 +241,7 @@ Kịp thời & 60,4 & \alert{60,7} \\
 % ================= 04 THĂM DÒ VÀ KIỂM ĐỊNH =================
 \chuyenmuc{04}{Thăm dò và kiểm định}
 
-\begin{frame}{Thương hiệu lớn đắt hơn, không bán hơn}{Phân tích thăm dò \textperiodcentered{} Huy Lê}
+\begin{frame}{Thương hiệu lớn đắt hơn, không bán hơn}{Phân tích thăm dò}
 \centering
 \includegraphics[width=0.84\textwidth]{hinh_04_so_sanh_nhom_thuong_hieu.png}
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -252,7 +251,7 @@ Kịp thời & 60,4 & \alert{60,7} \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Điểm 5,0 sao bị thổi phồng}{Phân tích thăm dò \textperiodcentered{} Huy Lê}
+\begin{frame}{Điểm 5,0 sao bị thổi phồng}{Phân tích thăm dò}
 \centering
 \includegraphics[width=0.78\textwidth]{hinh_05_diem_sao_theo_so_danh_gia.png}
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -262,7 +261,7 @@ Kịp thời & 60,4 & \alert{60,7} \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Ba hệ số tương quan}{Kiểm định \textperiodcentered{} Trí Phan}
+\begin{frame}{Ba hệ số tương quan}{Kiểm định}
 \centering
 \includegraphics[width=0.95\textwidth]{hinh_07_heatmap_pearson_spearman_kendall.png}
 \begin{columns}[T]
@@ -273,7 +272,7 @@ Kịp thời & 60,4 & \alert{60,7} \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{Thương hiệu quyết định mặt bằng giá}{ANOVA một yếu tố \textperiodcentered{} Trí Phan}
+\begin{frame}{Thương hiệu quyết định mặt bằng giá}{ANOVA một yếu tố}
 \begin{columns}[c]
 \column{0.52\textwidth}
 \includegraphics[width=\textwidth]{hinh_08_ket_qua_10_anova.png}
@@ -296,7 +295,7 @@ log lượt bán & khai thông tin & 0,053 \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{LazMall đổi chiều theo thương hiệu}{ANOVA hai yếu tố \textperiodcentered{} Trí Phan}
+\begin{frame}{LazMall đổi chiều theo thương hiệu}{ANOVA hai yếu tố}
 \begin{columns}[c]
 \column{0.5\textwidth}
 \includegraphics[width=\textwidth]{hinh_09_tuong_tac_thuong_hieu_lazmall.png}
@@ -313,7 +312,7 @@ log lượt bán & khai thông tin & 0,053 \\
 % ================= 05 MÔ HÌNH =================
 \chuyenmuc{05}{Mô hình dự đoán giá}
 
-\begin{frame}{Thương hiệu lớn đắt hơn 131,4\%}{Mô hình OLS M2c \textperiodcentered{} Trí Phan}
+\begin{frame}{Thương hiệu lớn đắt hơn 131,4\%}{Mô hình OLS M2c}
 \begin{columns}[c]
 \column{0.38\textwidth}
 \centering
@@ -328,7 +327,7 @@ log lượt bán & khai thông tin & 0,053 \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{OLS được giữ theo quy tắc đặt trước}{Mô hình dự đoán giá \textperiodcentered{} Trí Phan}
+\begin{frame}{OLS được giữ theo quy tắc đặt trước}{Mô hình dự đoán giá}
 \begin{columns}[c]
 \column{0.55\textwidth}
 \footnotesize
@@ -356,7 +355,7 @@ Random Forest & 0,569 & 0,705 & 0,474 \\
 % ================= 06 DASHBOARD VÀ KẾT LUẬN =================
 \chuyenmuc{06}{Dashboard và kết luận}
 
-\begin{frame}{Người mua tự kiểm tra giá}{Dashboard \textperiodcentered{} Trí Đào}
+\begin{frame}{Người mua tự kiểm tra giá}{Dashboard}
 \begin{columns}[c]
 \column{0.62\textwidth}
 \includegraphics[width=\textwidth]{dashboard_trang3.png}
@@ -370,7 +369,7 @@ Random Forest & 0,569 & 0,705 & 0,474 \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{Kết luận, khuyến nghị và hạn chế}{Kết luận \textperiodcentered{} Trí Phan}
+\begin{frame}{Kết luận, khuyến nghị và hạn chế}{Kết luận}
 \begin{columns}[T]
 \column{0.48\textwidth}
 {\color{xanh}\bfseries KẾT LUẬN}\par\vspace{2pt}
