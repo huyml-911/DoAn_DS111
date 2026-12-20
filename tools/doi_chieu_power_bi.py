@@ -15,7 +15,25 @@ import tempfile
 import pandas as pd
 
 GOC = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DLL = r'C:\Program Files\Microsoft Power BI Desktop\bin\Microsoft.PowerBI.AdomdClient.dll'
+
+def tim_dll():
+    """AdomdClient của Power BI: bản cài từ trang Microsoft (Program Files) hoặc bản Microsoft Store (WindowsApps)."""
+    ung_vien = [r'C:\Program Files\Microsoft Power BI Desktop\bin\Microsoft.PowerBI.AdomdClient.dll']
+    try:
+        noi_cai = subprocess.run(['powershell', '-NoProfile', '-Command',
+                                  '(Get-AppxPackage -Name Microsoft.MicrosoftPowerBIDesktop).InstallLocation'],
+                                 capture_output=True, text=True).stdout.strip()
+        if noi_cai:
+            ung_vien.append(os.path.join(noi_cai, 'bin', 'Microsoft.PowerBI.AdomdClient.dll'))
+    except OSError:
+        pass
+    for p in ung_vien:
+        if os.path.exists(p):
+            return p
+    sys.exit('Không thấy Microsoft.PowerBI.AdomdClient.dll: máy chưa cài Power BI Desktop?')
+
+
+DLL = tim_dll()
 # Ngữ cảnh lọc: lọc qua bảng Dim như slicer trên dashboard
 LOC = {
     'Toàn bộ': '',
@@ -31,9 +49,12 @@ DEM = {'Số sản phẩm', 'Số shop', 'Số tin đắt hơn hẳn', 'Số tin
 
 
 def cong_engine():
-    ds = glob.glob(os.path.expandvars(r'%LOCALAPPDATA%\Microsoft\Power BI Desktop\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt'))
+    ds = []
+    for goc in (r'%LOCALAPPDATA%\Microsoft\Power BI Desktop',              # bản cài từ trang Microsoft
+                r'%USERPROFILE%\Microsoft\Power BI Desktop Store App'):     # bản Microsoft Store
+        ds += glob.glob(os.path.expandvars(goc + r'\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt'))
     if not ds:
-        sys.exit('Không thấy Power BI đang mở: mở dashboard/DS111_Lazada_TaiNghe.pbix.pbip rồi chạy lại.')
+        sys.exit('Không thấy Power BI đang mở: mở dashboard/DS111_Lazada_TaiNghe.pbix rồi chạy lại.')
     ds.sort(key=os.path.getmtime)
     return open(ds[-1], encoding='utf-16-le', errors='ignore').read().strip('\x00\ufeff \r\n') or \
         open(ds[-1], encoding='utf-8', errors='ignore').read().replace('\x00', '').strip()

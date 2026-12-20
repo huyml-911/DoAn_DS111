@@ -59,7 +59,7 @@ Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy t
 | Dashboard 3 trang: Thị trường, Yếu tố đi cùng giá, Giá có hợp lý không | `dashboard/DS111_Lazada_TaiNghe.pbix` (bản nộp); `dashboard/DS111_Lazada_TaiNghe.pbix.pbip` (project, sửa được bằng văn bản) | thiết kế, DAX, cách dựng: `dashboard/THIET_KE_DASHBOARD.md`; ảnh: `bao_cao/hinh/dashboard_trang1–3.png` |
 | Dữ liệu cho dashboard (hình sao: 1 Fact, 8 Dim, 4 bảng kết quả) | `dashboard/du_lieu/*.csv` | tạo bằng `python src/xuat_power_bi.py` (tự kiểm tra khóa) |
 | Đối chiếu số | `dashboard/ket_qua_doi_chieu.csv` | `python tools/doi_chieu_power_bi.py` khi Power BI đang mở dashboard |
-| Workbook 13 sheet (từ điển, chất lượng, nhật ký làm sạch, kiểm định, mô hình, mẫu đối chiếu thô/sạch) | `bao_cao/Workbook_DS111_Lazada.xlsx` | tạo bằng `python tools/tao_workbook.py`; mọi ô là giá trị, không có công thức |
+| Workbook 13 sheet (từ điển, chất lượng, nhật ký làm sạch, kiểm định, mô hình, mẫu đối chiếu thô/sạch) | `bao_cao/Workbook_DS111_Lazada.xlsx` | tạo một lần bằng `_luu_tru/tools/tao_workbook.py`; mọi ô là giá trị, không có công thức |
 
 ## 5. Cách chạy
 
@@ -67,7 +67,6 @@ Môi trường: **Python 3.13** (bản 3.14 chưa cài được seaborn). Các l
 
 ```
 python -m pip install -r requirements.txt
-python -m pip install openpyxl          # chỉ cần cho tools/tao_workbook.py
 ```
 
 1. Chạy notebook theo thứ tự `01 → 02 → 03 → 04 → 05 → 06` (phải chạy 05 trước 06, vì 06 đọc công thức M2c do 05 lưu trong `Model/`):
@@ -76,12 +75,10 @@ python -m pip install openpyxl          # chỉ cần cho tools/tao_workbook.py
    python -m jupyter nbconvert --to notebook --execute --inplace 01_lam_sach_du_lieu.ipynb
    ```
    Có thể thay notebook 04 bằng `python src/tao_abt.py` (ra bảng đặc trưng giống hệt notebook 04).
-2. Bảng mô tả 16 cột và hình quy trình: `python tools/bang_mo_ta_du_lieu.py`, `python tools/ve_hinh_quy_trinh.py`.
-3. Dữ liệu cho dashboard: `python src/xuat_power_bi.py` (ghi `dashboard/du_lieu/`, tự kiểm tra khóa).
-4. Workbook: `python tools/tao_workbook.py` (ghi `bao_cao/Workbook_DS111_Lazada.xlsx`).
-5. Dashboard: mở `dashboard/DS111_Lazada_TaiNghe.pbix` bằng Power BI Desktop, bấm **Refresh**; khi dashboard đang mở, chạy `python tools/doi_chieu_power_bi.py` để đối chiếu số.
+2. Dữ liệu cho dashboard: `python src/xuat_power_bi.py` (ghi `dashboard/du_lieu/`, tự kiểm tra khóa).
+3. Dashboard: mở `dashboard/DS111_Lazada_TaiNghe.pbix` bằng Power BI Desktop, bấm **Refresh**; khi dashboard đang mở, chạy `python tools/doi_chieu_power_bi.py` để đối chiếu số.
 
-Kiểm tra tình trạng notebook, dữ liệu và checklist nộp bài: `python tools/kiem_tra_tien_do.py`.
+Các script chỉ chạy một lần để tạo file cho báo cáo (bảng mô tả dữ liệu, hình quy trình, workbook, ghép bản Word, kiểm tra tiến độ) đã chuyển vào `_luu_tru/tools/`; muốn chạy lại thì chép về `tools/` trước (đường dẫn trong script tính từ `tools/`).
 
 ## 6. Cấu trúc thư mục
 
@@ -93,7 +90,6 @@ DoAn_DS111/
 ├─ PHAN_CONG_CONG_VIEC.md     ← phân công, trạng thái
 ├─ TIEN_DO.md                 ← nhật ký theo ngày
 ├─ KICH_BAN_PHAN_TICH.md      ← kịch bản phân tích có mã
-├─ GOP_Y_NOTEBOOK_04.md       ← góp ý cho notebook 04
 ├─ NOTE DATASET.txt           ← ghi chú yêu cầu đồ án
 ├─ requirements.txt
 ├─ scraper/                   ← code cào dữ liệu, log, README mô tả cách cào
@@ -118,13 +114,14 @@ DoAn_DS111/
 │  ├─ bang/                   ← bảng notebook 01, 03 xuất ra (cho workbook)
 │  ├─ so_lieu/                ← bảng mô tả 16 cột cốt lõi
 │  └─ Workbook_DS111_Lazada.xlsx
-├─ docs/                      ← kế hoạch báo cáo/slide, hỏi–đáp, slide và kịch bản demo, tài liệu họp, hướng dẫn
-└─ tools/                     ← kiểm tra tiến độ, bảng mô tả, hình quy trình, tạo workbook, dựng/đối chiếu dashboard
+├─ docs/                      ← hỏi–đáp vấn đáp, slide và kịch bản demo
+├─ tools/                     ← doi_chieu_power_bi.py: đối chiếu số Power BI ↔ Python (chạy khi demo)
+└─ _luu_tru/                  ← file cũ / dùng một lần (ghi chú nội bộ, tiện ích lúc cào, script tạo file cho báo cáo); xem _luu_tru/README.md
 ```
 
 ### Hình cho báo cáo (`bao_cao/hinh/`)
 
-Các hình từ notebook được lưu tự động khi chạy notebook (hàm `luu_hinh` ở ô đầu mỗi notebook). Hình quy trình `hinh_00_quy_trinh.png` vẽ bằng `tools/ve_hinh_quy_trinh.py`; ảnh `dashboard_trang1–3.png` chụp từ Power BI.
+Các hình từ notebook được lưu tự động khi chạy notebook (hàm `luu_hinh` ở ô đầu mỗi notebook). Hình quy trình `hinh_00_quy_trinh.png` vẽ bằng `_luu_tru/tools/ve_hinh_quy_trinh.py`; ảnh `dashboard_trang1–3.png` chụp từ Power BI.
 
 | File | Nội dung | Notebook |
 |---|---|---|
