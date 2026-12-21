@@ -84,6 +84,8 @@ python -m pip install openpyxl          # chỉ cần cho tools/tao_workbook.py
 3. Dữ liệu cho dashboard: `python src/xuat_power_bi.py` (ghi `dashboard/du_lieu/`, tự kiểm tra khóa).
 4. Workbook: `python tools/tao_workbook.py` (ghi `bao_cao/Workbook_DS111_Lazada.xlsx`).
 5. Dashboard: mở `dashboard/DS111_Lazada_TaiNghe.pbix` bằng Power BI Desktop, bấm **Refresh**; khi dashboard đang mở, chạy `python tools/doi_chieu_power_bi.py` để đối chiếu số.
+6. Phân tích bổ sung: notebook `07_bo_sung_sai_so_va_bonferroni.ipynb` (sai số theo nhóm giá, Bonferroni/Holm cho 10 ANOVA, khoảng tin cậy tương quan).
+7. Demo dự đoán giá cho tin đăng mới: notebook `08_demo_tin_moi.ipynb` đọc 10 tin cào ngày 19–20/12 (`data/tin_moi/tin_moi_raw.json`), làm sạch và dự đoán bằng OLS M2c qua `tools/du_doan_tin_moi.py`, ghi `data/tin_moi/ket_qua_tin_moi.csv`. Ô mở Power BI (`os.startfile`) chỉ chạy khi demo, không chạy bằng "Run All".
 
 Kiểm tra tình trạng notebook, dữ liệu và checklist nộp bài: `python tools/kiem_tra_tien_do.py`.
 
