@@ -21,6 +21,10 @@ Bốn loại phân tích theo Bài 01: **mô tả** (EDA, notebook 02), **chẩn
 
 Cách cào, từng đợt, từng từ khóa: `scraper/README.md`. Từ điển dữ liệu: `data/raw/data_dictionary_lazada.csv`.
 
+**Link công khai (ghi trong báo cáo, tài liệu tham khảo [2] và [3]):**
+- Bộ dữ liệu (thô, đã làm sạch, từ điển dữ liệu): https://drive.google.com/drive/folders/1Qt5JwFgUKDeSqMfsnfHv5PjvHtQj4HHK?usp=sharing
+- Mã nguồn: https://github.com/huyml-911/DoAn_DS111 (gói nộp gọn: nhánh `NỘP`, thư mục `Nhom30_DS111/CODE` và `Nhom30_DS111/DATA`)
+
 ## 3. Câu hỏi và câu trả lời
 
 Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy từ output notebook đã chạy (n = 1498; câu hỏi về lượt bán dùng 1382 dòng có lượt bán). Đây là **liên hệ thống kê, không phải nhân quả**.
