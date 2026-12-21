@@ -5,6 +5,14 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 21/12/2026 – Thêm link dataset và code vào báo cáo, xuất PDF (Trí Đào + Claude)
+- Lý do: nhóm khác thuyết trình trước bị thầy trừ điểm vì báo cáo không gắn link dataset và gắn link không truy cập được. Template ghi: không làm rõ thông tin bộ dữ liệu thì bị trừ điểm.
+- Báo cáo (`bao_cao/Nhom30_Bao_cao.docx`, sửa trên bản Huy đã thêm trích dẫn): đoạn cam kết ở Giới thiệu ghi bộ dữ liệu chia sẻ công khai tại [2], code tại [3]; câu đầu Mô tả bộ dữ liệu thêm "(tải về tại [2])"; TLTK thêm [2] link Google Drive bộ dữ liệu, [3] link GitHub, các mục pandas, scikit-learn, slide môn học, SciPy, statsmodels dời thành [4]–[8]; ba link trong TLTK bấm được. Thân bài vẫn đúng 10 trang (Trang 1–10), tổng 14 trang.
+- Kiểm link: Drive mở được khi không đăng nhập (HTTP 200), tải ẩn danh 3 file csv đúng kích thước (2.564.446 / 9.968 / 855.736 byte). GitHub: lúc kiểm repo còn riêng tư (404) – **Huy phải chuyển repo sang Public** rồi mở lại bằng tab ẩn danh.
+- Nhánh `NỘP` của Huy (1 commit, 20/12 23:28): chạy lại `chay_toan_bo.py` từ dữ liệu thô trên bản chép, 8 bước, 299 giây, không lỗi; mọi bảng kết quả giống hệt bản commit và `main`.
+- Xuất `bao_cao/Nhom30_Bao_cao.pdf` từ bản Word (F3).
+- Còn lại: Huy public repo (nên đặt nhánh mặc định là `NỘP` để thầy bấm link thấy đúng gói nộp); tiêu đề hình "19 biến" (đúng là 21) ở notebook 06; slide 12 tiêu đề đè tên trường; câu cam kết AI ở slide 4.
+
 ## 18/12/2026 (tối) – Làm lại slide theo phong cách slide UIT (Trí Đào + Claude)
 - Theo bộ slide mẫu của Trí Đào (môn CS114, PDF xuất từ PowerPoint): lấy logo UIT (bìa 20 năm, logo xanh góc phải, logo trắng cho slide chuyển mục) và mã màu từ chính file mẫu (#1755A6, #F26828, #0E2F63) → `slides/logo/`.
 - Viết lại `slides/Nhom30_Slide_demo.tex` không dùng metropolis: bìa (nhãn cam "BÁO CÁO ĐỒ ÁN · NHÓM 30", tên đề tài xanh in hoa, 3 sinh viên, dải xanh "TP. Hồ Chí Minh, 12/2026 | DS111 · DS111.R11"), slide nội dung (viền xanh trên, tên trường + logo góc phải, nhãn cam mục · người trình bày, tiêu đề xanh in hoa + gạch cam, chân trang 3 khối có số trang), 7 slide chuyển mục nền xanh "01–07", ô nhấn nền xanh nhạt, con số lớn kiểu thẻ, slide "CẢM ƠN THẦY VÀ CÁC BẠN ĐÃ LẮNG NGHE!", 2 slide dự phòng. Font Calibri/Carlito, công thức Cambria Math. Nội dung giữ nguyên số đã kiểm.
