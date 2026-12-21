@@ -5,6 +5,13 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 21/12/2026 (tối) – Sửa tiêu đề hình "19 biến", đưa notebook 08 về main (Trí Đào + Claude)
+- Notebook 06 (ô vẽ hình so sánh 3 mô hình): tiêu đề gõ cứng "cùng 19 biến" (còn sót từ bản 19 biến cũ) → "cùng 21 biến". Chạy lại notebook 06 trên main: 0 ô lỗi, mọi output chữ giống hệt (chỉ khác thời gian thử tham số 49 → 60 giây), CV 0,624/0,573, 0,603/0,430, 0,714/0,597 không đổi. Xuất lại `bao_cao/hinh/hinh_12_so_sanh_3_mo_hinh_cv.png`.
+- Báo cáo: thay ảnh Hình 11 trong `bao_cao/Nhom30_Bao_cao.docx` bằng hình mới (cùng kích thước, chỉ thay ảnh nhúng), xuất lại PDF; thân bài vẫn 10 trang.
+- Nhánh `NỘP`: sửa cùng dòng trong `Nhom30_DS111/CODE/notebooks/06_so_sanh_mo_hinh.ipynb`, chạy lại bước 1, 4, 6 của `chay_toan_bo.py` (156 giây, không lỗi, số không đổi), xuất lại hình 12 (worktree `DoAn_DS111_NOP`, nhánh local `NOP-local`).
+- Notebook 08 (demo dự đoán giá tin mới, của Huy trên nhánh `Huy`): thử trên bản tách từ main – chạy không cần sửa, 0 ô lỗi, `data/tin_moi/ket_qua_tin_moi.csv` ra giống hệt bản của Huy (10/10 tin, sai số trung vị 46,3%). Mang sang main 4 file: notebook 08, `tools/du_doan_tin_moi.py`, `data/tin_moi/tin_moi_raw.json`, `data/tin_moi/ket_qua_tin_moi.csv`. README thêm bước 6 (notebook 07) và 7 (notebook 08).
+- Còn lại: Huy public repo + đặt nhánh mặc định `NỘP`; slide (để sau).
+
 ## 21/12/2026 – Thêm link dataset và code vào báo cáo, xuất PDF (Trí Đào + Claude)
 - Lý do: nhóm khác thuyết trình trước bị thầy trừ điểm vì báo cáo không gắn link dataset và gắn link không truy cập được. Template ghi: không làm rõ thông tin bộ dữ liệu thì bị trừ điểm.
 - Báo cáo (`bao_cao/Nhom30_Bao_cao.docx`, sửa trên bản Huy đã thêm trích dẫn): đoạn cam kết ở Giới thiệu ghi bộ dữ liệu chia sẻ công khai tại [2], code tại [3]; câu đầu Mô tả bộ dữ liệu thêm "(tải về tại [2])"; TLTK thêm [2] link Google Drive bộ dữ liệu, [3] link GitHub, các mục pandas, scikit-learn, slide môn học, SciPy, statsmodels dời thành [4]–[8]; ba link trong TLTK bấm được. Thân bài vẫn đúng 10 trang (Trang 1–10), tổng 14 trang.
