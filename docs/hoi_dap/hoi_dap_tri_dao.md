@@ -56,7 +56,7 @@ Có, hai lỗi:
 - Lưu ý: hệ số trên dashboard là mô hình **huấn luyện lại trên toàn bộ 1498 dòng**, nên hơi khác bảng hệ số **trên tập train** trong báo cáo (ví dụ thương hiệu lớn +126,9% so với +131,4%).
 
 **10. Workbook Excel dùng để làm gì? Sao không dùng công thức Excel?**
-- Workbook 13 sheet giúp người chấm xem toàn bộ đường đi của dữ liệu mà không cần chạy code: từ điển 80 cột thô → điểm chất lượng trước/sau → nhật ký 43 bước làm sạch → từ điển tập sạch → tương quan, ANOVA → đặc trưng, nhật ký thí nghiệm, hệ số, so sánh mô hình.
+- Workbook 18 sheet giúp người chấm xem toàn bộ đường đi của dữ liệu mà không cần chạy code: từ điển 80 cột thô → điểm chất lượng trước/sau → nhật ký 44 bước làm sạch → từ điển tập sạch → tương quan, ANOVA, hiệu chỉnh Bonferroni, khoảng tin cậy tương quan → đặc trưng, nhật ký thí nghiệm, hệ số, so sánh mô hình, sai số theo nhóm, dự đoán 10 tin mới → đối chiếu 72 số với Power BI.
 - Sheet 12 đặt **100 sản phẩm** chọn ngẫu nhiên (seed 42): giá trị thô bên cạnh giá trị sạch, ví dụ "63 Đã bán" → 63.
 - Mọi ô do Python ghi từ bảng notebook đã tính (`tools/tao_workbook.py`), không có công thức. Mở ở máy nào cũng ra cùng số, và không có hai nơi tính cùng một con số.
 

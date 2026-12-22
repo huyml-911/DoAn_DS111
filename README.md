@@ -63,7 +63,7 @@ Q1–Q8 lấy từ ô đầu của `notebooks/02_eda.ipynb`. Số liệu lấy t
 | Dashboard 3 trang: Thị trường, Yếu tố đi cùng giá, Giá có hợp lý không | `dashboard/DS111_Lazada_TaiNghe.pbix` (bản nộp); `dashboard/DS111_Lazada_TaiNghe.pbix.pbip` (project, sửa được bằng văn bản) | thiết kế, DAX, cách dựng: `dashboard/THIET_KE_DASHBOARD.md`; ảnh: `bao_cao/hinh/dashboard_trang1–3.png` |
 | Dữ liệu cho dashboard (hình sao: 1 Fact, 8 Dim, 4 bảng kết quả) | `dashboard/du_lieu/*.csv` | tạo bằng `python src/xuat_power_bi.py` (tự kiểm tra khóa) |
 | Đối chiếu số | `dashboard/ket_qua_doi_chieu.csv` | `python tools/doi_chieu_power_bi.py` khi Power BI đang mở dashboard |
-| Workbook 13 sheet (từ điển, chất lượng, nhật ký làm sạch, kiểm định, mô hình, mẫu đối chiếu thô/sạch) | `bao_cao/Workbook_DS111_Lazada.xlsx` | tạo bằng `python tools/tao_workbook.py`; mọi ô là giá trị, không có công thức |
+| Workbook 18 sheet (từ điển, chất lượng, nhật ký làm sạch, kiểm định, mô hình, mẫu đối chiếu thô/sạch, Bonferroni, khoảng tin cậy tương quan, sai số theo nhóm, dự đoán tin mới, đối chiếu Power BI) | `bao_cao/Workbook_DS111_Lazada.xlsx` | tạo bằng `python tools/tao_workbook.py`; mọi ô là giá trị, không có công thức |
 
 ## 5. Cách chạy
 
