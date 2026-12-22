@@ -1,7 +1,8 @@
-"""Tạo workbook Excel của đồ án (13 sheet) từ các bảng notebook đã ghi sẵn – không tính lại số.
+"""Tạo workbook Excel của đồ án (18 sheet) từ các bảng notebook đã ghi sẵn – không tính lại số.
 
 Chạy ở thư mục gốc repo:  python tools/tao_workbook.py
-Cần chạy trước: notebook 01, 03 (ghi bao_cao/bang/), 05, 06 (Model/), tools/bang_mo_ta_du_lieu.py, src/xuat_power_bi.py.
+Cần chạy trước: notebook 01, 03 (ghi bao_cao/bang/), 05, 06 (Model/), 07, 08, tools/bang_mo_ta_du_lieu.py, src/xuat_power_bi.py,
+tools/doi_chieu_power_bi.py (dashboard/ket_qua_doi_chieu.csv).
 Đầu ra: bao_cao/Workbook_DS111_Lazada.xlsx. Mọi ô là giá trị (không có công thức), mở ở máy nào cũng ra cùng số.
 """
 import os
@@ -44,6 +45,19 @@ SHEET = [
      [('dashboard/du_lieu/Ref_HeSo_OLS.csv', None)], 'Trí Phan', 'Mô hình'),
     ('11_So_sanh_mo_hinh', 'Hồi quy tuyến tính / cây quyết định / Gradient Boosting: CV trên train và test (notebook 06)',
      [('dashboard/du_lieu/Ref_SoSanhMoHinh.csv', None)], 'Trí Phan', 'Mô hình'),
+]
+# Sheet 13–17: kết quả bổ sung (notebook 07, 08) và đối chiếu dashboard, thêm sau sheet 12
+SHEET_BO_SUNG = [
+    ('13_Bonferroni', 'Hiệu chỉnh Bonferroni và Holm cho 10 ANOVA một yếu tố: không kết luận nào đổi (notebook 07)',
+     [('bao_cao/bang/nb07_anova_bonferroni_holm.csv', None)], 'Trí Đào', 'Kiểm định'),
+    ('14_KTC_tuong_quan', 'Khoảng tin cậy 95% của 13 cặp tương quan: Fisher z và bootstrap 2000 lần (notebook 07)',
+     [('bao_cao/bang/nb07_khoang_tin_cay_tuong_quan.csv', None)], 'Trí Đào', 'Kiểm định'),
+    ('15_Sai_so_theo_nhom', 'Sai số trung vị % của OLS M2c trên tập test theo nhóm giá và nhóm thương hiệu (notebook 07)',
+     [('bao_cao/bang/nb07_sai_so_theo_nhom.csv', None)], 'Trí Đào', 'Mô hình'),
+    ('16_Du_doan_tin_moi', 'Dự đoán giá cho 10 tin đăng mới lấy ngày 19/12/2026, ngoài bộ dữ liệu (notebook 08)',
+     [('data/tin_moi/ket_qua_tin_moi.csv', None)], 'Huy Lê', 'Mô hình'),
+    ('17_Doi_chieu_PowerBI', 'Đối chiếu 9 chỉ số × 8 bộ lọc giữa measure DAX của Power BI và Python (72/72 khớp)',
+     [('dashboard/ket_qua_doi_chieu.csv', None)], 'Trí Đào', 'Dashboard'),
 ]
 # Sheet 12: cặp (cột thô, cột sạch) để người đọc thấy làm sạch đã đổi gì
 CAP_DOI_CHIEU = [('price', 'price'), ('discount_raw', 'discount_pct'), ('sold_raw', 'sold_num'), ('rating_score', 'rating_score'),
@@ -98,28 +112,32 @@ def mau_doi_chieu():
     return gop[cot]
 
 
+def tao_sheet(wb, ten, tieu_de, khoi, kiem):
+    ws = wb.create_sheet(ten)
+    ws['A1'] = tieu_de
+    ws['A1'].font = Font(bold=True, size=13)
+    dong = 3
+    for p, chu_thich in khoi:
+        bang = doc(p)
+        if chu_thich:
+            ws.cell(row=dong, column=1, value=chu_thich).font = Font(bold=True, italic=True)
+            dong += 1
+        dau = dong
+        dong = ghi_bang(ws, bang, dong)
+        kiem.append((ten, p, len(bang), dong - dau - 2))
+    ws.freeze_panes = 'A4' if len(khoi) == 1 else None
+    if len(khoi) == 1:
+        ws.auto_filter.ref = f'A3:{get_column_letter(ws.max_column)}{ws.max_row}'
+    can_cot(ws)
+
+
 def main():
     wb = Workbook()
     muc_luc = wb.active
     muc_luc.title = '00_Muc_luc'
     kiem = []
     for ten, tieu_de, khoi, nguoi, nhom in SHEET:
-        ws = wb.create_sheet(ten)
-        ws['A1'] = tieu_de
-        ws['A1'].font = Font(bold=True, size=13)
-        dong = 3
-        for p, chu_thich in khoi:
-            bang = doc(p)
-            if chu_thich:
-                ws.cell(row=dong, column=1, value=chu_thich).font = Font(bold=True, italic=True)
-                dong += 1
-            dau = dong
-            dong = ghi_bang(ws, bang, dong)
-            kiem.append((ten, p, len(bang), dong - dau - 2))
-        ws.freeze_panes = 'A4' if len(khoi) == 1 else None
-        if len(khoi) == 1:
-            ws.auto_filter.ref = f'A3:{get_column_letter(ws.max_column)}{ws.max_row}'
-        can_cot(ws)
+        tao_sheet(wb, ten, tieu_de, khoi, kiem)
     # Sheet 12
     ws = wb.create_sheet('12_Mau_doi_chieu')
     ws['A1'] = f'{SO_MAU} sản phẩm chọn ngẫu nhiên (seed 42): giá trị thô bên cạnh giá trị sau làm sạch, ghép theo item_id'
@@ -128,6 +146,10 @@ def main():
     ghi_bang(ws, bang, 3); ws.freeze_panes = 'B4'; can_cot(ws)
     kiem.append(('12_Mau_doi_chieu', 'data/raw + data/clean', SO_MAU, len(bang)))
     SHEET.append(('12_Mau_doi_chieu', ws['A1'].value, [('data/raw/lazada_tai_nghe_1500.csv + data/clean/lazada_tai_nghe_clean.csv', None)], 'Huy Lê', 'Làm sạch'))
+    # Sheet 13–17
+    for ten, tieu_de, khoi, nguoi, nhom in SHEET_BO_SUNG:
+        tao_sheet(wb, ten, tieu_de, khoi, kiem)
+    SHEET.extend(SHEET_BO_SUNG)
 
     # Sheet 00: mục lục
     m = muc_luc
@@ -137,9 +159,10 @@ def main():
     thong_tin = [
         ('Nhóm', 'Trí Đào, Trí Phan, Huy Lê'),
         ('Dữ liệu', f'Tự cào từ lazada.vn, 2 đợt (13/11 và 19/11/2026): thô {len(_raw)} dòng × {_raw.shape[1]} cột → tập sạch {len(_sach)} dòng × {_sach.shape[1]} cột'),
-        ('Mã nguồn', 'https://github.com/huyml-911/DoAn_DS111 (notebook 01–06, src/, tools/)'),
+        ('Mã nguồn', 'https://github.com/huyml-911/DoAn_DS111 (notebook 01–08, src/, tools/)'),
+        ('Bộ dữ liệu', 'https://drive.google.com/drive/folders/1Qt5JwFgUKDeSqMfsnfHv5PjvHtQj4HHK?usp=sharing (thô, đã làm sạch, từ điển dữ liệu)'),
         ('Cách tạo', f'python tools/tao_workbook.py – ngày tạo {date.today():%d/%m/%Y}. Mọi số do Python ghi từ bảng notebook đã tính, không có công thức Excel'),
-        ('Cách đọc', 'Mỗi sheet một bước của quy trình: hiểu dữ liệu → làm sạch → kiểm định → mô hình. Cột "Nguồn" cho biết số lấy từ đâu để kiểm lại'),
+        ('Cách đọc', 'Mỗi sheet một bước của quy trình: hiểu dữ liệu → làm sạch → kiểm định → mô hình → dashboard. Cột "Nguồn" cho biết số lấy từ đâu để kiểm lại'),
     ]
     for i, (k, v) in enumerate(thong_tin, 3):
         m.cell(row=i, column=1, value=k).font = Font(bold=True)
