@@ -31,6 +31,3 @@ slides/*.xdv
 slides/*.synctex.gz
 bao_cao/nhap/_*
 ~$*
-
-# moi truong Python rieng de chay lai notebook
-.venv/

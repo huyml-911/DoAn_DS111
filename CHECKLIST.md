@@ -57,7 +57,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 - [x] **A4** Giữ hay bỏ tin Kinera 77,2 triệu (✅ 15/12: **BỎ** – loại ở notebook 01 mục B.5, chạy lại notebook 01–06, cập nhật mọi số) — Ai: cả nhóm (họp) — Hạn: 14/12
 - [x] **A5** Câu cam kết dùng AI (ghi ở mục Giới thiệu và slide 3) (✅ 15/12: **GIỮ** câu cam kết ghi cụ thể – bản Huy viết trong mục 1, bỏ câu tham khảo [2] theo A6) — Ai: cả nhóm (họp) — Hạn: 14/12
 - [x] **A6** Có ghi đã tham khảo cách tổ chức repo của nhóm khác không (✅ 15/12: **KHÔNG ghi** – bỏ câu tham khảo và mục [2] trong mục 1, tài liệu tham khảo) — Ai: cả nhóm (họp) — Hạn: 14/12
-- [x] **A0** Tài liệu họp 14/12: bảng điền thông tin, đề xuất cho A4 và A6, 2 bản nháp câu cam kết AI — Ai: Claude, Trí Đào chủ trì — Hạn: 14/12 — Bằng chứng: `_luu_tru/docs/hop_nhom_14_12.md`
+- [x] **A0** Tài liệu họp 14/12: bảng điền thông tin, đề xuất cho A4 và A6, 2 bản nháp câu cam kết AI — Ai: Claude, Trí Đào chủ trì — Hạn: 14/12 — Bằng chứng: `docs/hop_nhom_14_12.md`
 
 ## B–E. Nội dung báo cáo (bản nháp Markdown, chưa đổ vào template)
 - [x] **C** Bảng mô tả 16 cột cốt lõi, tính bằng code — Ai: Claude — Bằng chứng: `bao_cao/so_lieu/bang_mo_ta_du_lieu.md`
@@ -84,7 +84,7 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 
 ## L–M. Workbook Excel
 - [x] **L1** Thêm `luu_bang` vào notebook 01, 03 (bảng mô hình đã có sẵn trong `Model/`, `models/`) và chạy lại — Ai: Claude — Bằng chứng: `bao_cao/bang/*.csv`
-- [x] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `_luu_tru/tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
+- [x] **L2** Script ghép 13 sheet — Ai: Claude — Hạn: 14/12 — Bằng chứng: `tools/tao_workbook.py`, `bao_cao/Workbook_DS111_Lazada.xlsx`
 - [x] **M** Rà nội dung từng sheet, viết sheet 00 mục lục (✅ 15/12: Huy rà đủ 13 sheet, gồm cả sheet 08–11 thay Trí Phan – Trí Đào xác nhận) — Ai: Huy Lê (sheet 00–07, 12), Trí Phan (sheet 08–11) — Hạn: 16/12
 
 ## F–H. Sản phẩm nộp
