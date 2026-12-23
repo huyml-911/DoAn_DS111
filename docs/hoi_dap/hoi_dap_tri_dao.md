@@ -58,7 +58,7 @@ Có, hai lỗi:
 **10. Workbook Excel dùng để làm gì? Sao không dùng công thức Excel?**
 - Workbook 18 sheet giúp người chấm xem toàn bộ đường đi của dữ liệu mà không cần chạy code: từ điển 80 cột thô → điểm chất lượng trước/sau → nhật ký 44 bước làm sạch → từ điển tập sạch → tương quan, ANOVA, hiệu chỉnh Bonferroni, khoảng tin cậy tương quan → đặc trưng, nhật ký thí nghiệm, hệ số, so sánh mô hình, sai số theo nhóm, dự đoán 10 tin mới → đối chiếu 72 số với Power BI.
 - Sheet 12 đặt **100 sản phẩm** chọn ngẫu nhiên (seed 42): giá trị thô bên cạnh giá trị sạch, ví dụ "63 Đã bán" → 63.
-- Mọi ô do Python ghi từ bảng notebook đã tính (`tools/tao_workbook.py`), không có công thức. Mở ở máy nào cũng ra cùng số, và không có hai nơi tính cùng một con số.
+- Mọi ô do Python ghi từ bảng notebook đã tính (`_luu_tru/tools/tao_workbook.py`), không có công thức. Mở ở máy nào cũng ra cùng số, và không có hai nơi tính cùng một con số.
 
 **11. (Dự phòng) Nhóm có dùng AI không, dùng vào việc gì?**
 Trả lời đúng theo câu cam kết đã chốt ở buổi họp 14/12 (`docs/hop_nhom_14_12.md` mục 3). Ví dụ: có dùng Claude hỗ trợ viết script xuất dữ liệu, gợi ý DAX và bố cục dashboard, soạn bản nháp. Sau đó nhóm tự dựng, chạy, đối chiếu 72 số và chịu trách nhiệm về kết quả.

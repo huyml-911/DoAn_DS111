@@ -14,6 +14,8 @@
 
 ## 1. Các file trong thư mục `scraper/`
 
+> **19/12/2026:** các tiện ích chỉ dùng lúc cào (`lazada_scraper_v1_requests.py`, `watch_downloads*.sh`, `mo_chrome_thu_cong.bat`, `cap_nhat_tien_do.py`, `tien_do_1500.py`, `tien_do.txt`, `xem_tien_do*.bat`) và các file trạng thái / hàng chờ / sao lưu trong `data/raw/details_dom/` đã chuyển sang `_luu_tru/` (giữ nguyên đường dẫn con). Bảng dưới mô tả đúng như lúc cào.
+
 | File | Vai trò |
 |---|---|
 | `lazada_scraper.py` | Script Python chính (Playwright + Google Chrome, profile riêng `chrome_profile/`). Chế độ `--listing-only` lấy danh sách từ trang tìm kiếm; chế độ mặc định / `--fill-details` lấy chi tiết qua trình duyệt tự động. Có resume theo `item_id`. |
