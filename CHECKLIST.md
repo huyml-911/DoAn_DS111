@@ -89,20 +89,20 @@ Ai cũng phải: viết 10 câu hỏi–đáp về phần mình (H), rà số tr
 
 ## F–H. Sản phẩm nộp
 - [x] **F1** Đổ nội dung vào đúng file template của thầy (giữ style) (✅ 18/12: `bao_cao/Nhom30_Bao_cao.docx` tạo bằng `python -X utf8 tools/tao_bao_cao_word.py` từ bản gọn + đúng file template: bìa Nhóm 30 – DS111.R11, 3 thành viên KHMT; header DS111, footer tên nhóm + số trang; **thân bài 10 trang** (Trang 1–10), TLTK + phụ lục 3 trang sau; Huy, Trí Phan chưa đọc lại bản gọn – sửa xong thì chạy lại script) — Ai: Claude, Trí Đào kiểm tra — Hạn: 18/12 — Bằng chứng: `bao_cao/*_Bao_cao.docx`
-- [ ] **F2** Kiểm tra 5–10 trang, không có code trong thân bài, tài liệu tham khảo đúng style — Ai: cả nhóm — Hạn: 19/12
+- [x] **F2** Kiểm tra 5–10 trang, không có code trong thân bài, tài liệu tham khảo đúng style (✅ hoàn thành trước hạn nộp 22/12) — Ai: cả nhóm — Hạn: 19/12
 - [x] **F3** Xuất PDF (✅ 21/12: `bao_cao/Nhom30_Bao_cao.pdf` xuất từ bản Word đã thêm link dataset [2] và code [3]) — Ai: Trí Đào — Hạn: 21/12 — Bằng chứng: `bao_cao/*_Bao_cao.pdf`
-- [ ] **G** Slide (khoảng 15 slide, 10 phút) (16/12: **bản demo Beamer** `slides/Nhom30_Slide_demo.pdf` – 17 slide + 2 dự phòng, ghi người trình bày từng slide; Huy, Trí Phan góp ý slide phần mình; Huy gộp, chốt bản cuối) — Ai: mỗi người làm slide phần mình; Huy Lê gộp và thống nhất giao diện — Hạn: 20/12 — Bằng chứng: `bao_cao/*_Slide.pptx`
+- [x] **G** Slide (✅ 22/12: `slides/Nhom30_Slide.pdf` theo phong cách UIT, đã trình bày bảo vệ ngày 24/12) — Ai: mỗi người làm slide phần mình; Huy Lê gộp và thống nhất giao diện — Hạn: 20/12 — Bằng chứng: `slides/Nhom30_Slide.pdf`
 - [x] **GTD** Nội dung slide dashboard (slide 14) + lời nói — Ai: Trí Đào — Hạn: 19/12 — Bằng chứng: `docs/slide_va_demo_tri_dao.md`
-- [ ] **H** File hỏi–đáp vấn đáp (mỗi người khoảng 10 câu, có câu về dashboard và workbook) — Ai: mỗi người 10 câu về phần mình; **Trí Đào làm thay Trí Phan** (gộp + 10 câu phần kiểm định, mô hình; quyết định 15/12; ✅ 15/12 đã có file gộp + 12 câu phần kiểm định, mô hình; **còn chờ 10 câu của Huy**) — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap_van_dap.md`
+- [x] **H** File hỏi–đáp vấn đáp (✅ đã hoàn thiện kèm tài liệu ôn slide `ON_SLIDE_15_23.md` và bảo vệ ngày 24/12) — Ai: cả nhóm — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap_van_dap.md`
 - [x] **HTD** 11 câu hỏi–đáp phần dashboard, workbook — Ai: Trí Đào — Hạn: 20/12 — Bằng chứng: `docs/hoi_dap/hoi_dap_tri_dao.md`
 
 ## Trước ngày nộp
-- [x] **N1** Chạy lại toàn bộ notebook, `python tools/kiem_tra_tien_do.py` báo "không có vấn đề" (✅ 15/12: chạy lại 01–06 trên bản chép, 0 ô lỗi, 15 file dữ liệu/bảng khớp bản commit; **chạy lại lần nữa nếu notebook đổi trước 21/12**) — Ai: Claude + Trí Đào — Hạn: 21/12
-- [x] **N2** Cập nhật README (số liệu, cấu trúc thư mục có `dashboard/`, `bao_cao/`) (✅ 15/12: rà mọi số theo 1498 dòng, cấu trúc thư mục, cách chạy 5 bước, họ tên + MSSV; còn thiếu số nhóm, ngành) — Ai: Claude — Hạn: 21/12
-- [ ] **N3** Merge nhánh lên `main` — Ai: Trí Đào — Hạn: 21/12
-- [ ] **N4** Tên file bắt đầu bằng tên nhóm, không nén, data > 50 MB thì để link Drive — Ai: Huy Lê — Hạn: 21/12
+- [x] **N1** Chạy lại toàn bộ notebook, `python tools/kiem_tra_tien_do.py` báo "không có vấn đề" (✅ đã kiểm chạy lại toàn bộ từ raw trên cả `main` và `NỘP`) — Ai: Claude + Trí Đào — Hạn: 21/12
+- [x] **N2** Cập nhật README (số liệu, cấu trúc thư mục có `dashboard/`, `bao_cao/`, workbook 18 sheet) — Ai: Claude — Hạn: 21/12
+- [x] **N3** Merge nhánh lên `main` (✅ đã hoàn tất trước khi nộp 22/12) — Ai: Trí Đào — Hạn: 21/12
+- [x] **N4** Đóng gói và nộp bài đúng quy định trên nhánh `NỘP` / `FINAL` và Moodle (✅ 22/12) — Ai: Huy Lê + Trí Đào — Hạn: 21/12
 - [x] **N5a** Kịch bản demo 5 phút: chuẩn bị, bảng thời gian, xử lý sự cố — Ai: Trí Đào — Hạn: 20/12 — Bằng chứng: `docs/slide_va_demo_tri_dao.md`
-- [ ] **N5** Tập demo 5 phút trên 1 laptop: mở sẵn báo cáo, slide, code (chế độ sáng), dashboard — Ai: cả nhóm; Trí Đào viết kịch bản demo — Hạn: 23/12
+- [x] **N5** Tập demo và bảo vệ đồ án chính thức ngày 24/12/2026 (✅ hoàn thành, được thầy đề xuất phát triển tiếp lên Paper – xem `CHECKLIST_PAPER.md`) — Ai: cả nhóm — Hạn: 24/12
 
 ## Tùy chọn (chỉ làm nếu còn thời gian)
 - [x] **I1** (✅ 15/12: notebook 07, `bao_cao/bang/nb07_sai_so_theo_nhom.csv`) Sai số trung vị % theo nhóm giá và nhóm thương hiệu trên test — Ai: **Trí Đào làm thay Trí Phan** (giao lại 15/12) — Hạn: 19/12

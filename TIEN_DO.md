@@ -5,6 +5,19 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 28/12/2026 – Cập nhật sau bảo vệ đồ án (24/12) & khởi động giai đoạn phát triển Paper học thuật
+- **Tổng kết đồ án môn học DS111 (22–24/12/2026):**
+  - Ngày 22/12/2026: Nhóm 30 hoàn tất nộp toàn bộ sản phẩm đồ án lên Moodle và nhánh `FINAL` / `NỘP` (báo cáo Word + PDF 10 trang thân bài, slide trình bày `Nhom30_Slide.pdf`, bộ code + dữ liệu, dashboard Power BI đối chiếu 72/72, workbook Excel mở rộng lên 18 sheet).
+  - Ngày 24/12/2026: Nhóm đã trình bày và bảo vệ đồ án môn DS111 trước giảng viên. Trong buổi vấn đáp trực tiếp, nhóm đã bổ sung kiểm chứng nhanh bảng ma trận thiết kế đưa vào mô hình M2c (1.498 dòng × 21 biến gốc → điền 1.318 ô khuyết trong Pipeline → mã hóa one-hot thành 30 cột gồm hệ số chặn).
+- **Định hướng mới từ giảng viên – Phát triển thành bài báo khoa học (Paper):**
+  - Sau buổi bảo vệ, thầy đánh giá đề tài có tiềm năng phát triển thành **paper khoa học**, nhưng yêu cầu nhóm hoàn thiện 5 hạng mục nâng cấp đạt chuẩn học thuật trước khi viết bản thảo paper chính thức:
+    1. **Diagram quy trình thu thập dữ liệu học thuật:** Mô tả lại toàn bộ quy trình thu thập 2 đợt, kiểm soát chống bot/captcha có đạo đức, đối chiếu/cào bù JSON–DOM và phễu sàng lọc dữ liệu (PRISMA-style screening funnel: 1.550 × 80 → 1.498 × 66 → ABT 1.498 × 42) bằng sơ đồ học thuật chuẩn mực.
+    2. **Thiết kế Diagram theo phong cách học thuật:** Nghiên cứu và áp dụng chuẩn trình bày hình vẽ của các ấn phẩm khoa học (IEEE / Springer / Elsevier: xuất vector PDF/SVG kèm PNG ≥ 300 DPI, phân vùng giai đoạn rõ ràng, ký hiệu toán học chuẩn, không dùng trang trí tùy hứng).
+    3. **Chuẩn hóa hệ màu đăng paper:** Rà soát và chuyển đổi sang bảng màu chuẩn công bố khoa học — thân thiện với người mù màu (Colorblind-safe: Okabe–Ito / Paul Tol / Viridis) và giữ nguyên khả năng phân biệt khi in đen trắng (Grayscale-safe bằng độ sáng, nét đứt/ký hiệu/hatch).
+    4. **Thống nhất thang đánh giá $R^2$ & bổ sung Hyperparameter Tuning:** Đưa toàn bộ các họ mô hình (M0 mốc, OLS M2c, Ridge $L_2$, Lasso $L_1$, ElasticNet, Decision Tree, Random Forest, Extra Trees, Gradient Boosting, HistGradientBoosting, SVR) lên chung thang đo $R^2$ (CV ngẫu nhiên, CV theo shop, Test `tap`, Test shop mới `tap_shop`); bổ sung quy trình tinh chỉnh siêu tham số (hyperparameter tuning) bài bản, tách biệt nghiêm ngặt bên trong từng tập train để triệt tiêu hoàn toàn rò rỉ siêu tham số sang `tap_shop`.
+    5. **Minh bạch kết quả & giải thích đầy đủ biến đầu vào:** Lập bảng truy xuất dòng chảy biến từ 80 cột thô → 66 cột sạch → 28 biến ứng viên (kèm bằng chứng thống kê loại 16 biến) → 21 biến M2c → 30 tham số thiết kế; giải thích rõ bản chất từng biến, cơ chế điền khuyết + cờ `has_*`, VIF, đối chiếu minh bạch hệ số trên `tap_train` ($n=1.198$), `tap_shop_train` ($n=1.191$) và toàn mẫu ($n=1.498$), cùng phân rã sai số theo phân khúc giá/đợt thu thập.
+- **Tổ chức triển khai:** Tạo nhánh phát triển riêng `phat-trien-paper` (giữ nguyên các nhánh nộp môn học `main`, `NỘP`, `FINAL`), theo dõi chi tiết tại `CHECKLIST_PAPER.md` và thư mục `paper/`.
+
 ## 21/12/2026 (tối) – Sửa tiêu đề hình "19 biến", đưa notebook 08 về main (Trí Đào + Claude)
 - Notebook 06 (ô vẽ hình so sánh 3 mô hình): tiêu đề gõ cứng "cùng 19 biến" (còn sót từ bản 19 biến cũ) → "cùng 21 biến". Chạy lại notebook 06 trên main: 0 ô lỗi, mọi output chữ giống hệt (chỉ khác thời gian thử tham số 49 → 60 giây), CV 0,624/0,573, 0,603/0,430, 0,714/0,597 không đổi. Xuất lại `bao_cao/hinh/hinh_12_so_sanh_3_mo_hinh_cv.png`.
 - Báo cáo: thay ảnh Hình 11 trong `bao_cao/Nhom30_Bao_cao.docx` bằng hình mới (cùng kích thước, chỉ thay ảnh nhúng), xuất lại PDF; thân bài vẫn 10 trang.
