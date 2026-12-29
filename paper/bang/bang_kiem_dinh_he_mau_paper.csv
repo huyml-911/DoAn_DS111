@@ -1,0 +1,9 @@
+﻿ten_mau,ten_tieng_viet,hex_srgb,rgb_255,do_sang_Y_BT709,do_sang_L_sao,tuong_phan_WCAG_nen_trang,mo_phong_deuteranopia,mo_phong_protanopia,in_xam,mau_gan_nhat_khi_in_xam,chenh_L_sao_voi_mau_gan_nhat
+blue,Xanh lam,#0072B2,"(0, 114, 178)",0.1525,46.0,5.19,#3B67B1,#5375B5,#6D6D6D,neutral_gray,7.2
+vermilion,Đỏ cam,#D55E00,"(213, 94, 0)",0.2215,54.2,3.87,#9E8C00,#817100,#828282,neutral_gray,1.0
+bluish_green,Lục lam,#009E73,"(0, 158, 115)",0.2569,57.7,3.42,#8A8676,#9A9271,#8B8B8B,reddish_purple,3.3
+orange,Cam,#E69F00,"(230, 159, 0)",0.4162,70.6,2.25,#CAB411,#B9A200,#ADADAD,sky_blue,0.8
+reddish_purple,Tím hồng,#CC79A7,"(204, 121, 167)",0.293,61.0,3.06,#9498A5,#808BA9,#939393,bluish_green,3.3
+sky_blue,Xanh da trời,#56B4E9,"(86, 180, 233)",0.405,69.8,2.31,#87A4E8,#9BB3EC,#ABABAB,orange,0.8
+neutral_gray,Xám,#7F7F7F,"(127, 127, 127)",0.2122,53.2,4.0,#7F7F7F,#7F7F7F,#7F7F7F,vermilion,1.0
+charcoal,Đen than,#222222,"(34, 34, 34)",0.016,13.2,15.91,#222222,#222222,#222222,blue,32.7
