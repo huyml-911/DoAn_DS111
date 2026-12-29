@@ -5,6 +5,19 @@ Trạng thái tổng: `PHAN_CONG_CONG_VIEC.md` mục 1 và `PIPELINE_DO_AN.md` m
 
 ---
 
+## 29/12/2026 – Bổ sung theo góp ý của thầy: diagram, chuẩn màu, R² + tuning, giải thích biến (Trí Đào + Claude)
+- Phân công ba người: `paper/KE_HOACH_PHAN_CONG_PAPER.md`. Bản tổng hợp để gửi thầy: `paper/BAO_CAO_NANG_CAP_PAPER.md` (nháp, chờ người duyệt).
+- Vẽ lại fig_00–02 ở khổ in thật; bỏ hai số "tuned" gõ cứng chưa từng chạy trong bản nháp 28/12.
+- Nested CV theo shop (25 fold, 30 cấu hình): Extra Trees 0,617, OLS 0,561 với 21 biến; 0,593 và 0,518 khi bỏ phí ship. Có mô hình vượt ngưỡng 0,03 so với OLS nhưng chưa có ý nghĩa sau hiệu chỉnh Holm.
+- Phát hiện phí ship làm lộ giá ở shop lớn nhất (278 tin): bỏ biến này, CV theo shop của OLS 0,573 → 0,532.
+- Sai trong báo cáo đã nộp: lấy lại 117 trang (không phải 116); đợt 2 dừng 4 lần vì CAPTCHA mà báo cáo chưa nêu.
+- Rủi ro: điều khoản hiện hành của Lazada cấm cào tự động và huấn luyện mô hình khi chưa có phép; repo đang công khai dữ liệu thô. Chờ hỏi thầy, không cào thêm.
+- Chốt bộ biến chính của paper: **20 biến** (bỏ phí ship), 21 biến để đối chiếu. Vẽ lại hình 5, 6 và bảng giải thích biến cho 20 biến (hậu tố `_bo_phi_ship`); bản 21 biến không đổi. Kết quả 20 biến: 16/28 hệ số có p cụm < 0,05; bốn liên hệ chính giữ dấu; thương hiệu nhỏ không chắc (p cụm 0,019, wild 0,059); sai số trung vị hàng > 455k là 74,9%.
+- Hạn của thầy: **12/01/2027**. Lịch từng người ở `paper/KE_HOACH_PHAN_CONG_PAPER.md` mục 2–3 (khóa nội dung 10/01, gửi tối 11/01).
+- Khung bản thảo: `paper/BAN_THAO_PAPER.md`. Hình 4 và bảng tuning đã có bản 20 biến.
+- Ba phân tích bổ sung (`paper/PHAN_TICH_BO_SUNG.md`): R² ngẫu nhiên cao hơn R² theo shop 0,042 ở OLS và 0,119 ở XGBoost, KTC 95% trên 0 ở cả bảy mô hình, giữ hướng khi bỏ shop lớn nhất.
+- Notebook 09 kiểm lại số: 0 ô lỗi. Chưa làm: người trong nhóm duyệt. Chưa commit.
+
 ## 28/12/2026 – Cập nhật sau bảo vệ đồ án (24/12) & khởi động giai đoạn phát triển Paper học thuật
 - **Tổng kết đồ án môn học DS111 (22–24/12/2026):**
   - Ngày 22/12/2026: Nhóm 30 hoàn tất nộp toàn bộ sản phẩm đồ án lên Moodle và nhánh `FINAL` / `NỘP` (báo cáo Word + PDF 10 trang thân bài, slide trình bày `Nhom30_Slide.pdf`, bộ code + dữ liệu, dashboard Power BI đối chiếu 72/72, workbook Excel mở rộng lên 18 sheet).
