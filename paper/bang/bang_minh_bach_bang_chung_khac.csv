@@ -1,0 +1,33 @@
+﻿bang_chung,gia_tri
+shop lớn nhất: số tin,278
+shop lớn nhất: số tin phí 529.000đ,70
+shop lớn nhất: giá cao nhất của tin phí 32.700đ,520000
+"shop lớn nhất: giá thấp nhất trong các tin phí 529.000đ, trừ 1 ngoại lệ",566000
+shop lớn nhất: giá của tin ngoại lệ phí 529.000đ,217000
+shop lớn nhất: % tin đoán đúng mức phí chỉ bằng một ngưỡng giá,99.64028776978418
+shop lớn nhất: AUC giá phân biệt hai mức phí,0.9930288461538461
+toàn mẫu: số tin phí từ 100.000đ,85
+toàn mẫu: % tin phí từ 100.000đ thuộc shop lớn nhất,82.35294117647058
+toàn mẫu: % tin khuyết phí vận chuyển (không có cờ khuyết),7.209612817089453
+số shop có từ 2 mức phí trở lên,29
+"tương quan trong cùng shop giữa phí (chặn) và log10 giá, mọi shop",0.5497166274630761
+"tương quan trong cùng shop giữa phí (chặn) và log10 giá, bỏ shop lớn nhất",0.15534614544302605
+hệ số của % giảm khi vế trái là log10 giá,-0.003966163155380335
+hệ số của % giảm khi vế trái là log10 giá gốc,0.0032986244455819763
+hệ số của % giảm khi vế trái là log10(1 − % giảm),-0.007259091884924477
+p (cụm) của % giảm khi vế trái là log10 giá gốc,0.0031592670092983337
+sai lệch cộng tính (làm tròn % giảm),-5.695716037834066e-06
+% thay đổi giá mỗi +10 điểm % giảm: quan sát,-8.727831592561907
+% thay đổi giá mỗi +10 điểm % giảm: phần cơ học,-15.392457426000238
+20 biến: hệ số của % giảm khi vế trái là log10 giá,-0.0042589691851749505
+20 biến: hệ số của % giảm khi vế trái là log10 giá gốc,0.0030057444842090967
+20 biến: hệ số của % giảm khi vế trái là log10(1 − % giảm),-0.007259129306343106
+20 biến: p (cụm) của % giảm khi vế trái là log10 giá gốc,0.017812926454360577
+20 biến: % thay đổi giá mỗi +10 điểm % giảm: quan sát,-9.34112862816866
+20 biến: % thay đổi giá mỗi +10 điểm % giảm: phần cơ học,-15.392530328904552
+train: số shop (cụm),284
+"train: số cụm hiệu dụng theo kích thước, 1/Σ tỉ phần²",18.23453778523149
+"số biến của M2 có p < 0,05 (F-test HC3)",18
+"số biến của M2 có p < 0,05 (F-test cụm theo shop)",16
+"biến của M2 có p HC3 < 0,05 nhưng p cụm ≥ 0,05",ship_on_time_rate; kw_anc; has_ship_rate
+số cờ khuyết trong M2,6

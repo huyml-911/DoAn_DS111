@@ -1,0 +1,11 @@
+﻿chi_so,gia_tri_tinh_lai,gia_tri_da_cong_bo,khop
+"Thương hiệu lớn, % thay đổi giá",131.409,131.4,True
+"Mượn tên hãng lớn, % thay đổi giá",116.333,116.3,True
+"Bảo hành từ 12 tháng, % thay đổi giá",57.3385,57.3,True
+VIF lớn nhất,2.44297,2.44,True
+Số hệ số chặn + dốc,30,30,True
+R² log10 test tap,0.561731,0.562,True
+Sai số trung vị % test tap,45.6965,45.7,True
+R² log10 test tap_shop,0.477854,0.478,True
+Sai số trung vị % test tap_shop,61.2699,61.3,True
+R² CV theo shop trên train (10 lần lặp),0.572688,0.573,True

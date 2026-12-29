@@ -1,0 +1,469 @@
+﻿mau,kich_ban,bien,la_bien_cot_loi,n,so_shop,r2_hieu_chinh,beta,pct,pct_duoi_cum,pct_tren_cum,p_hc3,p_cum,cung_dau_voi_goc
+train (tap),Gốc,brand_group = Thương hiệu lớn,True,1198,284,0.591419,0.418021,161.831,129.748,198.395,1.03228e-60,5.49104e-36,True
+train (tap),Gốc,brand_group = Thương hiệu nhỏ,True,1198,284,0.591419,0.0624481,15.4644,2.4473,30.1355,0.00844952,0.0186423,True
+train (tap),Gốc,product_group = Chụp tai,False,1198,284,0.591419,0.102557,26.636,13.2152,41.6478,0.000796946,4.41624e-05,True
+train (tap),Gốc,product_group = Hở tai / một bên,False,1198,284,0.591419,-0.0462084,-10.0934,-28.7761,13.49,0.386854,0.369376,True
+train (tap),Gốc,product_group = Nhét tai,False,1198,284,0.591419,0.0773992,19.5086,-2.55202,46.5634,0.0152413,0.0867027,True
+train (tap),Gốc,location_group = Hà Nội,False,1198,284,0.591419,-0.0985974,-20.3102,-31.7661,-6.93102,0.000693072,0.0042887,True
+train (tap),Gốc,location_group = TP.HCM,False,1198,284,0.591419,0.0242924,5.75293,-10.8921,25.5071,0.402356,0.520806,True
+train (tap),Gốc,location_group = Tỉnh khác,False,1198,284,0.591419,-0.162098,-31.1503,-48.5271,-7.90733,0.000770329,0.0120884,True
+train (tap),Gốc,waterproof_group = Có (không rõ cấp),False,1198,284,0.591419,-0.0310434,-6.89853,-15.4671,2.53865,0.0699629,0.146147,True
+train (tap),Gốc,waterproof_group = Có mã IP,False,1198,284,0.591419,0.0686034,17.1125,-3.597,42.271,0.0331698,0.111195,True
+train (tap),Gốc,warranty_group = 1–11 tháng,False,1198,284,0.591419,-0.012138,-2.75618,-18.0295,15.3629,0.676407,0.747707,True
+train (tap),Gốc,warranty_group = Không rõ,False,1198,284,0.591419,0.303318,101.056,-6.01863,330.125,0.116477,0.0717123,True
+train (tap),Gốc,warranty_group = ≥ 12 tháng,True,1198,284,0.591419,0.176905,50.2812,18.2903,90.9238,5.16937e-05,0.000918925,True
+train (tap),Gốc,positive_seller_rating,True,1198,284,0.591419,0.031321,7.47835,4.81846,10.2057,8.4374e-13,3.61716e-08,True
+train (tap),Gốc,ship_on_time_rate,False,1198,284,0.591419,-0.00380633,-0.87261,-1.99856,0.266273,0.0404106,0.132113,True
+train (tap),Gốc,bluetooth_version_num,True,1198,284,0.591419,0.0908346,23.2635,1.69751,49.4029,0.00653568,0.0331559,True
+train (tap),Gốc,discount_pct,True,1198,284,0.591419,-0.00425897,-0.975871,-1.46923,-0.48004,1.69377e-13,0.000137953,True
+train (tap),Gốc,rating_score,False,1198,284,0.591419,0.0674403,16.7993,5.58145,29.209,0.00676037,0.00269614,True
+train (tap),Gốc,log_sold,False,1198,284,0.591419,-0.0438846,-9.61105,-14.2277,-4.74592,9.9736e-05,0.000181323,True
+train (tap),Gốc,n_variants_capped,False,1198,284,0.591419,-0.00898726,-2.04813,-3.53479,-0.538553,0.00410336,0.00817884,True
+train (tap),Gốc,kw_anc,True,1198,284,0.591419,0.0849742,21.6114,2.90818,43.7138,0.000204882,0.0218173,True
+train (tap),Gốc,kw_man_hinh_led,False,1198,284,0.591419,-0.0575294,-12.4068,-19.694,-4.45829,0.00228407,0.00292219,True
+train (tap),Gốc,name_mentions_big_brand,True,1198,284,0.591419,0.3214,109.604,66.6462,163.635,1.82364e-10,8.47532e-10,True
+train (tap),Gốc,has_battery,False,1198,284,0.591419,0.0504686,12.323,2.88527,22.6264,0.00865222,0.00963637,True
+train (tap),Gốc,has_bluetooth,False,1198,284,0.591419,-0.0228933,-5.13484,-20.0589,12.5753,0.400081,0.544868,True
+train (tap),Gốc,has_ship_rate,False,1198,284,0.591419,0.0919017,23.5668,-4.0025,59.0536,0.00961381,0.100073,True
+train (tap),Gốc,has_rating,False,1198,284,0.591419,0.0263698,6.25999,-5.54439,19.5396,0.3465,0.311004,True
+train (tap),Gốc,has_sold,False,1198,284,0.591419,-0.0375858,-8.29053,-18.0173,2.5902,0.173351,0.129773,True
+train (tap),Bỏ giá ngoại lai,brand_group = Thương hiệu lớn,True,1183,279,0.592553,0.396807,149.349,120.934,181.419,4.30579e-59,3.48236e-37,True
+train (tap),Bỏ giá ngoại lai,brand_group = Thương hiệu nhỏ,True,1183,279,0.592553,0.0577215,14.2146,1.2832,28.7969,0.0136751,0.0302901,True
+train (tap),Bỏ giá ngoại lai,product_group = Chụp tai,False,1183,279,0.592553,0.121428,32.2597,18.7268,47.3352,3.62487e-05,6.32625e-07,True
+train (tap),Bỏ giá ngoại lai,product_group = Hở tai / một bên,False,1183,279,0.592553,-0.0442731,-9.69185,-27.4032,12.3406,0.393083,0.358766,True
+train (tap),Bỏ giá ngoại lai,product_group = Nhét tai,False,1183,279,0.592553,0.0734101,18.4159,-3.22385,44.8945,0.0157398,0.100303,True
+train (tap),Bỏ giá ngoại lai,location_group = Hà Nội,False,1183,279,0.592553,-0.10752,-21.9308,-32.8375,-9.25288,0.000130225,0.0013466,True
+train (tap),Bỏ giá ngoại lai,location_group = TP.HCM,False,1183,279,0.592553,-0.0117138,-2.66116,-17.3026,14.5726,0.66426,0.744883,False
+train (tap),Bỏ giá ngoại lai,location_group = Tỉnh khác,False,1183,279,0.592553,-0.152945,-29.6838,-46.3062,-7.91549,0.000538488,0.0106784,True
+train (tap),Bỏ giá ngoại lai,waterproof_group = Có (không rõ cấp),False,1183,279,0.592553,-0.0289343,-6.44528,-14.7215,2.63415,0.0758949,0.15791,True
+train (tap),Bỏ giá ngoại lai,waterproof_group = Có mã IP,False,1183,279,0.592553,0.0961368,24.7777,2.96007,51.2185,0.00221157,0.0241386,True
+train (tap),Bỏ giá ngoại lai,warranty_group = 1–11 tháng,False,1183,279,0.592553,-0.00909125,-2.07158,-17.0851,15.6605,0.74718,0.804618,True
+train (tap),Bỏ giá ngoại lai,warranty_group = Không rõ,False,1183,279,0.592553,0.012442,2.9063,-45.5513,94.4895,0.933913,0.929468,True
+train (tap),Bỏ giá ngoại lai,warranty_group = ≥ 12 tháng,True,1183,279,0.592553,0.11581,30.5598,6.92845,59.4138,0.00156744,0.00904076,True
+train (tap),Bỏ giá ngoại lai,positive_seller_rating,True,1183,279,0.592553,0.0301095,7.17895,4.58202,9.84036,1.01035e-12,6.19493e-08,True
+train (tap),Bỏ giá ngoại lai,ship_on_time_rate,False,1183,279,0.592553,-0.00234976,-0.539591,-1.26638,0.192545,0.108043,0.147567,True
+train (tap),Bỏ giá ngoại lai,bluetooth_version_num,True,1183,279,0.592553,0.119275,31.6058,11.179,55.7856,0.000117742,0.00150649,True
+train (tap),Bỏ giá ngoại lai,discount_pct,True,1183,279,0.592553,-0.00349982,-0.802626,-1.17866,-0.425157,6.13683e-11,3.96032e-05,True
+train (tap),Bỏ giá ngoại lai,rating_score,False,1183,279,0.592553,0.068073,16.9696,6.21929,28.8079,0.00449206,0.00153092,True
+train (tap),Bỏ giá ngoại lai,log_sold,False,1183,279,0.592553,-0.0435679,-9.5451,-13.722,-5.166,4.20095e-05,3.9556e-05,True
+train (tap),Bỏ giá ngoại lai,n_variants_capped,False,1183,279,0.592553,-0.00921262,-2.09894,-3.49326,-0.684478,0.00161057,0.0038934,True
+train (tap),Bỏ giá ngoại lai,kw_anc,True,1183,279,0.592553,0.0947039,24.3666,3.9514,48.7913,3.14533e-05,0.0173295,True
+train (tap),Bỏ giá ngoại lai,kw_man_hinh_led,False,1183,279,0.592553,-0.0558324,-12.0638,-19.4118,-4.04584,0.00250273,0.00402662,True
+train (tap),Bỏ giá ngoại lai,name_mentions_big_brand,True,1183,279,0.592553,0.328874,113.243,71.1559,165.678,1.27889e-11,7.18032e-11,True
+train (tap),Bỏ giá ngoại lai,has_battery,False,1183,279,0.592553,0.0502984,12.279,3.99133,21.2271,0.005858,0.00320459,True
+train (tap),Bỏ giá ngoại lai,has_bluetooth,False,1183,279,0.592553,-0.0193798,-4.36426,-19.7475,13.9677,0.467607,0.616834,True
+train (tap),Bỏ giá ngoại lai,has_ship_rate,False,1183,279,0.592553,0.11058,28.997,0.86452,64.9761,0.00112239,0.0425555,True
+train (tap),Bỏ giá ngoại lai,has_rating,False,1183,279,0.592553,0.0244228,5.78469,-5.25043,18.105,0.366339,0.315848,True
+train (tap),Bỏ giá ngoại lai,has_sold,False,1183,279,0.592553,-0.046884,-10.2331,-19.7431,0.403625,0.0885362,0.0587684,True
+train (tap),Bỏ shop lớn nhất,brand_group = Thương hiệu lớn,True,963,283,0.615461,0.420487,163.322,121.761,212.672,2.62456e-47,5.64117e-24,True
+train (tap),Bỏ shop lớn nhất,brand_group = Thương hiệu nhỏ,True,963,283,0.615461,0.0598827,14.7844,-1.68399,34.0112,0.0275516,0.080766,True
+train (tap),Bỏ shop lớn nhất,product_group = Chụp tai,False,963,283,0.615461,0.103022,26.7716,9.36325,46.9509,0.00435853,0.00174268,True
+train (tap),Bỏ shop lớn nhất,product_group = Hở tai / một bên,False,963,283,0.615461,-0.0635842,-13.6195,-33.4635,12.1428,0.249472,0.270476,True
+train (tap),Bỏ shop lớn nhất,product_group = Nhét tai,False,963,283,0.615461,0.11518,30.3706,9.60788,55.0664,0.000765252,0.00285438,True
+train (tap),Bỏ shop lớn nhất,location_group = Hà Nội,False,963,283,0.615461,-0.0912543,-18.9514,-31.3935,-4.25286,0.00256564,0.0136582,True
+train (tap),Bỏ shop lớn nhất,location_group = TP.HCM,False,963,283,0.615461,0.0354576,8.50696,-8.90752,29.2506,0.228313,0.359059,True
+train (tap),Bỏ shop lớn nhất,location_group = Tỉnh khác,False,963,283,0.615461,-0.153437,-29.7635,-46.8603,-7.1659,0.0015384,0.0132364,True
+train (tap),Bỏ shop lớn nhất,waterproof_group = Có (không rõ cấp),False,963,283,0.615461,-0.00969552,-2.20774,-10.1647,6.45402,0.619636,0.605005,True
+train (tap),Bỏ shop lớn nhất,waterproof_group = Có mã IP,False,963,283,0.615461,0.0903137,23.1158,1.10143,49.9237,0.00866053,0.0386265,True
+train (tap),Bỏ shop lớn nhất,warranty_group = 1–11 tháng,False,963,283,0.615461,-0.0106015,-2.41153,-17.4015,15.2988,0.716756,0.77346,True
+train (tap),Bỏ shop lớn nhất,warranty_group = Không rõ,False,963,283,0.615461,0.328667,113.141,0.516282,351.958,0.0860531,0.0484614,True
+train (tap),Bỏ shop lớn nhất,warranty_group = ≥ 12 tháng,True,963,283,0.615461,0.177332,50.4293,18.0349,91.7142,5.96502e-05,0.00103904,True
+train (tap),Bỏ shop lớn nhất,positive_seller_rating,True,963,283,0.615461,0.0320702,7.66393,4.89446,10.5065,1.59822e-12,5.70809e-08,True
+train (tap),Bỏ shop lớn nhất,ship_on_time_rate,False,963,283,0.615461,-0.0045684,-1.0464,-2.20424,0.125153,0.0176673,0.0796221,True
+train (tap),Bỏ shop lớn nhất,bluetooth_version_num,True,963,283,0.615461,0.0537582,13.177,-4.44386,34.0472,0.147653,0.151058,True
+train (tap),Bỏ shop lớn nhất,discount_pct,True,963,283,0.615461,-0.00414812,-0.950594,-1.37139,-0.528007,1.10794e-12,1.43324e-05,True
+train (tap),Bỏ shop lớn nhất,rating_score,False,963,283,0.615461,0.0633683,15.7093,2.98789,30.0021,0.0206198,0.0142588,True
+train (tap),Bỏ shop lớn nhất,log_sold,False,963,283,0.615461,-0.0463353,-10.1197,-14.8219,-5.15784,8.08314e-05,0.000116456,True
+train (tap),Bỏ shop lớn nhất,n_variants_capped,False,963,283,0.615461,-0.00677559,-1.54803,-3.01629,-0.0575384,0.0406449,0.0419013,True
+train (tap),Bỏ shop lớn nhất,kw_anc,True,963,283,0.615461,0.132855,35.7859,9.50476,68.3745,9.6473e-05,0.00547526,True
+train (tap),Bỏ shop lớn nhất,kw_man_hinh_led,False,963,283,0.615461,-0.0628423,-13.4718,-22.442,-3.4641,0.0025628,0.00974413,True
+train (tap),Bỏ shop lớn nhất,name_mentions_big_brand,True,963,283,0.615461,0.321898,109.845,62.9425,170.247,3.29464e-09,2.1129e-08,True
+train (tap),Bỏ shop lớn nhất,has_battery,False,963,283,0.615461,0.0526865,12.8981,2.20392,24.7112,0.012304,0.0170612,True
+train (tap),Bỏ shop lớn nhất,has_bluetooth,False,963,283,0.615461,0.0142411,3.33349,-11.4963,20.6481,0.65786,0.677247,False
+train (tap),Bỏ shop lớn nhất,has_ship_rate,False,963,283,0.615461,0.072662,18.2121,-7.14367,50.4917,0.0416982,0.173617,True
+train (tap),Bỏ shop lớn nhất,has_rating,False,963,283,0.615461,0.019207,4.52183,-8.27718,19.1068,0.520142,0.50567,True
+train (tap),Bỏ shop lớn nhất,has_sold,False,963,283,0.615461,-0.0443708,-9.71218,-23.3337,6.32953,0.203482,0.219829,True
+train (tap),Chỉ đợt 1,brand_group = Thương hiệu lớn,True,352,141,0.668457,0.565727,267.898,149.881,441.653,8.09614e-14,5.83753e-10,True
+train (tap),Chỉ đợt 1,brand_group = Thương hiệu nhỏ,True,352,141,0.668457,0.0192952,4.54306,-21.7896,39.7417,0.741894,0.762579,True
+train (tap),Chỉ đợt 1,product_group = Chụp tai,False,352,141,0.668457,0.0619063,15.3205,-10.5208,48.6245,0.4055,0.26856,True
+train (tap),Chỉ đợt 1,product_group = Hở tai / một bên,False,352,141,0.668457,-0.112525,-22.8253,-44.0966,6.53975,0.157957,0.114397,True
+train (tap),Chỉ đợt 1,product_group = Nhét tai,False,352,141,0.668457,0.14973,41.166,6.37784,87.3307,0.0174846,0.0172932,True
+train (tap),Chỉ đợt 1,location_group = Hà Nội,False,352,141,0.668457,-0.166159,-31.7912,-50.3323,-6.32848,0.0189199,0.0184423,True
+train (tap),Chỉ đợt 1,location_group = TP.HCM,False,352,141,0.668457,-0.0589781,-12.6985,-34.4749,16.3151,0.340118,0.351034,False
+train (tap),Chỉ đợt 1,location_group = Tỉnh khác,False,352,141,0.668457,-0.288563,-48.5438,-64.23,-25.9788,0.00118127,0.000421572,True
+train (tap),Chỉ đợt 1,waterproof_group = Có (không rõ cấp),False,352,141,0.668457,-0.00357966,-0.82086,-12.6229,12.5752,0.910624,0.89784,True
+train (tap),Chỉ đợt 1,waterproof_group = Có mã IP,False,352,141,0.668457,0.0343027,8.21879,-21.3145,48.8369,0.636271,0.624909,True
+train (tap),Chỉ đợt 1,warranty_group = 1–11 tháng,False,352,141,0.668457,0.0640583,15.8933,-6.49715,43.6454,0.166653,0.176527,False
+train (tap),Chỉ đợt 1,warranty_group = Không rõ,False,352,141,0.668457,0.336017,116.779,-6.88989,404.704,0.102238,0.0724333,True
+train (tap),Chỉ đợt 1,warranty_group = ≥ 12 tháng,True,352,141,0.668457,0.386159,143.309,34.795,339.182,0.000658594,0.00343502,True
+train (tap),Chỉ đợt 1,positive_seller_rating,True,352,141,0.668457,0.0298377,7.11191,3.2324,11.1372,0.00035976,0.00032964,True
+train (tap),Chỉ đợt 1,ship_on_time_rate,False,352,141,0.668457,-0.00713679,-1.62988,-3.8549,0.646637,0.0875673,0.157813,True
+train (tap),Chỉ đợt 1,bluetooth_version_num,True,352,141,0.668457,0.111722,29.3368,-0.719433,68.4922,0.0803125,0.0565005,True
+train (tap),Chỉ đợt 1,discount_pct,True,352,141,0.668457,-0.00295076,-0.677134,-1.29838,-0.0519807,0.0292572,0.0340154,True
+train (tap),Chỉ đợt 1,rating_score,False,352,141,0.668457,0.0538932,13.2122,-5.77214,36.0213,0.207458,0.183504,True
+train (tap),Chỉ đợt 1,log_sold,False,352,141,0.668457,-0.0511385,-11.1082,-18.0807,-3.54238,0.00790094,0.00503297,True
+train (tap),Chỉ đợt 1,n_variants_capped,False,352,141,0.668457,-0.00751959,-1.71655,-4.89108,1.56395,0.313776,0.298929,True
+train (tap),Chỉ đợt 1,kw_anc,True,352,141,0.668457,-0.0197367,-4.44283,-36.3402,43.4371,0.804527,0.825253,False
+train (tap),Chỉ đợt 1,kw_man_hinh_led,False,352,141,0.668457,-0.018773,-4.23055,-16.7568,10.1807,0.555439,0.543074,True
+train (tap),Chỉ đợt 1,name_mentions_big_brand,True,352,141,0.668457,0.252705,78.939,24.7295,156.709,0.00344048,0.00176975,True
+train (tap),Chỉ đợt 1,has_battery,False,352,141,0.668457,0.0179252,4.21378,-13.5545,25.6342,0.653909,0.663122,True
+train (tap),Chỉ đợt 1,has_bluetooth,False,352,141,0.668457,0.0564447,13.8793,-17.9981,58.1486,0.378419,0.435269,False
+train (tap),Chỉ đợt 1,has_ship_rate,False,352,141,0.668457,0.0645346,16.0205,-18.4706,65.103,0.321078,0.406426,True
+train (tap),Chỉ đợt 1,has_rating,False,352,141,0.668457,-0.0134646,-3.05278,-36.9006,48.9517,0.884426,0.88671,False
+train (tap),Chỉ đợt 1,has_sold,False,352,141,0.668457,-0.0735937,-15.5876,-40.406,19.5666,0.379491,0.337573,True
+train (tap),Chỉ đợt 2,brand_group = Thương hiệu lớn,True,846,206,0.481856,0.352625,125.229,95.7282,159.177,9.70154e-35,1.20965e-23,True
+train (tap),Chỉ đợt 2,brand_group = Thương hiệu nhỏ,True,846,206,0.481856,0.0444348,10.7732,-3.81251,27.5707,0.111046,0.154587,True
+train (tap),Chỉ đợt 2,product_group = Chụp tai,False,846,206,0.481856,0.10196,26.4621,11.9715,42.828,0.00302798,0.000188239,True
+train (tap),Chỉ đợt 2,product_group = Hở tai / một bên,False,846,206,0.481856,0.0298874,7.12416,-15.9495,36.5321,0.651396,0.576532,False
+train (tap),Chỉ đợt 2,product_group = Nhét tai,False,846,206,0.481856,0.0522302,12.7795,-11.9634,44.4765,0.166183,0.339528,True
+train (tap),Chỉ đợt 2,location_group = Hà Nội,False,846,206,0.481856,-0.061704,-13.2447,-28.4445,5.1839,0.0892513,0.147396,True
+train (tap),Chỉ đợt 2,location_group = TP.HCM,False,846,206,0.481856,0.0868525,22.1385,0.828596,47.9521,0.0146883,0.041005,True
+train (tap),Chỉ đợt 2,location_group = Tỉnh khác,False,846,206,0.481856,-0.102232,-20.9745,-51.7699,29.4844,0.244988,0.348374,True
+train (tap),Chỉ đợt 2,waterproof_group = Có (không rõ cấp),False,846,206,0.481856,-0.0340181,-7.53403,-17.1336,3.17764,0.10356,0.160371,True
+train (tap),Chỉ đợt 2,waterproof_group = Có mã IP,False,846,206,0.481856,0.0956008,24.6238,-0.696445,56.4,0.0076948,0.0574082,True
+train (tap),Chỉ đợt 2,warranty_group = 1–11 tháng,False,846,206,0.481856,-0.0334489,-7.41277,-26.7362,17.0072,0.38115,0.517257,True
+train (tap),Chỉ đợt 2,warranty_group = ≥ 12 tháng,True,846,206,0.481856,0.0664462,16.5323,-8.19948,47.927,0.13869,0.207479,True
+train (tap),Chỉ đợt 2,positive_seller_rating,True,846,206,0.481856,0.0299923,7.15003,3.82669,10.5797,1.803e-07,2.41519e-05,True
+train (tap),Chỉ đợt 2,ship_on_time_rate,False,846,206,0.481856,-0.00145379,-0.334188,-1.24373,0.583732,0.419988,0.472407,True
+train (tap),Chỉ đợt 2,bluetooth_version_num,True,846,206,0.481856,0.0939605,24.1539,-2.46412,58.0362,0.027292,0.078591,True
+train (tap),Chỉ đợt 2,discount_pct,True,846,206,0.481856,-0.0042093,-0.964546,-1.54098,-0.384733,1.52444e-10,0.0012466,True
+train (tap),Chỉ đợt 2,rating_score,False,846,206,0.481856,0.0609986,15.0797,0.694594,31.5198,0.0505671,0.0393469,True
+train (tap),Chỉ đợt 2,log_sold,False,846,206,0.481856,-0.0369765,-8.16178,-13.5351,-2.45457,0.0101948,0.0058662,True
+train (tap),Chỉ đợt 2,n_variants_capped,False,846,206,0.481856,-0.00993599,-2.26187,-3.9394,-0.555048,0.00405118,0.0098475,True
+train (tap),Chỉ đợt 2,kw_anc,True,846,206,0.481856,0.0867628,22.1133,1.41828,47.0312,0.000337531,0.0351122,True
+train (tap),Chỉ đợt 2,kw_man_hinh_led,False,846,206,0.481856,-0.0743575,-15.7359,-25.718,-4.41244,0.00193737,0.00802392,True
+train (tap),Chỉ đợt 2,name_mentions_big_brand,True,846,206,0.481856,0.345292,121.458,65.1997,196.876,2.42436e-08,2.35819e-07,True
+train (tap),Chỉ đợt 2,has_battery,False,846,206,0.481856,0.0574919,14.1542,4.89905,24.2259,0.0139681,0.00230233,True
+train (tap),Chỉ đợt 2,has_bluetooth,False,846,206,0.481856,-0.0195012,-4.39099,-21.6448,16.6621,0.529603,0.656899,True
+train (tap),Chỉ đợt 2,has_ship_rate,False,846,206,0.481856,0.078844,19.9069,-9.59341,59.0333,0.0879322,0.20642,True
+train (tap),Chỉ đợt 2,has_rating,False,846,206,0.481856,0.0450723,10.936,-1.1543,24.505,0.161167,0.0776749,True
+train (tap),Chỉ đợt 2,has_sold,False,846,206,0.481856,-0.0299857,-6.67149,-17.8921,6.08252,0.338053,0.289149,True
+train (tap),Bỏ biến % giảm,brand_group = Thương hiệu lớn,True,1198,284,0.567158,0.44539,178.862,138.959,225.429,9.57774e-66,7.18256e-31,True
+train (tap),Bỏ biến % giảm,brand_group = Thương hiệu nhỏ,True,1198,284,0.567158,0.0489338,11.9267,-2.33986,28.2775,0.0432947,0.104939,True
+train (tap),Bỏ biến % giảm,product_group = Chụp tai,False,1198,284,0.567158,0.10918,28.5821,13.9859,45.0473,0.000668514,5.25439e-05,True
+train (tap),Bỏ biến % giảm,product_group = Hở tai / một bên,False,1198,284,0.567158,-0.0282548,-6.29878,-25.2508,17.4583,0.604432,0.57136,True
+train (tap),Bỏ biến % giảm,product_group = Nhét tai,False,1198,284,0.567158,0.0713382,17.8523,-4.7902,45.8796,0.0310026,0.130762,True
+train (tap),Bỏ biến % giảm,location_group = Hà Nội,False,1198,284,0.567158,-0.111979,-22.7283,-34.5558,-8.76314,0.00022931,0.00246507,True
+train (tap),Bỏ biến % giảm,location_group = TP.HCM,False,1198,284,0.567158,0.0328411,7.8552,-10.8799,30.5289,0.288419,0.435982,True
+train (tap),Bỏ biến % giảm,location_group = Tỉnh khác,False,1198,284,0.567158,-0.14189,-27.871,-47.2818,-1.31309,0.00419832,0.0411509,True
+train (tap),Bỏ biến % giảm,waterproof_group = Có (không rõ cấp),False,1198,284,0.567158,-0.0352687,-7.79992,-16.1215,1.34719,0.0447132,0.0921462,True
+train (tap),Bỏ biến % giảm,waterproof_group = Có mã IP,False,1198,284,0.567158,0.0590562,14.5661,-6.5015,40.3808,0.0804354,0.188836,True
+train (tap),Bỏ biến % giảm,warranty_group = 1–11 tháng,False,1198,284,0.567158,-0.0479609,-10.4555,-25.2186,7.22211,0.106661,0.22862,True
+train (tap),Bỏ biến % giảm,warranty_group = Không rõ,False,1198,284,0.567158,0.292565,96.1393,-11.7899,336.125,0.150212,0.0981487,True
+train (tap),Bỏ biến % giảm,warranty_group = ≥ 12 tháng,True,1198,284,0.567158,0.162077,45.2368,13.1694,86.3906,0.000472349,0.00350328,True
+train (tap),Bỏ biến % giảm,positive_seller_rating,True,1198,284,0.567158,0.0346223,8.29847,5.50746,11.1633,2.06031e-14,5.69479e-09,True
+train (tap),Bỏ biến % giảm,ship_on_time_rate,False,1198,284,0.567158,-0.00467029,-1.06961,-2.30685,0.183298,0.0179748,0.0936808,True
+train (tap),Bỏ biến % giảm,bluetooth_version_num,True,1198,284,0.567158,0.0957192,24.6577,2.47073,51.6486,0.00329769,0.0276605,True
+train (tap),Bỏ biến % giảm,rating_score,False,1198,284,0.567158,0.0762833,19.2019,8.27922,31.2265,0.000983304,0.000379038,True
+train (tap),Bỏ biến % giảm,log_sold,False,1198,284,0.567158,-0.0477017,-10.402,-14.89,-5.67737,2.56126e-05,3.47402e-05,True
+train (tap),Bỏ biến % giảm,n_variants_capped,False,1198,284,0.567158,-0.0108918,-2.47673,-3.94059,-0.990573,0.000393179,0.00123327,True
+train (tap),Bỏ biến % giảm,kw_anc,True,1198,284,0.567158,0.087297,22.2635,4.15659,43.5183,0.000285234,0.0141586,True
+train (tap),Bỏ biến % giảm,kw_man_hinh_led,False,1198,284,0.567158,-0.0572411,-12.3486,-19.9196,-4.06184,0.00337632,0.00438841,True
+train (tap),Bỏ biến % giảm,name_mentions_big_brand,True,1198,284,0.567158,0.340369,118.962,74.8159,174.256,3.50499e-11,4.56544e-11,True
+train (tap),Bỏ biến % giảm,has_battery,False,1198,284,0.567158,0.0315012,7.52295,-1.00224,16.7823,0.103621,0.0850142,True
+train (tap),Bỏ biến % giảm,has_bluetooth,False,1198,284,0.567158,-0.0267437,-5.97219,-20.0625,10.6017,0.350498,0.455905,True
+train (tap),Bỏ biến % giảm,has_ship_rate,False,1198,284,0.567158,0.10281,26.7098,-3.86752,67.0131,0.00616423,0.0926557,True
+train (tap),Bỏ biến % giảm,has_rating,False,1198,284,0.567158,-0.000370132,-0.0851897,-13.0941,14.8711,0.989522,0.990413,False
+train (tap),Bỏ biến % giảm,has_sold,False,1198,284,0.567158,-0.0501038,-10.8962,-20.9224,0.401137,0.089309,0.058138,True
+train (tap),Bỏ biến lượt bán,brand_group = Thương hiệu lớn,True,1198,284,0.585688,0.428047,167.946,134.612,206.016,2.78285e-63,2.20437e-36,True
+train (tap),Bỏ biến lượt bán,brand_group = Thương hiệu nhỏ,True,1198,284,0.585688,0.0735179,18.4453,4.30951,34.4968,0.00177165,0.00921822,True
+train (tap),Bỏ biến lượt bán,product_group = Chụp tai,False,1198,284,0.585688,0.102653,26.664,12.0856,43.1386,0.000799914,0.00017378,True
+train (tap),Bỏ biến lượt bán,product_group = Hở tai / một bên,False,1198,284,0.585688,-0.0393388,-8.65997,-27.7269,15.4371,0.455948,0.446985,True
+train (tap),Bỏ biến lượt bán,product_group = Nhét tai,False,1198,284,0.585688,0.0756336,19.0237,-3.99025,47.5543,0.0193058,0.111749,True
+train (tap),Bỏ biến lượt bán,location_group = Hà Nội,False,1198,284,0.585688,-0.0876101,-18.2684,-30.0204,-4.54286,0.00223795,0.0110516,True
+train (tap),Bỏ biến lượt bán,location_group = TP.HCM,False,1198,284,0.585688,0.0290892,6.92744,-10.3559,27.543,0.318959,0.455191,True
+train (tap),Bỏ biến lượt bán,location_group = Tỉnh khác,False,1198,284,0.585688,-0.166301,-31.8134,-49.0231,-8.79389,0.000639938,0.0100578,True
+train (tap),Bỏ biến lượt bán,waterproof_group = Có (không rõ cấp),False,1198,284,0.585688,-0.0333655,-7.39499,-15.6762,1.69948,0.0526442,0.107579,True
+train (tap),Bỏ biến lượt bán,waterproof_group = Có mã IP,False,1198,284,0.585688,0.0729227,18.2831,-3.53599,45.0374,0.0246082,0.10616,True
+train (tap),Bỏ biến lượt bán,warranty_group = 1–11 tháng,False,1198,284,0.585688,-0.0267603,-5.97579,-20.8189,11.6498,0.35521,0.480819,True
+train (tap),Bỏ biến lượt bán,warranty_group = Không rõ,False,1198,284,0.585688,0.270739,86.526,-15.0922,309.762,0.177496,0.120069,True
+train (tap),Bỏ biến lượt bán,warranty_group = ≥ 12 tháng,True,1198,284,0.585688,0.16131,44.9808,13.8275,84.6603,0.000208428,0.00273923,True
+train (tap),Bỏ biến lượt bán,positive_seller_rating,True,1198,284,0.585688,0.0295633,7.04424,4.44012,9.71329,1.44399e-11,1.15056e-07,True
+train (tap),Bỏ biến lượt bán,ship_on_time_rate,False,1198,284,0.585688,-0.0032481,-0.745113,-1.91146,0.435098,0.0783093,0.214007,True
+train (tap),Bỏ biến lượt bán,bluetooth_version_num,True,1198,284,0.585688,0.103256,26.84,5.07836,53.1084,0.00188618,0.0134802,True
+train (tap),Bỏ biến lượt bán,discount_pct,True,1198,284,0.585688,-0.00438402,-1.00438,-1.50273,-0.50351,4.11568e-14,0.000103858,True
+train (tap),Bỏ biến lượt bán,rating_score,False,1198,284,0.585688,0.0650467,16.1574,5.18968,28.2686,0.00867597,0.00320773,True
+train (tap),Bỏ biến lượt bán,n_variants_capped,False,1198,284,0.585688,-0.0108348,-2.46394,-3.94276,-0.962349,0.000576152,0.00145914,True
+train (tap),Bỏ biến lượt bán,kw_anc,True,1198,284,0.585688,0.0930852,23.904,4.06914,47.5191,5.90931e-05,0.0162194,True
+train (tap),Bỏ biến lượt bán,kw_man_hinh_led,False,1198,284,0.585688,-0.05759,-12.419,-19.7788,-4.38398,0.00281516,0.00319579,True
+train (tap),Bỏ biến lượt bán,name_mentions_big_brand,True,1198,284,0.585688,0.335487,116.515,72.548,171.684,1.0556e-11,1.13034e-10,True
+train (tap),Bỏ biến lượt bán,has_battery,False,1198,284,0.585688,0.0490341,11.9526,1.97209,22.9099,0.0109951,0.0179724,True
+train (tap),Bỏ biến lượt bán,has_bluetooth,False,1198,284,0.585688,-0.0200817,-4.5187,-20.1839,14.2211,0.461154,0.611923,True
+train (tap),Bỏ biến lượt bán,has_ship_rate,False,1198,284,0.585688,0.0911745,23.36,-5.03824,60.2508,0.0107528,0.11535,True
+train (tap),Bỏ biến lượt bán,has_rating,False,1198,284,0.585688,-0.0326248,-7.23692,-17.2786,4.02375,0.121525,0.197887,False
+train (tap),Thêm lại phí vận chuyển (21 biến),brand_group = Thương hiệu lớn,True,1198,284,0.645596,0.36438,131.409,89.9396,181.933,2.63704e-51,2.81678e-15,True
+train (tap),Thêm lại phí vận chuyển (21 biến),brand_group = Thương hiệu nhỏ,True,1198,284,0.645596,0.0518303,12.6757,-0.602268,27.7274,0.0199649,0.0620233,True
+train (tap),Thêm lại phí vận chuyển (21 biến),product_group = Chụp tai,False,1198,284,0.645596,0.0757795,19.0637,6.46314,33.1557,0.00560564,0.00234509,True
+train (tap),Thêm lại phí vận chuyển (21 biến),product_group = Hở tai / một bên,False,1198,284,0.645596,-0.0439288,-9.62023,-27.0796,12.0194,0.367623,0.354429,True
+train (tap),Thêm lại phí vận chuyển (21 biến),product_group = Nhét tai,False,1198,284,0.645596,0.0835538,21.2143,0.855323,45.6829,0.00747974,0.0403556,True
+train (tap),Thêm lại phí vận chuyển (21 biến),location_group = Hà Nội,False,1198,284,0.645596,-0.073847,-15.6368,-28.2719,-0.775995,0.0104854,0.0400351,True
+train (tap),Thêm lại phí vận chuyển (21 biến),location_group = TP.HCM,False,1198,284,0.645596,0.108682,28.4347,8.2651,52.3618,0.000176752,0.00423636,True
+train (tap),Thêm lại phí vận chuyển (21 biến),location_group = Tỉnh khác,False,1198,284,0.645596,-0.159444,-30.7282,-51.0025,-2.06482,0.00165144,0.0377841,True
+train (tap),Thêm lại phí vận chuyển (21 biến),waterproof_group = Có (không rõ cấp),False,1198,284,0.645596,-0.0276815,-6.17501,-12.721,0.861903,0.0832822,0.0838649,True
+train (tap),Thêm lại phí vận chuyển (21 biến),waterproof_group = Có mã IP,False,1198,284,0.645596,0.0531776,13.0258,-5.2711,34.8568,0.0765072,0.173398,True
+train (tap),Thêm lại phí vận chuyển (21 biến),warranty_group = 1–11 tháng,False,1198,284,0.645596,-0.0129809,-2.94475,-15.9682,12.0971,0.63441,0.68334,True
+train (tap),Thêm lại phí vận chuyển (21 biến),warranty_group = Không rõ,False,1198,284,0.645596,0.377615,138.569,20.073,374.006,0.0320156,0.0132442,True
+train (tap),Thêm lại phí vận chuyển (21 biến),warranty_group = ≥ 12 tháng,True,1198,284,0.645596,0.196835,57.3385,22.0894,102.765,5.76493e-06,0.000507803,True
+train (tap),Thêm lại phí vận chuyển (21 biến),positive_seller_rating,True,1198,284,0.645596,0.0364578,8.75715,5.91365,11.677,4.51511e-17,1.61873e-09,True
+train (tap),Thêm lại phí vận chuyển (21 biến),ship_on_time_rate,False,1198,284,0.645596,-0.00517497,-1.18451,-2.35604,0.00107863,0.00621636,0.0502061,True
+train (tap),Thêm lại phí vận chuyển (21 biến),bluetooth_version_num,True,1198,284,0.645596,0.0791158,19.9819,4.8159,37.3424,0.0121054,0.00841655,True
+train (tap),Thêm lại phí vận chuyển (21 biến),discount_pct,True,1198,284,0.645596,-0.00396616,-0.909085,-1.33482,-0.481518,1.99669e-12,3.97051e-05,True
+train (tap),Thêm lại phí vận chuyển (21 biến),rating_score,False,1198,284,0.645596,0.0516787,12.6364,2.06294,24.3052,0.0226839,0.0181612,True
+train (tap),Thêm lại phí vận chuyển (21 biến),log_sold,False,1198,284,0.645596,-0.0364551,-8.05144,-12.0725,-3.84645,0.000461636,0.000263976,True
+train (tap),Thêm lại phí vận chuyển (21 biến),n_variants_capped,False,1198,284,0.645596,-0.00752027,-1.7167,-3.03145,-0.384129,0.0125236,0.0119189,True
+train (tap),Thêm lại phí vận chuyển (21 biến),kw_anc,True,1198,284,0.645596,0.0758295,19.0774,0.85668,40.59,0.000445189,0.0394078,True
+train (tap),Thêm lại phí vận chuyển (21 biến),kw_man_hinh_led,False,1198,284,0.645596,-0.0472103,-10.3006,-17.9226,-1.97077,0.00712766,0.0166089,True
+train (tap),Thêm lại phí vận chuyển (21 biến),name_mentions_big_brand,True,1198,284,0.645596,0.335122,116.333,70.8182,173.975,2.87998e-11,5.40989e-10,True
+train (tap),Thêm lại phí vận chuyển (21 biến),has_battery,False,1198,284,0.645596,0.0511186,12.4912,3.04937,22.7982,0.00502645,0.00867975,True
+train (tap),Thêm lại phí vận chuyển (21 biến),has_bluetooth,False,1198,284,0.645596,-0.00525267,-1.20219,-12.8568,12.0112,0.830765,0.84971,True
+train (tap),Thêm lại phí vận chuyển (21 biến),has_ship_rate,False,1198,284,0.645596,0.086977,22.1735,-1.31597,51.2541,0.00663661,0.0658985,True
+train (tap),Thêm lại phí vận chuyển (21 biến),has_rating,False,1198,284,0.645596,0.0328194,7.84981,-3.34972,20.3471,0.18991,0.175957,True
+train (tap),Thêm lại phí vận chuyển (21 biến),has_sold,False,1198,284,0.645596,-0.0261302,-5.83927,-16.1229,5.70516,0.322031,0.306687,True
+toàn mẫu,Gốc,brand_group = Thương hiệu lớn,True,1498,333,0.580126,0.406617,155.045,123.557,190.968,1.9712e-65,3.12581e-35,True
+toàn mẫu,Gốc,brand_group = Thương hiệu nhỏ,True,1498,333,0.580126,0.0628773,15.5786,1.86307,31.1408,0.00474963,0.0248102,True
+toàn mẫu,Gốc,product_group = Chụp tai,False,1498,333,0.580126,0.101548,26.3421,13.6204,40.4881,0.000281473,1.94369e-05,True
+toàn mẫu,Gốc,product_group = Hở tai / một bên,False,1498,333,0.580126,-0.0604853,-13.0009,-31.9494,11.2238,0.220072,0.265531,True
+toàn mẫu,Gốc,product_group = Nhét tai,False,1498,333,0.580126,0.0625967,15.5039,-4.01236,38.9883,0.0330253,0.1265,True
+toàn mẫu,Gốc,location_group = Hà Nội,False,1498,333,0.580126,-0.103314,-21.1709,-32.361,-8.1296,6.80068e-05,0.00242014,True
+toàn mẫu,Gốc,location_group = TP.HCM,False,1498,333,0.580126,0.0315952,7.54622,-8.89617,26.9561,0.214325,0.389024,True
+toàn mẫu,Gốc,location_group = Tỉnh khác,False,1498,333,0.580126,-0.174058,-33.0204,-50.8032,-8.80979,0.00015074,0.011062,True
+toàn mẫu,Gốc,waterproof_group = Có (không rõ cấp),False,1498,333,0.580126,-0.0298429,-6.6408,-15.6097,3.28132,0.0586789,0.181708,True
+toàn mẫu,Gốc,waterproof_group = Có mã IP,False,1498,333,0.580126,0.0611971,15.1323,-4.98098,39.5031,0.0267663,0.149774,True
+toàn mẫu,Gốc,warranty_group = 1–11 tháng,False,1498,333,0.580126,-0.0238484,-5.34326,-19.7043,11.5863,0.35958,0.511957,True
+toàn mẫu,Gốc,warranty_group = Không rõ,False,1498,333,0.580126,0.341884,119.727,2.0726,372.998,0.0275158,0.0442104,True
+toàn mẫu,Gốc,warranty_group = ≥ 12 tháng,True,1498,333,0.580126,0.191134,55.2868,23.5959,95.1034,8.44319e-07,0.00017691,True
+toàn mẫu,Gốc,positive_seller_rating,True,1498,333,0.580126,0.0284477,6.76962,4.47012,9.11973,2.21424e-13,8.10951e-09,True
+toàn mẫu,Gốc,ship_on_time_rate,False,1498,333,0.580126,-0.00492354,-1.12729,-2.23321,-0.00885348,0.00188938,0.048234,True
+toàn mẫu,Gốc,bluetooth_version_num,True,1498,333,0.580126,0.0700376,17.4999,-3.01122,42.3488,0.0174125,0.0991494,True
+toàn mẫu,Gốc,discount_pct,True,1498,333,0.580126,-0.0040705,-0.932889,-1.34672,-0.517323,6.99944e-15,1.43225e-05,True
+toàn mẫu,Gốc,rating_score,False,1498,333,0.580126,0.0668264,16.6343,5.8861,28.4736,0.00216001,0.00189783,True
+toàn mẫu,Gốc,log_sold,False,1498,333,0.580126,-0.041124,-9.03464,-13.6762,-4.14346,9.20809e-05,0.000430379,True
+toàn mẫu,Gốc,n_variants_capped,False,1498,333,0.580126,-0.00578576,-1.32339,-2.98313,0.364751,0.0341127,0.123319,True
+toàn mẫu,Gốc,kw_anc,True,1498,333,0.580126,0.0980772,25.3364,2.78294,52.8387,8.0964e-06,0.025797,True
+toàn mẫu,Gốc,kw_man_hinh_led,False,1498,333,0.580126,-0.0563942,-12.1775,-19.3758,-4.33653,0.000897443,0.00302772,True
+toàn mẫu,Gốc,name_mentions_big_brand,True,1498,333,0.580126,0.322862,110.311,73.3436,155.162,8.39622e-14,3.84462e-13,True
+toàn mẫu,Gốc,has_battery,False,1498,333,0.580126,0.0547626,13.439,4.39994,23.2608,0.00176182,0.00302498,True
+toàn mẫu,Gốc,has_bluetooth,False,1498,333,0.580126,-0.031613,-7.02055,-17.9737,5.39519,0.203536,0.254097,True
+toàn mẫu,Gốc,has_ship_rate,False,1498,333,0.580126,0.12508,33.3768,5.50618,68.6098,7.93034e-05,0.0161904,True
+toàn mẫu,Gốc,has_rating,False,1498,333,0.580126,0.0203169,4.78929,-6.62668,17.601,0.432074,0.425545,True
+toàn mẫu,Gốc,has_sold,False,1498,333,0.580126,-0.0300422,-6.68364,-15.9804,3.64186,0.211838,0.195659,True
+toàn mẫu,Bỏ giá ngoại lai,brand_group = Thương hiệu lớn,True,1478,326,0.575534,0.385169,142.756,114.478,174.762,2.34924e-63,1.64556e-35,True
+toàn mẫu,Bỏ giá ngoại lai,brand_group = Thương hiệu nhỏ,True,1478,326,0.575534,0.058411,14.396,0.794207,29.8334,0.00795143,0.0373738,True
+toàn mẫu,Bỏ giá ngoại lai,product_group = Chụp tai,False,1478,326,0.575534,0.113759,29.9447,18.1024,42.9744,2.34708e-05,1.33794e-07,True
+toàn mẫu,Bỏ giá ngoại lai,product_group = Hở tai / một bên,False,1478,326,0.575534,-0.0578595,-12.4733,-30.891,10.8527,0.232066,0.268096,True
+toàn mẫu,Bỏ giá ngoại lai,product_group = Nhét tai,False,1478,326,0.575534,0.0623786,15.4459,-3.86372,38.634,0.025524,0.123615,True
+toàn mẫu,Bỏ giá ngoại lai,location_group = Hà Nội,False,1478,326,0.575534,-0.11084,-22.5252,-33.1889,-10.1595,1.04761e-05,0.000783446,True
+toàn mẫu,Bỏ giá ngoại lai,location_group = TP.HCM,False,1478,326,0.575534,0.00195163,0.450391,-14.2924,17.7292,0.934352,0.955616,True
+toàn mẫu,Bỏ giá ngoại lai,location_group = Tỉnh khác,False,1478,326,0.575534,-0.146923,-28.702,-46.5604,-4.87583,0.000329702,0.0216058,True
+toàn mẫu,Bỏ giá ngoại lai,waterproof_group = Có (không rõ cấp),False,1478,326,0.575534,-0.0308066,-6.84773,-15.4135,2.58551,0.0390112,0.148949,True
+toàn mẫu,Bỏ giá ngoại lai,waterproof_group = Có mã IP,False,1478,326,0.575534,0.0826641,20.9662,0.0685616,46.228,0.00222655,0.0491826,True
+toàn mẫu,Bỏ giá ngoại lai,warranty_group = 1–11 tháng,False,1478,326,0.575534,-0.0223766,-5.02193,-18.9972,11.3645,0.373447,0.524669,True
+toàn mẫu,Bỏ giá ngoại lai,warranty_group = Không rõ,False,1478,326,0.575534,0.0136689,3.19744,-40.3903,78.6573,0.908984,0.910243,True
+toàn mẫu,Bỏ giá ngoại lai,warranty_group = ≥ 12 tháng,True,1478,326,0.575534,0.128469,34.4214,11.0863,62.6584,9.29857e-05,0.00246015,True
+toàn mẫu,Bỏ giá ngoại lai,positive_seller_rating,True,1478,326,0.575534,0.0268493,6.37739,4.15185,8.65049,4.23426e-13,2.032e-08,True
+toàn mẫu,Bỏ giá ngoại lai,ship_on_time_rate,False,1478,326,0.575534,-0.00336653,-0.772175,-1.60267,0.0653244,0.0111658,0.0705325,True
+toàn mẫu,Bỏ giá ngoại lai,bluetooth_version_num,True,1478,326,0.575534,0.101224,26.2478,6.83227,49.1919,0.000223374,0.00637045,True
+toàn mẫu,Bỏ giá ngoại lai,discount_pct,True,1478,326,0.575534,-0.00349057,-0.800511,-1.13485,-0.465044,1.4355e-12,4.14984e-06,True
+toàn mẫu,Bỏ giá ngoại lai,rating_score,False,1478,326,0.575534,0.0654598,16.2679,5.98398,27.5497,0.00181132,0.00150033,True
+toàn mẫu,Bỏ giá ngoại lai,log_sold,False,1478,326,0.575534,-0.0377979,-8.3353,-12.6461,-3.81176,0.000145452,0.000434893,True
+toàn mẫu,Bỏ giá ngoại lai,n_variants_capped,False,1478,326,0.575534,-0.00573615,-1.31211,-2.91866,0.321017,0.0251055,0.114364,True
+toàn mẫu,Bỏ giá ngoại lai,kw_anc,True,1478,326,0.575534,0.107258,28.0141,3.36554,58.5403,8.08248e-07,0.0237532,True
+toàn mẫu,Bỏ giá ngoại lai,kw_man_hinh_led,False,1478,326,0.575534,-0.0578229,-12.4659,-19.6975,-4.5831,0.000489586,0.00257746,True
+toàn mẫu,Bỏ giá ngoại lai,name_mentions_big_brand,True,1478,326,0.575534,0.327833,112.732,76.6779,156.143,3.45069e-15,2.26368e-14,True
+toàn mẫu,Bỏ giá ngoại lai,has_battery,False,1478,326,0.575534,0.0568329,13.9811,5.79699,22.7983,0.000666759,0.000622993,True
+toàn mẫu,Bỏ giá ngoại lai,has_bluetooth,False,1478,326,0.575534,-0.0258628,-5.78128,-17.1132,7.09993,0.28854,0.361265,True
+toàn mẫu,Bỏ giá ngoại lai,has_ship_rate,False,1478,326,0.575534,0.129931,34.8749,7.34348,69.4675,1.78581e-05,0.0103805,True
+toàn mẫu,Bỏ giá ngoại lai,has_rating,False,1478,326,0.575534,0.00907199,2.11087,-8.88727,14.4366,0.715279,0.718632,True
+toàn mẫu,Bỏ giá ngoại lai,has_sold,False,1478,326,0.575534,-0.039706,-8.73716,-18.0914,1.68539,0.0991557,0.0972289,True
+toàn mẫu,Bỏ shop lớn nhất,brand_group = Thương hiệu lớn,True,1220,332,0.605465,0.407633,155.643,115.782,202.867,7.20667e-52,8.1218e-24,True
+toàn mẫu,Bỏ shop lớn nhất,brand_group = Thương hiệu nhỏ,True,1220,332,0.605465,0.0619968,15.3445,-1.76974,35.4404,0.0129311,0.0813122,True
+toàn mẫu,Bỏ shop lớn nhất,product_group = Chụp tai,False,1220,332,0.605465,0.0925106,23.7401,7.41345,42.5485,0.00551776,0.00328393,True
+toàn mẫu,Bỏ shop lớn nhất,product_group = Hở tai / một bên,False,1220,332,0.605465,-0.0846136,-17.7025,-36.9056,7.34498,0.0957513,0.15013,True
+toàn mẫu,Bỏ shop lớn nhất,product_group = Nhét tai,False,1220,332,0.605465,0.0893765,22.8504,3.01453,46.5057,0.00508289,0.0221314,True
+toàn mẫu,Bỏ shop lớn nhất,location_group = Hà Nội,False,1220,332,0.605465,-0.0933719,-19.3456,-31.4523,-5.10068,0.000518066,0.00972988,True
+toàn mẫu,Bỏ shop lớn nhất,location_group = TP.HCM,False,1220,332,0.605465,0.0439328,10.6452,-6.24927,30.5843,0.0830679,0.230605,True
+toàn mẫu,Bỏ shop lớn nhất,location_group = Tỉnh khác,False,1220,332,0.605465,-0.163922,-31.4389,-48.9803,-7.86644,0.000360134,0.0124612,True
+toàn mẫu,Bỏ shop lớn nhất,waterproof_group = Có (không rõ cấp),False,1220,332,0.605465,-0.00607805,-1.38977,-9.38622,7.31234,0.733098,0.744975,True
+toàn mẫu,Bỏ shop lớn nhất,waterproof_group = Có mã IP,False,1220,332,0.605465,0.0879574,22.4496,2.6529,46.0641,0.00233303,0.024519,True
+toàn mẫu,Bỏ shop lớn nhất,warranty_group = 1–11 tháng,False,1220,332,0.605465,-0.0194938,-4.38937,-18.4702,12.1233,0.452171,0.579792,True
+toàn mẫu,Bỏ shop lớn nhất,warranty_group = Không rõ,False,1220,332,0.605465,0.361491,129.874,6.04098,398.319,0.0200873,0.0350664,True
+toàn mẫu,Bỏ shop lớn nhất,warranty_group = ≥ 12 tháng,True,1220,332,0.605465,0.19227,55.6935,23.6441,96.0503,9.66662e-07,0.000187004,True
+toàn mẫu,Bỏ shop lớn nhất,positive_seller_rating,True,1220,332,0.605465,0.0293966,7.00315,4.71152,9.34494,8.8201e-14,2.22607e-09,True
+toàn mẫu,Bỏ shop lớn nhất,ship_on_time_rate,False,1220,332,0.605465,-0.00546332,-1.2501,-2.38149,-0.105595,0.000877776,0.0324781,True
+toàn mẫu,Bỏ shop lớn nhất,bluetooth_version_num,True,1220,332,0.605465,0.0319955,7.6454,-9.05843,27.4173,0.326498,0.390714,True
+toàn mẫu,Bỏ shop lớn nhất,discount_pct,True,1220,332,0.605465,-0.00392317,-0.899276,-1.24552,-0.55182,9.24885e-14,6.40354e-07,True
+toàn mẫu,Bỏ shop lớn nhất,rating_score,False,1220,332,0.605465,0.0665104,16.5495,4.08724,30.5038,0.00478596,0.00809985,True
+toàn mẫu,Bỏ shop lớn nhất,log_sold,False,1220,332,0.605465,-0.0456591,-9.9796,-14.5528,-5.16167,2.61077e-05,8.93548e-05,True
+toàn mẫu,Bỏ shop lớn nhất,n_variants_capped,False,1220,332,0.605465,-0.00303606,-0.69664,-2.2333,0.864167,0.291998,0.378525,True
+toàn mẫu,Bỏ shop lớn nhất,kw_anc,True,1220,332,0.605465,0.161618,45.0835,16.6244,80.4872,5.2408e-07,0.000893077,True
+toàn mẫu,Bỏ shop lớn nhất,kw_man_hinh_led,False,1220,332,0.605465,-0.0644595,-13.7934,-22.3263,-4.32306,0.000473219,0.00539045,True
+toàn mẫu,Bỏ shop lớn nhất,name_mentions_big_brand,True,1220,332,0.605465,0.319328,108.606,67.7781,159.37,1.05787e-11,1.28082e-10,True
+toàn mẫu,Bỏ shop lớn nhất,has_battery,False,1220,332,0.605465,0.0532017,13.0321,2.8991,24.1629,0.00527156,0.010736,True
+toàn mẫu,Bỏ shop lớn nhất,has_bluetooth,False,1220,332,0.605465,-0.0152116,-3.44197,-17.1582,12.5453,0.612307,0.653209,True
+toàn mẫu,Bỏ shop lớn nhất,has_ship_rate,False,1220,332,0.605465,0.108922,28.5056,2.86176,60.5426,0.000603763,0.0273354,True
+toàn mẫu,Bỏ shop lớn nhất,has_rating,False,1220,332,0.605465,0.0109567,2.55497,-9.90638,16.7399,0.686228,0.7019,True
+toàn mẫu,Bỏ shop lớn nhất,has_sold,False,1220,332,0.605465,-0.0436913,-9.5708,-21.265,3.86028,0.131029,0.153917,True
+toàn mẫu,Chỉ đợt 1,brand_group = Thương hiệu lớn,True,441,160,0.683418,0.57771,278.19,160.204,449.676,1.61621e-17,5.88678e-11,True
+toàn mẫu,Chỉ đợt 1,brand_group = Thương hiệu nhỏ,True,441,160,0.683418,0.0173356,4.0724,-18.5653,33.0031,0.724734,0.748328,True
+toàn mẫu,Chỉ đợt 1,product_group = Chụp tai,False,441,160,0.683418,0.0501351,12.2367,-13.3174,45.3243,0.471968,0.378852,True
+toàn mẫu,Chỉ đợt 1,product_group = Hở tai / một bên,False,441,160,0.683418,-0.138917,-27.3755,-46.6253,-1.18333,0.0548757,0.041875,True
+toàn mẫu,Chỉ đợt 1,product_group = Nhét tai,False,441,160,0.683418,0.100033,25.9021,-0.83655,59.8507,0.0690034,0.05852,True
+toàn mẫu,Chỉ đợt 1,location_group = Hà Nội,False,441,160,0.683418,-0.178405,-33.6876,-50.3853,-11.3704,0.00388472,0.0057988,True
+toàn mẫu,Chỉ đợt 1,location_group = TP.HCM,False,441,160,0.683418,-0.0452736,-9.89966,-30.3033,16.4771,0.418279,0.423849,False
+toàn mẫu,Chỉ đợt 1,location_group = Tỉnh khác,False,441,160,0.683418,-0.294408,-49.2317,-64.3045,-27.7944,0.00033596,0.000205014,True
+toàn mẫu,Chỉ đợt 1,waterproof_group = Có (không rõ cấp),False,441,160,0.683418,0.00396066,0.916146,-10.1299,13.3199,0.891237,0.876725,False
+toàn mẫu,Chỉ đợt 1,waterproof_group = Có mã IP,False,441,160,0.683418,0.0515443,12.6015,-12.7232,45.2746,0.350017,0.358938,True
+toàn mẫu,Chỉ đợt 1,warranty_group = 1–11 tháng,False,441,160,0.683418,0.0673306,16.7698,-3.22843,40.9008,0.0933076,0.105087,False
+toàn mẫu,Chỉ đợt 1,warranty_group = Không rõ,False,441,160,0.683418,0.371568,135.271,3.62317,434.169,0.0228182,0.0409588,True
+toàn mẫu,Chỉ đợt 1,warranty_group = ≥ 12 tháng,True,441,160,0.683418,0.388735,144.757,45.8795,310.654,4.19534e-05,0.000806338,True
+toàn mẫu,Chỉ đợt 1,positive_seller_rating,True,441,160,0.683418,0.0304299,7.25805,3.49555,11.1573,4.43594e-05,0.000155395,True
+toàn mẫu,Chỉ đợt 1,ship_on_time_rate,False,441,160,0.683418,-0.00765573,-1.74735,-3.7821,0.330429,0.0280699,0.0981494,True
+toàn mẫu,Chỉ đợt 1,bluetooth_version_num,True,441,160,0.683418,0.0625531,15.4923,-9.25899,46.995,0.24253,0.239998,True
+toàn mẫu,Chỉ đợt 1,discount_pct,True,441,160,0.683418,-0.00193005,-0.443424,-1.00943,0.125818,0.096907,0.125685,True
+toàn mẫu,Chỉ đợt 1,rating_score,False,441,160,0.683418,0.0677069,16.871,-2.48778,40.0731,0.0903957,0.0910394,True
+toàn mẫu,Chỉ đợt 1,log_sold,False,441,160,0.683418,-0.0683241,-14.5571,-21.7257,-6.73198,0.000146771,0.000514541,True
+toàn mẫu,Chỉ đợt 1,n_variants_capped,False,441,160,0.683418,-0.00742498,-1.69513,-4.36529,1.04958,0.241864,0.22195,True
+toàn mẫu,Chỉ đợt 1,kw_anc,True,441,160,0.683418,-0.0185274,-4.17636,-32.7576,36.5533,0.789788,0.812288,False
+toàn mẫu,Chỉ đợt 1,kw_man_hinh_led,False,441,160,0.683418,-0.0167572,-3.78501,-15.1316,9.07856,0.555869,0.544522,True
+toàn mẫu,Chỉ đợt 1,name_mentions_big_brand,True,441,160,0.683418,0.239237,73.4749,27.7785,135.513,0.000874986,0.000491979,True
+toàn mẫu,Chỉ đợt 1,has_battery,False,441,160,0.683418,0.00740321,1.71926,-15.2315,22.0597,0.830235,0.853712,True
+toàn mẫu,Chỉ đợt 1,has_bluetooth,False,441,160,0.683418,0.0302538,7.21456,-21.944,47.2657,0.620906,0.66527,False
+toàn mẫu,Chỉ đợt 1,has_ship_rate,False,441,160,0.683418,0.0926571,23.7819,-10.2554,70.7285,0.10933,0.191947,True
+toàn mẫu,Chỉ đợt 1,has_rating,False,441,160,0.683418,0.0563176,13.8459,-22.0767,66.3289,0.481784,0.500317,True
+toàn mẫu,Chỉ đợt 1,has_sold,False,441,160,0.683418,-0.0803291,-16.8866,-39.9244,14.9856,0.270346,0.262118,True
+toàn mẫu,Chỉ đợt 2,brand_group = Thương hiệu lớn,True,1057,241,0.450359,0.341212,119.388,89.6362,153.807,1.36037e-36,7.57519e-22,True
+toàn mẫu,Chỉ đợt 2,brand_group = Thương hiệu nhỏ,True,1057,241,0.450359,0.0434403,10.5199,-4.63039,28.0768,0.102831,0.18267,True
+toàn mẫu,Chỉ đợt 2,product_group = Chụp tai,False,1057,241,0.450359,0.0939077,24.1388,11.0444,38.7774,0.00301288,0.000169217,True
+toàn mẫu,Chỉ đợt 2,product_group = Hở tai / một bên,False,1057,241,0.450359,0.014467,3.38726,-19.667,33.0577,0.81074,0.795019,False
+toàn mẫu,Chỉ đợt 2,product_group = Nhét tai,False,1057,241,0.450359,0.0469075,11.4057,-11.4971,40.2353,0.187874,0.356158,True
+toàn mẫu,Chỉ đợt 2,location_group = Hà Nội,False,1057,241,0.450359,-0.0565289,-12.2047,-26.5916,5.00173,0.0718801,0.153248,True
+toàn mẫu,Chỉ đợt 2,location_group = TP.HCM,False,1057,241,0.450359,0.0855267,21.7662,1.21901,46.4843,0.00513225,0.0368581,True
+toàn mẫu,Chỉ đợt 2,location_group = Tỉnh khác,False,1057,241,0.450359,-0.10914,-22.2214,-50.7688,22.8796,0.163827,0.280142,True
+toàn mẫu,Chỉ đợt 2,waterproof_group = Có (không rõ cấp),False,1057,241,0.450359,-0.035288,-7.80402,-17.8735,3.5001,0.0642714,0.167662,True
+toàn mẫu,Chỉ đợt 2,waterproof_group = Có mã IP,False,1057,241,0.450359,0.0765905,19.2863,-5.0834,49.9129,0.0178419,0.129782,True
+toàn mẫu,Chỉ đợt 2,warranty_group = 1–11 tháng,False,1057,241,0.450359,-0.038094,-8.39777,-27.1402,15.1659,0.276445,0.451106,True
+toàn mẫu,Chỉ đợt 2,warranty_group = ≥ 12 tháng,True,1057,241,0.450359,0.0917645,23.5277,-1.20779,54.4565,0.022895,0.0637162,True
+toàn mẫu,Chỉ đợt 2,positive_seller_rating,True,1057,241,0.450359,0.024078,5.70074,3.02758,8.44326,3.09462e-07,2.89278e-05,True
+toàn mẫu,Chỉ đợt 2,ship_on_time_rate,False,1057,241,0.450359,-0.00233195,-0.535513,-1.59549,0.535879,0.152858,0.324514,True
+toàn mẫu,Chỉ đợt 2,bluetooth_version_num,True,1057,241,0.450359,0.0828061,21.0058,-3.10223,51.1118,0.0267074,0.092232,True
+toàn mẫu,Chỉ đợt 2,discount_pct,True,1057,241,0.450359,-0.00406545,-0.931736,-1.41566,-0.445436,1.51224e-11,0.000208839,True
+toàn mẫu,Chỉ đợt 2,rating_score,False,1057,241,0.450359,0.0605715,14.9666,2.66659,28.7401,0.0199136,0.0159168,True
+toàn mẫu,Chỉ đợt 2,log_sold,False,1057,241,0.450359,-0.0259327,-5.79645,-11.4636,0.233409,0.0521238,0.0591777,True
+toàn mẫu,Chỉ đợt 2,n_variants_capped,False,1057,241,0.450359,-0.00558222,-1.27713,-3.36256,0.853312,0.0678103,0.236823,True
+toàn mẫu,Chỉ đợt 2,kw_anc,True,1057,241,0.450359,0.102164,26.5214,0.480384,59.3113,9.03658e-06,0.0454584,True
+toàn mẫu,Chỉ đợt 2,kw_man_hinh_led,False,1057,241,0.450359,-0.0701475,-14.9151,-25.3409,-3.03334,0.00101221,0.0156595,True
+toàn mẫu,Chỉ đợt 2,name_mentions_big_brand,True,1057,241,0.450359,0.34302,120.303,73.5526,179.647,2.65883e-11,4.04428e-10,True
+toàn mẫu,Chỉ đợt 2,has_battery,False,1057,241,0.450359,0.0604983,14.9472,6.53525,24.0233,0.00451223,0.000371573,True
+toàn mẫu,Chỉ đợt 2,has_bluetooth,False,1057,241,0.450359,-0.0304029,-6.76111,-18.9046,7.20085,0.279662,0.324013,True
+toàn mẫu,Chỉ đợt 2,has_ship_rate,False,1057,241,0.450359,0.111719,29.3358,-0.292994,67.7689,0.00504115,0.0526192,True
+toàn mẫu,Chỉ đợt 2,has_rating,False,1057,241,0.450359,0.0231657,5.47892,-6.69142,19.2366,0.434882,0.39226,True
+toàn mẫu,Chỉ đợt 2,has_sold,False,1057,241,0.450359,-0.0237165,-5.3145,-16.4608,7.31896,0.38766,0.391243,True
+toàn mẫu,Bỏ biến % giảm,brand_group = Thương hiệu lớn,True,1498,333,0.558366,0.434524,171.972,134.627,215.26,5.11036e-72,9.57674e-33,True
+toàn mẫu,Bỏ biến % giảm,brand_group = Thương hiệu nhỏ,True,1498,333,0.558366,0.0497134,12.1278,-2.56333,29.034,0.0289886,0.109797,True
+toàn mẫu,Bỏ biến % giảm,product_group = Chụp tai,False,1498,333,0.558366,0.104622,27.2396,13.6492,42.4552,0.000305243,3.50103e-05,True
+toàn mẫu,Bỏ biến % giảm,product_group = Hở tai / một bên,False,1498,333,0.558366,-0.0422465,-9.26946,-29.2803,16.4037,0.407163,0.44305,True
+toàn mẫu,Bỏ biến % giảm,product_group = Nhét tai,False,1498,333,0.558366,0.0578351,14.2444,-5.73441,38.4577,0.0561188,0.173868,True
+toàn mẫu,Bỏ biến % giảm,location_group = Hà Nội,False,1498,333,0.558366,-0.114498,-23.1751,-34.6667,-9.66235,2.96664e-05,0.00150269,True
+toàn mẫu,Bỏ biến % giảm,location_group = TP.HCM,False,1498,333,0.558366,0.0399584,9.63731,-8.41312,31.2452,0.136529,0.315089,True
+toàn mẫu,Bỏ biến % giảm,location_group = Tỉnh khác,False,1498,333,0.558366,-0.154604,-29.952,-48.9565,-3.87188,0.000774147,0.0276078,True
+toàn mẫu,Bỏ biến % giảm,waterproof_group = Có (không rõ cấp),False,1498,333,0.558366,-0.0353097,-7.80862,-16.5134,1.80376,0.0289347,0.107789,True
+toàn mẫu,Bỏ biến % giảm,waterproof_group = Có mã IP,False,1498,333,0.558366,0.0541008,13.2663,-7.27302,38.3552,0.0612234,0.221541,True
+toàn mẫu,Bỏ biến % giảm,warranty_group = 1–11 tháng,False,1498,333,0.558366,-0.0570649,-12.313,-26.1972,4.18315,0.0314261,0.1347,True
+toàn mẫu,Bỏ biến % giảm,warranty_group = Không rõ,False,1498,333,0.558366,0.326734,112.194,-3.52482,366.715,0.0416138,0.0613153,True
+toàn mẫu,Bỏ biến % giảm,warranty_group = ≥ 12 tháng,True,1498,333,0.558366,0.182152,52.1081,20.3593,92.2316,8.16813e-06,0.000484285,True
+toàn mẫu,Bỏ biến % giảm,positive_seller_rating,True,1498,333,0.558366,0.0316403,7.55741,5.16045,10.009,2.28929e-15,6.72058e-10,True
+toàn mẫu,Bỏ biến % giảm,ship_on_time_rate,False,1498,333,0.558366,-0.00551279,-1.26134,-2.44311,-0.0652622,0.000916642,0.0388694,True
+toàn mẫu,Bỏ biến % giảm,bluetooth_version_num,True,1498,333,0.558366,0.0745442,18.7256,-2.44851,44.4956,0.0104776,0.0865676,True
+toàn mẫu,Bỏ biến % giảm,rating_score,False,1498,333,0.558366,0.073246,18.3712,7.63922,30.1732,0.000512861,0.000546623,True
+toàn mẫu,Bỏ biến % giảm,log_sold,False,1498,333,0.558366,-0.044771,-9.79533,-14.1661,-5.20204,2.50324e-05,5.57568e-05,True
+toàn mẫu,Bỏ biến % giảm,n_variants_capped,False,1498,333,0.558366,-0.0078598,-1.79351,-3.38158,-0.179336,0.00313889,0.0296824,True
+toàn mẫu,Bỏ biến % giảm,kw_anc,True,1498,333,0.558366,0.100741,26.1076,4.2079,52.6096,1.0373e-05,0.0173032,True
+toàn mẫu,Bỏ biến % giảm,kw_man_hinh_led,False,1498,333,0.558366,-0.0597502,-12.8535,-20.2014,-4.82902,0.000698142,0.00229855,True
+toàn mẫu,Bỏ biến % giảm,name_mentions_big_brand,True,1498,333,0.558366,0.335128,116.335,77.2372,164.059,5.00969e-14,2.77e-13,True
+toàn mẫu,Bỏ biến % giảm,has_battery,False,1498,333,0.558366,0.0380627,9.15979,0.932017,18.0583,0.0302773,0.028495,True
+toàn mẫu,Bỏ biến % giảm,has_bluetooth,False,1498,333,0.558366,-0.0366168,-8.08569,-18.6548,3.85671,0.157357,0.175467,True
+toàn mẫu,Bỏ biến % giảm,has_ship_rate,False,1498,333,0.558366,0.135571,36.6378,5.83962,76.3979,4.15529e-05,0.0167528,True
+toàn mẫu,Bỏ biến % giảm,has_rating,False,1498,333,0.558366,-0.0100035,-2.27706,-13.9096,10.9272,0.699954,0.720934,False
+toàn mẫu,Bỏ biến % giảm,has_sold,False,1498,333,0.558366,-0.0416177,-9.13799,-18.4572,1.24626,0.101587,0.0824368,True
+toàn mẫu,Bỏ biến lượt bán,brand_group = Thương hiệu lớn,True,1498,333,0.575437,0.415733,160.455,128.033,197.487,3.36879e-68,5.91847e-36,True
+toàn mẫu,Bỏ biến lượt bán,brand_group = Thương hiệu nhỏ,True,1498,333,0.575437,0.0723032,18.1145,3.44182,34.8684,0.00103849,0.0140531,True
+toàn mẫu,Bỏ biến lượt bán,product_group = Chụp tai,False,1498,333,0.575437,0.10282,26.7127,13.6259,41.3068,0.000225001,2.53031e-05,True
+toàn mẫu,Bỏ biến lượt bán,product_group = Hở tai / một bên,False,1498,333,0.575437,-0.0550528,-11.9058,-30.9799,12.4394,0.25902,0.307554,True
+toàn mẫu,Bỏ biến lượt bán,product_group = Nhét tai,False,1498,333,0.575437,0.0590975,14.577,-5.41751,38.7983,0.0473418,0.163704,True
+toàn mẫu,Bỏ biến lượt bán,location_group = Hà Nội,False,1498,333,0.575437,-0.0931926,-19.3123,-30.9215,-5.75208,0.000264596,0.00692641,True
+toàn mẫu,Bỏ biến lượt bán,location_group = TP.HCM,False,1498,333,0.575437,0.0344225,8.24866,-8.68349,28.3204,0.177191,0.360007,True
+toàn mẫu,Bỏ biến lượt bán,location_group = Tỉnh khác,False,1498,333,0.575437,-0.182474,-34.3059,-51.664,-10.7143,8.07409e-05,0.00742534,True
+toàn mẫu,Bỏ biến lượt bán,waterproof_group = Có (không rõ cấp),False,1498,333,0.575437,-0.0324348,-7.19632,-15.7607,2.23883,0.0407492,0.130142,True
+toàn mẫu,Bỏ biến lượt bán,waterproof_group = Có mã IP,False,1498,333,0.575437,0.0651303,16.1797,-4.94612,42.0008,0.0187171,0.142527,True
+toàn mẫu,Bỏ biến lượt bán,warranty_group = 1–11 tháng,False,1498,333,0.575437,-0.0368672,-8.13865,-21.8841,8.02542,0.152899,0.303641,True
+toàn mẫu,Bỏ biến lượt bán,warranty_group = Không rõ,False,1498,333,0.575437,0.31562,106.833,-5.88574,354.554,0.0495318,0.0703354,True
+toàn mẫu,Bỏ biến lượt bán,warranty_group = ≥ 12 tháng,True,1498,333,0.575437,0.178223,50.7381,19.7821,89.6942,4.1913e-06,0.000506607,True
+toàn mẫu,Bỏ biến lượt bán,positive_seller_rating,True,1498,333,0.575437,0.0267041,6.34183,4.10441,8.62734,2.63629e-12,2.81886e-08,True
+toàn mẫu,Bỏ biến lượt bán,ship_on_time_rate,False,1498,333,0.575437,-0.00444459,-1.01818,-2.15808,0.134989,0.0048864,0.0831312,True
+toàn mẫu,Bỏ biến lượt bán,bluetooth_version_num,True,1498,333,0.575437,0.0813773,20.6083,0.250402,45.1003,0.00564992,0.0469977,True
+toàn mẫu,Bỏ biến lượt bán,discount_pct,True,1498,333,0.575437,-0.00418089,-0.958067,-1.38198,-0.532335,1.45629e-15,1.36793e-05,True
+toàn mẫu,Bỏ biến lượt bán,rating_score,False,1498,333,0.575437,0.0646674,16.0559,5.73992,27.3784,0.00282253,0.00180173,True
+toàn mẫu,Bỏ biến lượt bán,n_variants_capped,False,1498,333,0.575437,-0.00730352,-1.66764,-3.34129,0.0349989,0.00790931,0.0548281,True
+toàn mẫu,Bỏ biến lượt bán,kw_anc,True,1498,333,0.575437,0.104785,27.2872,3.71335,56.2192,2.06719e-06,0.0210941,True
+toàn mẫu,Bỏ biến lượt bán,kw_man_hinh_led,False,1498,333,0.575437,-0.0558454,-12.0664,-19.2244,-4.27417,0.00131565,0.00310328,True
+toàn mẫu,Bỏ biến lượt bán,name_mentions_big_brand,True,1498,333,0.575437,0.333922,115.736,77.8192,161.737,4.79516e-15,6.841e-14,True
+toàn mẫu,Bỏ biến lượt bán,has_battery,False,1498,333,0.575437,0.0526281,12.8829,3.40447,23.2302,0.00273329,0.00691188,True
+toàn mẫu,Bỏ biến lượt bán,has_bluetooth,False,1498,333,0.575437,-0.0313299,-6.95992,-18.3188,5.97851,0.208008,0.276557,True
+toàn mẫu,Bỏ biến lượt bán,has_ship_rate,False,1498,333,0.575437,0.125336,33.4552,4.84121,69.8787,8.48269e-05,0.0192302,True
+toàn mẫu,Bỏ biến lượt bán,has_rating,False,1498,333,0.575437,-0.0357435,-7.90066,-17.7458,3.12281,0.0607202,0.153063,False
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),brand_group = Thương hiệu lớn,True,1498,333,0.630535,0.355742,126.852,87.9895,173.748,3.6987e-54,3.82925e-16,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),brand_group = Thương hiệu nhỏ,True,1498,333,0.630535,0.0529844,12.9755,-1.00648,28.9324,0.0114859,0.0701926,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),product_group = Chụp tai,False,1498,333,0.630535,0.0719705,18.0241,6.24722,31.1063,0.00562355,0.00209302,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),product_group = Hở tai / một bên,False,1498,333,0.630535,-0.0609672,-13.0974,-30.5253,8.70232,0.181719,0.218158,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),product_group = Nhét tai,False,1498,333,0.630535,0.0689702,17.2115,-1.44458,39.3991,0.0162122,0.0724489,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),location_group = Hà Nội,False,1498,333,0.630535,-0.0822912,-17.2613,-29.3304,-3.131,0.00137794,0.0186536,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),location_group = TP.HCM,False,1498,333,0.630535,0.116467,30.7575,10.7121,54.4323,5.02546e-06,0.001666,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),location_group = Tỉnh khác,False,1498,333,0.630535,-0.175868,-33.2991,-53.2778,-4.77725,0.00023108,0.0259086,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),waterproof_group = Có (không rõ cấp),False,1498,333,0.630535,-0.0228581,-5.12716,-11.5407,1.75134,0.12474,0.140036,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),waterproof_group = Có mã IP,False,1498,333,0.630535,0.0531982,13.0312,-4.1886,33.3458,0.0373876,0.145819,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),warranty_group = 1–11 tháng,False,1498,333,0.630535,-0.0213151,-4.78949,-17.2953,9.60737,0.38725,0.493424,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),warranty_group = Không rõ,False,1498,333,0.630535,0.419021,162.435,27.1211,441.782,0.00424814,0.00924007,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),warranty_group = ≥ 12 tháng,True,1498,333,0.630535,0.212469,63.1058,28.6712,106.756,2.77464e-08,6.16849e-05,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),positive_seller_rating,True,1498,333,0.630535,0.0319779,7.64105,5.18359,10.1559,2.63623e-14,1.112e-09,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),ship_on_time_rate,False,1498,333,0.630535,-0.00634351,-1.45003,-2.60596,-0.280385,7.79212e-05,0.0154069,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),bluetooth_version_num,True,1498,333,0.630535,0.0614084,15.1883,-0.143126,32.8737,0.029365,0.0523285,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),discount_pct,True,1498,333,0.630535,-0.00390754,-0.895708,-1.26439,-0.525648,1.59054e-14,3.04895e-06,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),rating_score,False,1498,333,0.630535,0.0544181,13.3491,2.82315,24.9526,0.00728255,0.0118996,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),log_sold,False,1498,333,0.630535,-0.0353331,-7.81358,-11.876,-3.56394,0.000326569,0.000438988,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),n_variants_capped,False,1498,333,0.630535,-0.00406985,-0.932741,-2.34562,0.500582,0.12275,0.200272,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),kw_anc,True,1498,333,0.630535,0.0909533,23.2972,1.14906,50.295,1.92226e-05,0.038233,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),kw_man_hinh_led,False,1498,333,0.630535,-0.0472258,-10.3038,-17.8499,-2.06449,0.00318603,0.015456,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),name_mentions_big_brand,True,1498,333,0.630535,0.326197,111.932,73.6003,158.728,2.7785e-14,1.08582e-12,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),has_battery,False,1498,333,0.630535,0.0568545,13.9868,5.02499,23.7133,0.00063356,0.00181122,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),has_bluetooth,False,1498,333,0.630535,-0.0193996,-4.36863,-14.0866,6.44852,0.398341,0.41281,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),has_ship_rate,False,1498,333,0.630535,0.114777,30.2497,6.27331,59.6354,8.66024e-05,0.01105,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),has_rating,False,1498,333,0.630535,0.0282796,6.72829,-3.9321,18.5716,0.224473,0.224375,True
+toàn mẫu,Thêm lại phí vận chuyển (21 biến),has_sold,False,1498,333,0.630535,-0.0239191,-5.35865,-15.1021,5.50304,0.293058,0.319393,True
+"test (tap), không dùng để chọn biến",Gốc,brand_group = Thương hiệu lớn,True,300,130,0.546198,0.33669,117.115,67.5274,181.38,1.98179e-07,2.79126e-08,True
+"test (tap), không dùng để chọn biến",Gốc,brand_group = Thương hiệu nhỏ,True,300,130,0.546198,0.0574046,14.1313,-10.7259,45.9095,0.365172,0.28902,True
+"test (tap), không dùng để chọn biến",Gốc,product_group = Chụp tai,False,300,130,0.546198,0.0950048,24.4528,-11.0391,74.1047,0.214848,0.199644,True
+"test (tap), không dùng để chọn biến",Gốc,product_group = Hở tai / một bên,False,300,130,0.546198,-0.154062,-29.8645,-58.5242,18.599,0.241534,0.183878,True
+"test (tap), không dùng để chọn biến",Gốc,product_group = Nhét tai,False,300,130,0.546198,-0.0403982,-8.88251,-34.4484,26.6544,0.63076,0.577219,True
+"test (tap), không dùng để chọn biến",Gốc,location_group = Hà Nội,False,300,130,0.546198,-0.121123,-24.3382,-43.8357,1.92777,0.0648899,0.0663484,True
+"test (tap), không dùng để chọn biến",Gốc,location_group = TP.HCM,False,300,130,0.546198,0.023137,5.47196,-20.9583,40.74,0.701715,0.715414,True
+"test (tap), không dùng để chọn biến",Gốc,location_group = Tỉnh khác,False,300,130,0.546198,-0.1974,-36.5253,-65.0414,15.2514,0.167278,0.13408,True
+"test (tap), không dùng để chọn biến",Gốc,waterproof_group = Có (không rõ cấp),False,300,130,0.546198,-0.0125519,-2.84881,-19.8236,17.7198,0.777485,0.76636,True
+"test (tap), không dùng để chọn biến",Gốc,waterproof_group = Có mã IP,False,300,130,0.546198,0.0736375,18.4779,-16.6973,68.5062,0.26493,0.342685,True
+"test (tap), không dùng để chọn biến",Gốc,warranty_group = 1–11 tháng,False,300,130,0.546198,-0.0758834,-16.0315,-36.7579,11.4877,0.221037,0.224867,True
+"test (tap), không dùng để chọn biến",Gốc,warranty_group = Không rõ,False,300,130,0.546198,0.460015,188.413,-14.3382,871.051,0.17835,0.0866883,True
+"test (tap), không dùng để chọn biến",Gốc,warranty_group = ≥ 12 tháng,True,300,130,0.546198,0.262404,82.9802,18.9059,181.582,0.00816834,0.00637148,True
+"test (tap), không dùng để chọn biến",Gốc,positive_seller_rating,True,300,130,0.546198,0.0215782,5.09408,1.5722,8.73807,0.00873973,0.00460252,True
+"test (tap), không dùng để chọn biến",Gốc,ship_on_time_rate,False,300,130,0.546198,-0.00827425,-1.88718,-3.59437,-0.149763,0.018658,0.0336269,True
+"test (tap), không dùng để chọn biến",Gốc,bluetooth_version_num,True,300,130,0.546198,0.0022886,0.528362,-25.8265,36.2475,0.973244,0.972696,True
+"test (tap), không dùng để chọn biến",Gốc,discount_pct,True,300,130,0.546198,-0.00388436,-0.890419,-1.47967,-0.297639,0.00561594,0.00357918,True
+"test (tap), không dùng để chọn biến",Gốc,rating_score,False,300,130,0.546198,0.0773063,19.483,0.97673,41.381,0.170466,0.038326,True
+"test (tap), không dùng để chọn biến",Gốc,log_sold,False,300,130,0.546198,-0.00935263,-2.1305,-12.3596,9.29252,0.760234,0.700158,True
+"test (tap), không dùng để chọn biến",Gốc,n_variants_capped,False,300,130,0.546198,0.00451682,1.04546,-2.08182,4.27262,0.46987,0.513934,True
+"test (tap), không dùng để chọn biến",Gốc,kw_anc,True,300,130,0.546198,0.157268,43.6376,-8.97175,126.652,0.0305399,0.118683,True
+"test (tap), không dùng để chọn biến",Gốc,kw_man_hinh_led,False,300,130,0.546198,-0.0191095,-4.30473,-18.7471,12.7047,0.654609,0.595552,True
+"test (tap), không dùng để chọn biến",Gốc,name_mentions_big_brand,True,300,130,0.546198,0.349584,123.658,60.1418,212.365,8.06987e-05,4.9552e-06,True
+"test (tap), không dùng để chọn biến",Gốc,has_battery,False,300,130,0.546198,0.0641126,15.9078,-3.31135,38.9472,0.169048,0.109616,True
+"test (tap), không dùng để chọn biến",Gốc,has_bluetooth,False,300,130,0.546198,-0.0710781,-15.0972,-40.2742,20.693,0.307235,0.358982,True
+"test (tap), không dùng để chọn biến",Gốc,has_ship_rate,False,300,130,0.546198,0.248857,77.3605,26.9878,147.715,0.00104065,0.000917173,True
+"test (tap), không dùng để chọn biến",Gốc,has_rating,False,300,130,0.546198,-0.0259635,-5.80313,-30.8818,28.375,0.7274,0.703024,True
+"test (tap), không dùng để chọn biến",Gốc,has_sold,False,300,130,0.546198,0.00899323,2.09236,-21.398,32.6029,0.87983,0.875737,True
