@@ -1,0 +1,13 @@
+﻿mo_hinh,chi_so,da_cong_bo,tinh_lai,lech
+1. Hồi quy tuyến tính,CV ngẫu nhiên,0.6241,0.6241,0.0000
+1. Hồi quy tuyến tính,CV theo shop,0.5727,0.5727,-0.0000
+1. Hồi quy tuyến tính,"('R²', 'tap')",0.5617,0.5617,0.0000
+1. Hồi quy tuyến tính,"('R²', 'tap_shop')",0.4779,0.4779,-0.0000
+2. Cây quyết định,CV ngẫu nhiên,0.6029,0.6029,-0.0000
+2. Cây quyết định,CV theo shop,0.4303,0.4303,0.0000
+2. Cây quyết định,"('R²', 'tap')",0.6123,0.6123,-0.0000
+2. Cây quyết định,"('R²', 'tap_shop')",-0.1049,-0.1049,-0.0000
+3. Gradient Boosting,CV ngẫu nhiên,0.7139,0.7139,0.0000
+3. Gradient Boosting,CV theo shop,0.5973,0.5973,-0.0000
+3. Gradient Boosting,"('R²', 'tap')",0.7074,0.7074,-0.0000
+3. Gradient Boosting,"('R²', 'tap_shop')",0.4247,0.4247,-0.0000
