@@ -1,0 +1,35 @@
+﻿mo_hinh,tham_so,khoang_tim,thang,so_cau_hinh,mac_dinh,chon_tren_tap_train,chon_tren_tap_shop_train,pho_bien_nhat_long_cv,phan_bo_25_fold,so_cau_hinh_khac_nhau_duoc_chon,cau_hinh_pho_bien_nhat_so_fold,tham_so_co_dinh
+Ridge,alpha,1e-3 – 1e4,"log, lưới đều",30,1.0,4.175318936560405,12.689610031679234,7.278953843983154,"trung vị 7.279; IQR 4.175 – 7.279; min 2.395, max 22.12",5,13/25,
+Lasso,alpha,1e-5 – 1,"log, lưới đều",30,1.0,0.0005298316906283713,0.0002395026619987486,1e-05,"trung vị 0.0003562; IQR 0.0001083 – 0.000788; min 1e-05, max 0.002593",9,6/25,
+ElasticNet,alpha,1e-5 – 1,log,30,1.0,0.0014445251022763056,0.0014445251022763056,0.0014445251022763056,"trung vị 0.001445; IQR 0.001445 – 0.009164; min 0.0003335, max 0.009164",3,14/25,
+ElasticNet,l1_ratio,"0,05 – 1",tuyến tính,30,0.5,0.32666768318813977,0.32666768318813977,0.32666768318813977,"trung vị 0.3267; IQR 0.09413 – 0.3267; min 0.09413, max 0.3267",3,14/25,
+SVR-RBF,C,1e-2 – 1e2,log,30,1.0,0.5342937261279778,4.467752817973908,0.5342937261279778,"trung vị 0.5343; IQR 0.5343 – 0.5762; min 0.5343, max 88.62",5,18/25,
+SVR-RBF,gamma,1e-4 – 1,log,30,scale,0.0280163515871626,0.012030178871154668,0.0280163515871626,"trung vị 0.02802; IQR 0.01203 – 0.02802; min 0.0006235, max 0.02802",5,18/25,
+SVR-RBF,epsilon,"0,01 – 0,3",log,30,0.1,0.02692655251486473,0.028869220380495747,0.02692655251486473,"trung vị 0.02693; IQR 0.02693 – 0.02693; min 0.01514, max 0.2044",5,18/25,
+Decision Tree,max_depth,2 – 15,tuyến tính,30,không giới hạn / theo thư viện,3.0,4.0,10.0,"trung vị 10; IQR 9 – 13; min 4, max 14",14,4/25,
+Decision Tree,min_samples_leaf,1 – 50,tuyến tính,30,1,10.0,22.0,40.0,"trung vị 36; IQR 18 – 42; min 3, max 49",14,4/25,
+Decision Tree,ccp_alpha,1e-5 – 1e-2,log,30,0.0,0.002115429079726122,2.6828750938254374e-05,3.872118032174584e-05,"trung vị 0.0001329; IQR 2.683e-05 – 0.0003753; min 1.05e-05, max 0.005829",14,4/25,
+Random Forest,max_depth,"không giới hạn, 5, 8, 12, 20",rời rạc,30,không giới hạn / theo thư viện,12.0,12.0,8.0,8: 18/25; 12: 6/25; 5: 1/25,6,12/25,"{""n_estimators"": 300}"
+Random Forest,min_samples_leaf,1 – 20,tuyến tính,30,1,2.0,2.0,4.0,"trung vị 4; IQR 2 – 4; min 2, max 7",6,12/25,"{""n_estimators"": 300}"
+Random Forest,max_features,"0,1 – 1",tuyến tính,30,1.0,0.9446974381141752,0.9446974381141752,0.5133240027692805,"trung vị 0.5133; IQR 0.5133 – 0.7362; min 0.1185, max 0.9447",6,12/25,"{""n_estimators"": 300}"
+Extra Trees,max_depth,"không giới hạn, 5, 8, 12, 20",rời rạc,30,không giới hạn / theo thư viện,12.0,12.0,12.0,12: 14/25; 8: 11/25,4,13/25,"{""n_estimators"": 300}"
+Extra Trees,min_samples_leaf,1 – 20,tuyến tính,30,1,7.0,2.0,2.0,"trung vị 2; IQR 2 – 3; min 2, max 7",4,13/25,"{""n_estimators"": 300}"
+Extra Trees,max_features,"0,1 – 1",tuyến tính,30,1.0,0.31692291942341055,0.9446974381141752,0.9446974381141752,"trung vị 0.9447; IQR 0.7362 – 0.9447; min 0.3169, max 0.9447",4,13/25,"{""n_estimators"": 300}"
+Gradient Boosting,n_estimators,50 – 600,tuyến tính,30,100,329.0,329.0,468.0,"trung vị 387; IQR 283 – 468; min 155, max 468",6,9/25,
+Gradient Boosting,learning_rate,"0,01 – 0,3",log,30,0.1,0.01316528202190345,0.01316528202190345,0.02713423743251271,"trung vị 0.02713; IQR 0.02411 – 0.02713; min 0.01317, max 0.07641",6,9/25,
+Gradient Boosting,max_depth,2 – 6,tuyến tính,30,3,4.0,4.0,4.0,"trung vị 4; IQR 4 – 5; min 2, max 5",6,9/25,
+Gradient Boosting,min_samples_leaf,1 – 30,tuyến tính,30,1,6.0,6.0,8.0,"trung vị 8; IQR 6 – 8; min 1, max 23",6,9/25,
+Gradient Boosting,subsample,"0,6 – 1",tuyến tính,30,1.0,0.7881202537784153,0.7881202537784153,0.9085081386743783,"trung vị 0.8271; IQR 0.7881 – 0.9085; min 0.735, max 0.9085",6,9/25,
+Gradient Boosting,max_features,"0,2 – 1",tuyến tính,30,không giới hạn / theo thư viện,0.3937279506219407,0.3937279506219407,0.35907392327104415,"trung vị 0.3937; IQR 0.3591 – 0.4494; min 0.2362, max 0.5879",6,9/25,
+HistGradientBoosting,max_iter,50 – 600,tuyến tính,30,100,184.0,395.0,570.0,"trung vị 380; IQR 380 – 570; min 184, max 570",4,12/25,
+HistGradientBoosting,learning_rate,"0,01 – 0,3",log,30,0.1,0.014830392684568025,0.06792740114629246,0.012886065671894011,"trung vị 0.01483; IQR 0.01289 – 0.017; min 0.01289, max 0.017",4,12/25,
+HistGradientBoosting,max_leaf_nodes,4 – 63,tuyến tính,30,31,12.0,56.0,27.0,"trung vị 27; IQR 14 – 27; min 12, max 48",4,12/25,
+HistGradientBoosting,min_samples_leaf,5 – 60,tuyến tính,30,20,12.0,6.0,5.0,"trung vị 12; IQR 5 – 28; min 5, max 28",4,12/25,
+HistGradientBoosting,l2_regularization,1e-3 – 10,log,30,0.0,0.02715581955282941,5.872283616443723,1.6172900811143154,"trung vị 0.6054; IQR 0.004208 – 1.617; min 0.004208, max 1.617",4,12/25,
+XGBoost,n_estimators,50 – 600,tuyến tính,30,không giới hạn / theo thư viện,97.0,251.0,477.0,"trung vị 477; IQR 256 – 509; min 97, max 574",10,6/25,
+XGBoost,learning_rate,"0,01 – 0,3",log,30,không giới hạn / theo thư viện,0.08330803890301997,0.1754513616606681,0.022699894501274676,"trung vị 0.0227; IQR 0.02059 – 0.02411; min 0.01471, max 0.1755",10,6/25,
+XGBoost,max_depth,2 – 8,tuyến tính,30,không giới hạn / theo thư viện,3.0,5.0,5.0,"trung vị 5; IQR 5 – 5; min 2, max 8",10,6/25,
+XGBoost,min_child_weight,1 – 20,tuyến tính,30,không giới hạn / theo thư viện,1.0,2.0,7.0,"trung vị 4; IQR 1 – 7; min 1, max 10",10,6/25,
+XGBoost,subsample,"0,6 – 1",tuyến tính,30,không giới hạn / theo thư viện,0.8675365010654429,0.8391599915244341,0.6137554084460873,"trung vị 0.6138; IQR 0.6102 – 0.8271; min 0.6028, max 0.9269",10,6/25,
+XGBoost,colsample_bytree,"0,4 – 1",tuyến tính,30,không giới hạn / theo thư viện,0.9178620555253562,0.4187879754733352,0.5385362953732894,"trung vị 0.7801; IQR 0.5385 – 0.8995; min 0.4188, max 0.9456",10,6/25,
+XGBoost,reg_lambda,"0,1 – 30",log,30,không giới hạn / theo thư viện,0.8290138270261331,16.466293382966793,1.6850517723339091,"trung vị 1.685; IQR 0.829 – 3.274; min 0.1551, max 16.47",10,6/25,

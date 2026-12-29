@@ -1,0 +1,128 @@
+﻿cot,loai_cot,tao_tu,trong_80_tho,trong_66_sach,trong_42_abt,trong_28_ung_vien,trong_21_m2c,trong_20_paper,so_cot_thiet_ke,ten_cot_thiet_ke,diem_dung,quyet_dinh,ly_do,nguon_ly_do
+crawl_time,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đổi tên → crawl_time_vn,thống nhất giờ Việt Nam,notebooks/01 B.4
+search_page,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,"thông tin của quá trình cào, người mua không thấy",src/dac_trung.py BIEN_LOAI
+rank_in_page,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"vị trí trên trang tìm kiếm, thông tin của quá trình cào",suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+item_id,cột gốc,,1,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",định danh,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+sku_id,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,mã định danh nội bộ của Lazada,suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+name,cột gốc,,1,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",định danh,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+brand,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,đã gộp thành brand_group,suy ra từ code (COT_XUAT không ghi lý do riêng)
+brand_id,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,mã định danh nội bộ của Lazada,suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+category_ids,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"mã danh mục, trùng product_type",suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+price,cột gốc,,1,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",thang gốc của biến mục tiêu,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+original_price,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,giá = giá gốc × (1 − % giảm) → chứa luôn đáp án,src/dac_trung.py BIEN_LOAI
+discount_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành discount_pct,"chuỗi thô, đã có cột số tương ứng",notebooks/01 A.1
+discount_pct,cột gốc,,1,1,1,1,1,1,1,discount_pct,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 8,4e-12 < 0,05",notebooks/05 mục 3.2
+rating_score,"cột gốc, đổi nguồn",rating_avg_detail (thay giá trị trang tìm kiếm),1,1,1,1,1,1,1,rating_score,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,027 < 0,05",notebooks/05 mục 3.2
+review_count,"cột gốc, đổi nguồn",rating_count_detail (thay giá trị trang tìm kiếm),1,1,0,0,0,0,0,,66 → 42,loại,thay bằng log_reviews,suy ra từ code (COT_XUAT không ghi lý do riêng)
+sold_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,"đã tách thành sold_num, sold_is_rounded","chuỗi thô, đã có cột số tương ứng",notebooks/01 B.6
+sold_num,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,thay bằng log_sold,suy ra từ code (COT_XUAT không ghi lý do riêng)
+location,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng location_group,gộp thành 4 nơi gửi,notebooks/01 B.10.3
+seller_name,cột gốc,,1,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình","định danh, dùng làm cụm và để chia theo shop",src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+seller_id,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,mã định danh nội bộ của Lazada,suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+shop_id,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,mã định danh nội bộ của Lazada,suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+is_lazmall,cột gốc,,1,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,516 ≥ 0,05",notebooks/05 mục 3.2
+is_freeship,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,không có lý do trong notebook; trùng với việc có hiện phí vận chuyển,suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+is_sponsored,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+in_stock,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+url,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,"định danh, không phải đặc trưng",suy ra từ code (COT_XUAT không ghi lý do riêng)
+category_path,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,chỉ dùng để soát sản phẩm sai danh mục,notebooks/01 B.2
+product_type,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng product_group,"gộp nhóm nhỏ, gán lại tin sai danh mục",notebooks/01 B.10.1
+positive_seller_rating,cột gốc,,1,1,1,1,1,1,1,positive_seller_rating,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 8,2e-15 < 0,05",notebooks/05 mục 3.2
+ship_on_time_rate,cột gốc,,1,1,1,1,1,1,1,ship_on_time_rate,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,0092 < 0,05",notebooks/05 mục 3.2
+chat_response_rate,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+response_time_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành response_minutes,tách số phút từ chuỗi,notebooks/01 B.10.3
+store_sold_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành store_sold_num,"chuỗi thô, đã có cột số tương ứng",notebooks/01 A.1
+store_sold_num,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,thay bằng log_store_sold,suy ra từ code (COT_XUAT không ghi lý do riêng)
+repurchase_rate,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,"liên hệ yếu (ρ = −0,13), thiếu 31%",src/dac_trung.py BIEN_LOAI
+returning_customers,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,trùng ý với repurchase_rate,notebooks/01 B.10.3 (ghi chú)
+seller_tags_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"chuỗi thô, đã tách thành các cột số của shop",notebooks/01 A.1
+is_new_seller,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+rating_avg_detail,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đổi tên → rating_score,chọn cặp đánh giá của trang chi tiết cho cả hai đợt,notebooks/01 B.7
+rating_count_detail,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đổi tên → review_count,chọn cặp đánh giá của trang chi tiết cho cả hai đợt,notebooks/01 B.7
+star_5,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+star_4,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+star_3,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+star_2,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+star_1,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+n_variants,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,thay bằng n_variants_capped,suy ra từ code (COT_XUAT không ghi lý do riêng)
+variant_names,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"chuỗi thô, không dùng trực tiếp",notebooks/01 B.10.3 (ghi chú)
+bluetooth_version,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành bluetooth_version_num,"chuỗi thô, đã có cột số tương ứng",notebooks/01 A.1
+battery_hours,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành battery_hours_num,"chuỗi thô, đã có cột số tương ứng",notebooks/01 A.1
+waterproof,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng waterproof_group,trộn 'Có' với mã IP nên gộp thành 3 nhóm,notebooks/01 B.10.3
+model,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"chuỗi thô, không dùng trực tiếp",notebooks/01 B.10.3 (ghi chú)
+connection,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+driver_type,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"gần như chỉ một giá trị, phần còn lại khai không đáng tin",notebooks/01 B.10.3 (ghi chú)
+impedance,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành impedance_ohm,"chuỗi thô, đã có cột số tương ứng",notebooks/01 A.1
+warranty,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đã tách thành warranty_months,"chuỗi thô, đã có cột số tương ứng",notebooks/01 A.1
+warranty_type,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng has_warranty,dùng để suy ra có/không bảo hành,notebooks/01 B.10.3
+is_authentic_guarantee,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,"gần như trùng is_lazmall (khớp 99,2%) → đa cộng tuyến",src/dac_trung.py BIEN_LOAI
+cod_available,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+shipping_fee,cột gốc,,1,1,1,1,0,0,0,,28 → 21,thay bằng phi_ship_chan,chặn trên ở 100 nghìn đồng để tránh ngoại suy,notebooks/05 mục 3.4
+delivery_time,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,phụ thuộc địa chỉ người xem và ngày thu thập,notebooks/01 B.10.3 (ghi chú)
+n_promotions,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,có dữ liệu dưới 15% số dòng,notebooks/01 B.3
+specs_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"chuỗi thô, không dùng trực tiếp",notebooks/01 B.10.3 (ghi chú)
+shop_age_years,cột gốc,,1,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,576 ≥ 0,05",notebooks/05 mục 3.2
+reviews_with_media,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,đếm con của số đánh giá → trùng log_reviews,src/dac_trung.py BIEN_LOAI
+review_tag_repurchase,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,đếm con của số đánh giá → trùng log_reviews,src/dac_trung.py BIEN_LOAI
+review_tags_raw,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,"chuỗi thô, không dùng trực tiếp",notebooks/01 B.10.3 (ghi chú)
+detail_status,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,thông tin của quá trình cào,suy ra từ code (COT_XUAT không ghi lý do riêng)
+detail_time,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng detail_lag_hours,mốc thời gian phụ trợ; ở đợt 2 không phải giờ mở trang thật nên không dùng làm bằng chứng,notebooks/01 B.4
+battery_hours_num,cột gốc,,1,0,0,0,0,0,0,,80 → 66,đổi tên → battery_hours_clean,giá trị ngoài [2; 100] giờ đặt trống,notebooks/01 B.9
+bluetooth_version_num,cột gốc,,1,1,1,1,1,1,1,bluetooth_version_num,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,009 < 0,05",notebooks/05 mục 3.2
+impedance_ohm,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,"không liên quan có ý nghĩa với giá (p = 0,61), thiếu 38%",src/dac_trung.py BIEN_LOAI
+warranty_months,cột gốc,,1,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",đã thay bằng warranty_group,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+search_query,cột gốc,,1,1,0,0,0,0,0,,66 → 42,loại,thông tin của quá trình cào,suy ra từ code (COT_XUAT không ghi lý do riêng)
+dot_thu_thap,cột gốc,,1,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",phân tầng và kiểm tra độ vững,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+co_chi_tiet,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+ghi_chu_sua,cột gốc,,1,0,0,0,0,0,0,,80 → 66,"thay bằng lazmall_inferred, brand_missing","nhật ký sửa lỗi, chỉ dùng để tạo cờ","notebooks/01 B.8, B.10.2"
+location_nhom,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng location_group,nhãn nhóm tính sẵn khi sửa lỗi; notebook tự gộp lại từ location,suy ra từ code (COLS ở notebooks/01 mục B.12 không ghi lý do riêng)
+la_tai_nghe,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+danh_muc_sai,cột gốc,,1,0,0,0,0,0,0,,80 → 66,thay bằng miscategorized,notebook tự xác định lại từ product_type,notebooks/01 B.10.1
+trung_lap,cột gốc,,1,0,0,0,0,0,0,,80 → 66,bỏ,hằng số hoặc rỗng sau khi lọc dòng,notebooks/01 B.3
+crawl_time_vn,đổi tên,crawl_time (đổi tên),0,1,0,0,0,0,0,,66 → 42,loại,"thông tin của quá trình cào, người mua không thấy",src/dac_trung.py BIEN_LOAI
+detail_lag_hours,tạo mới,"detail_time, crawl_time",0,1,0,0,0,0,0,,66 → 42,loại,"thông tin của quá trình cào, người mua không thấy",src/dac_trung.py BIEN_LOAI
+product_group,tạo mới,"product_type, name",0,1,1,1,1,1,3,product_group = Chụp tai; product_group = Hở tai / một bên; product_group = Nhét tai,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,0025 < 0,05",notebooks/05 mục 3.2
+miscategorized,tạo mới,product_type,0,1,0,0,0,0,0,,66 → 42,loại,cờ kiểm soát chất lượng dữ liệu,suy ra từ code (COT_XUAT không ghi lý do riêng)
+brand_group,tạo mới,brand,0,1,1,1,1,1,2,brand_group = Thương hiệu lớn; brand_group = Thương hiệu nhỏ,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 1e-51 < 0,05",notebooks/05 mục 3.2
+has_brand,tạo mới,brand,0,1,0,0,0,0,0,,66 → 42,loại,đã nằm trong brand_group,suy ra từ code (COT_XUAT không ghi lý do riêng)
+brand_missing,tạo mới,"brand, ghi_chu_sua",0,1,0,0,0,0,0,,66 → 42,loại,cờ kiểm soát chất lượng dữ liệu,suy ra từ code (COT_XUAT không ghi lý do riêng)
+name_mentions_big_brand,tạo mới,"name, brand",0,1,1,1,1,1,1,name_mentions_big_brand,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 1,5e-10 < 0,05",notebooks/05 mục 3.2
+location_group,tạo mới,location,0,1,1,1,1,1,3,location_group = Hà Nội; location_group = TP.HCM; location_group = Tỉnh khác,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,00013 < 0,05",notebooks/05 mục 3.2
+is_overseas,tạo mới,location,0,1,0,0,0,0,0,,66 → 42,loại,đã nằm trong location_group,suy ra từ code (COT_XUAT không ghi lý do riêng)
+lazmall_inferred,tạo mới,"is_lazmall, ghi_chu_sua",0,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",kiểm tra độ vững,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+waterproof_group,tạo mới,waterproof,0,1,1,1,1,1,2,waterproof_group = Có (không rõ cấp); waterproof_group = Có mã IP,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,02 < 0,05",notebooks/05 mục 3.2
+has_warranty,tạo mới,"warranty_type, warranty_months",0,1,0,0,0,0,0,,66 → 42,loại,"không liên quan có ý nghĩa với giá (p = 0,25)",src/dac_trung.py BIEN_LOAI
+log_price,tạo mới,price,0,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",BIẾN MỤC TIÊU,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+has_discount,tạo mới,discount_pct,0,1,0,0,0,0,0,,66 → 42,loại,trùng thông tin với discount_pct = 0,src/dac_trung.py BIEN_LOAI
+price_outlier,tạo mới,log_price,0,1,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",kiểm tra độ vững,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+log_sold,tạo mới,sold_num,0,1,1,1,1,1,1,log_sold,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,008 < 0,05",notebooks/05 mục 3.2
+has_sold,tạo mới,sold_num,0,1,1,1,1,1,1,has_sold,đi đến cuối,GIỮ trong M2c,"cờ khuyết đi cùng biến giá trị được giữ (p riêng = 0,185)",notebooks/05 mục 3.2
+sold_is_rounded,tạo mới,sold_raw,0,1,0,0,0,0,0,,66 → 42,loại,cờ kiểm soát chất lượng dữ liệu,suy ra từ code (COT_XUAT không ghi lý do riêng)
+log_reviews,tạo mới,rating_count_detail,0,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,560 ≥ 0,05",notebooks/05 mục 3.2
+has_reviews,tạo mới,rating_count_detail,0,1,0,0,0,0,0,,66 → 42,loại,thay bằng has_rating: 20 dòng có số đánh giá nhưng không có điểm sao; 'có đánh giá hay không' đã nằm trong log_reviews = 0,src/dac_trung.py BIEN_LOAI
+log_store_sold,tạo mới,store_sold_num,0,1,0,0,0,0,0,,66 → 42,loại,"không liên quan có ý nghĩa với giá (p = 0,89)",src/dac_trung.py BIEN_LOAI
+has_shop_age,tạo mới,shop_age_years,0,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,918 ≥ 0,05",notebooks/05 mục 3.2
+response_minutes,tạo mới,response_time_raw,0,1,0,0,0,0,0,,66 → 42,loại,"liên hệ yếu (ρ = −0,11), thiếu 55%",src/dac_trung.py BIEN_LOAI
+battery_hours_clean,đổi tên,battery_hours_num (đổi tên),0,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,069 ≥ 0,05",notebooks/05 mục 3.2
+has_battery,tạo mới,battery_hours_clean,0,1,1,1,1,1,1,has_battery,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,018 < 0,05",notebooks/05 mục 3.2
+battery_claim_invalid,tạo mới,battery_hours_num,0,1,0,0,0,0,0,,66 → 42,loại,cờ kiểm soát chất lượng dữ liệu,suy ra từ code (COT_XUAT không ghi lý do riêng)
+waterproof_ip,tạo mới,waterproof,0,1,0,0,0,0,0,,66 → 42,loại,thiếu 90% → đã gộp vào waterproof_group,src/dac_trung.py BIEN_LOAI
+has_waterproof_info,tạo mới,waterproof,0,1,0,0,0,0,0,,66 → 42,loại,đã nằm trong waterproof_group,suy ra từ code (COT_XUAT không ghi lý do riêng)
+has_warranty_months,tạo mới,warranty_months,0,1,0,0,0,0,0,,66 → 42,loại,đã nằm trong warranty_group (mức 'Không rõ'),suy ra từ code (COT_XUAT không ghi lý do riêng)
+n_variants_capped,tạo mới,n_variants,0,1,1,1,1,1,1,n_variants_capped,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,017 < 0,05",notebooks/05 mục 3.2
+so_thong_so_khai,tạo mới,5 cột thông số,0,1,0,0,0,0,0,,66 → 42,loại,"đếm từ chính các cờ has_* và bảo hành → đa cộng tuyến (VIF ≈ 9, notebook 04 mục F); liên hệ với giá yếu (ρ = −0,09)",src/dac_trung.py BIEN_LOAI
+kw_anc,tạo mới,name,0,1,1,1,1,1,1,kw_anc,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,0023 < 0,05",notebooks/05 mục 3.2
+kw_ai_dich,tạo mới,name,0,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,926 ≥ 0,05",notebooks/05 mục 3.2
+kw_man_hinh_led,tạo mới,name,0,1,1,1,1,1,1,kw_man_hinh_led,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 0,012 < 0,05",notebooks/05 mục 3.2
+kw_gaming,tạo mới,name,0,1,0,0,0,0,0,,66 → 42,loại,"không liên quan có ý nghĩa với giá (p = 0,65)",src/dac_trung.py BIEN_LOAI
+kw_chinh_hang,tạo mới,name,0,1,1,1,0,0,0,,28 → 21,loại,"F-test HC3 trong M2 trên train: p = 0,224 ≥ 0,05",notebooks/05 mục 3.2
+has_bluetooth,tạo mới,bluetooth_version_num,0,0,1,1,1,1,1,has_bluetooth,đi đến cuối,GIỮ trong M2c,"cờ khuyết đi cùng biến giá trị được giữ (p riêng = 0,679)",notebooks/05 mục 3.2
+has_ship_rate,tạo mới,ship_on_time_rate,0,0,1,1,1,1,1,has_ship_rate,đi đến cuối,GIỮ trong M2c,"cờ khuyết đi cùng biến giá trị được giữ (p riêng = 0,006)",notebooks/05 mục 3.2
+has_rating,tạo mới,rating_score,0,0,1,1,1,1,1,has_rating,đi đến cuối,GIỮ trong M2c,"cờ khuyết đi cùng biến giá trị được giữ (p riêng = 0,270)",notebooks/05 mục 3.2
+warranty_group,tạo mới,warranty_months,0,0,1,1,1,1,3,warranty_group = 1–11 tháng; warranty_group = Không rõ; warranty_group = ≥ 12 tháng,đi đến cuối,GIỮ trong M2c,"F-test HC3 trong M2 trên train: p = 1,5e-05 < 0,05",notebooks/05 mục 3.2
+brand_lazmall,tạo mới,"brand_group, is_lazmall",0,0,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",chỉ dùng cho công thức tương tác,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+phi_ship_100k,đổi tên,"shipping_fee (đổi tên, đổi đơn vị)",0,0,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",đơn vị trung gian của phí vận chuyển (dùng trong M2),src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+phi_ship_chan,tạo mới,"phi_ship_100k (chặn trên ở 1,0)",0,0,1,0,1,0,1,phi_ship_chan,đi đến cuối,GIỮ trong M2c,thay shipping_fee khi chuyển từ M2b sang M2c; bỏ ở bộ 20 biến của paper vì làm lộ giá ở shop lớn nhất,notebooks/05 mục 3.4; paper/MINH_BACH_BIEN_VA_KET_QUA.md mục 5
+tap,tạo mới,chia ngẫu nhiên phân tầng,0,0,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",chỉ số chia tập,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+tap_shop,tạo mới,chia theo shop,0,0,1,0,0,0,0,,42 (không phải ứng viên),"giữ trong ABT, không vào mô hình",chỉ số chia tập,src/dac_trung.py COT_THONG_TIN / COT_PHU / COT_CHIA
+(hệ số chặn),tạo mới,công thức hồi quy,0,0,0,0,0,0,1,Intercept,đi đến cuối,GIỮ trong M2c,mức log10 giá tại điểm gốc,src/mo_hinh_gia.py

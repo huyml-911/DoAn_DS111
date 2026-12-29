@@ -1,0 +1,35 @@
+﻿mo_hinh,tham_so,khoang_tim,thang,so_cau_hinh,mac_dinh,chon_tren_tap_train,chon_tren_tap_shop_train,pho_bien_nhat_long_cv,phan_bo_25_fold,so_cau_hinh_khac_nhau_duoc_chon,cau_hinh_pho_bien_nhat_so_fold,tham_so_co_dinh,so_fold_sat_bien_duoi,so_fold_sat_bien_tren,so_cau_hinh_thu_sat_bien_duoi,so_cau_hinh_thu_sat_bien_tren
+Ridge,alpha,1e-3 – 1e4,"log, lưới đều",30,1.0,7.278953843983154,12.689610031679234,7.278953843983154,"trung vị 7.279; IQR 4.175 – 12.69; min 2.395, max 12.69",4,8/25,,0,0,3,3
+Lasso,alpha,1e-5 – 1,"log, lưới đều",30,1.0,0.0005298316906283713,0.00016102620275609394,0.0005298316906283713,"trung vị 0.0005298; IQR 0.0001083 – 0.000788; min 1e-05, max 0.002593",12,7/25,,3,0,3,3
+ElasticNet,alpha,1e-5 – 1,log,30,1.0,0.0014445251022763056,0.0014445251022763056,0.0014445251022763056,"trung vị 0.001445; IQR 0.0003619 – 0.009164; min 0.0003335, max 0.009164",4,9/25,,0,0,6,3
+ElasticNet,l1_ratio,"0,05 – 1",tuyến tính,30,0.5,0.32666768318813977,0.32666768318813977,0.32666768318813977,"trung vị 0.1428; IQR 0.09413 – 0.3267; min 0.09413, max 0.5441",4,9/25,,15,0,2,5
+SVR-RBF,C,1e-2 – 1e2,log,30,1.0,4.467752817973908,4.467752817973908,0.5342937261279778,"trung vị 0.5343; IQR 0.5343 – 4.468; min 0.1754, max 4.468",4,13/25,,0,0,3,2
+SVR-RBF,gamma,1e-4 – 1,log,30,scale,0.012030178871154668,0.012030178871154668,0.0280163515871626,"trung vị 0.02802; IQR 0.01203 – 0.02802; min 0.009565, max 0.08288",4,13/25,,0,0,6,2
+SVR-RBF,epsilon,"0,01 – 0,3",log,30,0.1,0.028869220380495747,0.028869220380495747,0.02692655251486473,"trung vị 0.02693; IQR 0.02693 – 0.02887; min 0.01514, max 0.03022",4,13/25,,0,0,3,5
+Decision Tree,max_depth,2 – 15,tuyến tính,30,không giới hạn / theo thư viện,3.0,4.0,9.0,"trung vị 9; IQR 9 – 11; min 4, max 14",12,4/25,,0,2,4,8
+Decision Tree,min_samples_leaf,1 – 50,tuyến tính,30,1,4.0,22.0,36.0,"trung vị 28; IQR 22 – 40; min 7, max 49",12,4/25,,0,1,5,4
+Decision Tree,ccp_alpha,1e-5 – 1e-2,log,30,0.0,0.0002246455168053261,2.6828750938254374e-05,1.493656855461762e-05,"trung vị 0.0001886; IQR 1.494e-05 – 0.000416; min 1.05e-05, max 0.001129",12,4/25,,8,0,3,5
+Random Forest,max_depth,"không giới hạn, 5, 8, 12, 20",rời rạc,30,không giới hạn / theo thư viện,12.0,8.0,8.0,8: 18/25; 12: 6/25; 5: 1/25,6,12/25,"{""n_estimators"": 300}",1,0,6,5
+Random Forest,min_samples_leaf,1 – 20,tuyến tính,30,1,7.0,4.0,4.0,"trung vị 4; IQR 3 – 4; min 2, max 7",6,12/25,"{""n_estimators"": 300}",6,0,4,3
+Random Forest,max_features,"0,1 – 1",tuyến tính,30,1.0,0.31692291942341055,0.5133240027692805,0.5133240027692805,"trung vị 0.5133; IQR 0.3169 – 0.5133; min 0.1185, max 0.9447",6,12/25,"{""n_estimators"": 300}",4,1,4,5
+Extra Trees,max_depth,"không giới hạn, 5, 8, 12, 20",rời rạc,30,không giới hạn / theo thư viện,12.0,8.0,8.0,8: 24/25; 12: 1/25,4,11/25,"{""n_estimators"": 300}",0,0,6,5
+Extra Trees,min_samples_leaf,1 – 20,tuyến tính,30,1,7.0,4.0,3.0,"trung vị 4; IQR 3 – 4; min 2, max 5",4,11/25,"{""n_estimators"": 300}",1,0,4,3
+Extra Trees,max_features,"0,1 – 1",tuyến tính,30,1.0,0.31692291942341055,0.9183883618709039,0.7361716094628554,"trung vị 0.7362; IQR 0.5133 – 0.7362; min 0.5133, max 0.9447",4,11/25,"{""n_estimators"": 300}",0,1,4,5
+Gradient Boosting,n_estimators,50 – 600,tuyến tính,30,100,155.0,70.0,155.0,"trung vị 155; IQR 155 – 329; min 70, max 468",6,12/25,,2,0,4,4
+Gradient Boosting,learning_rate,"0,01 – 0,3",log,30,0.1,0.024112898115291985,0.03574712922600244,0.024112898115291985,"trung vị 0.02411; IQR 0.02411 – 0.02713; min 0.01317, max 0.07641",6,12/25,,4,0,4,3
+Gradient Boosting,max_depth,2 – 6,tuyến tính,30,3,5.0,6.0,5.0,"trung vị 5; IQR 4 – 5; min 4, max 6",6,12/25,,0,2,7,6
+Gradient Boosting,min_samples_leaf,1 – 30,tuyến tính,30,1,6.0,8.0,6.0,"trung vị 6; IQR 6 – 8; min 6, max 13",6,12/25,,0,0,2,3
+Gradient Boosting,subsample,"0,6 – 1",tuyến tính,30,1.0,0.8270801311279966,0.6624074561769746,0.8270801311279966,"trung vị 0.8271; IQR 0.8159 – 0.8271; min 0.6624, max 0.9085",6,12/25,,0,0,3,3
+Gradient Boosting,max_features,"0,2 – 1",tuyến tính,30,không giới hạn / theo thư viện,0.4493688608715288,0.346747831892931,0.4493688608715288,"trung vị 0.3937; IQR 0.3591 – 0.4494; min 0.2362, max 0.4494",6,12/25,,1,0,3,2
+HistGradientBoosting,max_iter,50 – 600,tuyến tính,30,100,188.0,570.0,570.0,"trung vị 570; IQR 216 – 570; min 54, max 570",6,15/25,,1,15,3,4
+HistGradientBoosting,learning_rate,"0,01 – 0,3",log,30,0.1,0.010189592979395137,0.012886065671894011,0.012886065671894011,"trung vị 0.01289; IQR 0.01289 – 0.01483; min 0.01019, max 0.1131",6,15/25,,17,0,4,4
+HistGradientBoosting,max_leaf_nodes,4 – 63,tuyến tính,30,31,54.0,27.0,27.0,"trung vị 27; IQR 21 – 27; min 12, max 54",6,15/25,,0,0,3,6
+HistGradientBoosting,min_samples_leaf,5 – 60,tuyến tính,30,20,21.0,5.0,5.0,"trung vị 5; IQR 5 – 12; min 5, max 59",6,15/25,,16,1,5,3
+HistGradientBoosting,l2_regularization,1e-3 – 10,log,30,0.0,0.0062353771356731605,1.6172900811143154,1.6172900811143154,"trung vị 1.617; IQR 0.02716 – 1.617; min 0.003009, max 2.753",6,15/25,,0,0,1,3
+XGBoost,n_estimators,50 – 600,tuyến tính,30,không giới hạn / theo thư viện,256.0,477.0,509.0,"trung vị 439; IQR 256 – 509; min 239, max 574",8,7/25,,0,1,5,3
+XGBoost,learning_rate,"0,01 – 0,3",log,30,không giới hạn / theo thư viện,0.02389152997793864,0.022699894501274676,0.020589728197687916,"trung vị 0.0227; IQR 0.02059 – 0.02411; min 0.01471, max 0.1755",8,7/25,,0,0,4,3
+XGBoost,max_depth,2 – 8,tuyến tính,30,không giới hạn / theo thư viện,4.0,5.0,5.0,"trung vị 5; IQR 5 – 5; min 4, max 8",8,7/25,,0,4,4,5
+XGBoost,min_child_weight,1 – 20,tuyến tính,30,không giới hạn / theo thư viện,9.0,7.0,1.0,"trung vị 4; IQR 1 – 9; min 1, max 10",8,7/25,,12,0,5,3
+XGBoost,subsample,"0,6 – 1",tuyến tính,30,không giới hạn / theo thư viện,0.610167650697638,0.6137554084460873,0.6028265220878869,"trung vị 0.6138; IQR 0.6028 – 0.8271; min 0.6028, max 0.9269",8,7/25,,15,0,6,2
+XGBoost,colsample_bytree,"0,4 – 1",tuyến tính,30,không giới hạn / theo thư viện,0.5415909518493734,0.5385362953732894,0.899465584480253,"trung vị 0.7627; IQR 0.5416 – 0.8995; min 0.4188, max 0.9456",8,7/25,,1,4,4,4
+XGBoost,reg_lambda,"0,1 – 30",log,30,không giới hạn / theo thư viện,1.1457000811140412,1.6850517723339091,3.274455135371413,"trung vị 1.685; IQR 1.146 – 3.274; min 0.1551, max 16.47",8,7/25,,1,0,4,2

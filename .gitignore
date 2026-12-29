@@ -16,8 +16,10 @@ dashboard/_sao_luu_*/
 bao_cao/nhap/*.docx
 bao_cao/nhap/*.pdf
 
-# Slide LaTeX: giữ file PDF đã biên dịch để cả nhóm xem; bỏ file phụ
+# Slide LaTeX và hình Vector cho Paper: giữ file PDF để cả nhóm xem
 !slides/*.pdf
+!paper/hinh/*.pdf
+!paper/**/*.pdf
 slides/*.aux
 slides/*.log
 slides/*.nav

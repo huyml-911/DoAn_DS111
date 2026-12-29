@@ -1,0 +1,7 @@
+﻿ma,so_fold_chon,so_cau_hinh_hoa,tham_so
+Ridge,8,2,"{""alpha"": 4.175318936560405}"
+SVR,13,1,"{""C"": 0.5342937261279778, ""epsilon"": 0.02692655251486473, ""gamma"": 0.0280163515871626}"
+RF,12,1,"{""max_depth"": 8, ""max_features"": 0.5133240027692805, ""min_samples_leaf"": 4}"
+ET,11,1,"{""max_depth"": 8, ""max_features"": 0.7361716094628554, ""min_samples_leaf"": 3}"
+GB,12,1,"{""learning_rate"": 0.024112898115291985, ""max_depth"": 5, ""max_features"": 0.4493688608715288, ""min_samples_leaf"": 6, ""n_estimators"": 155, ""subsample"": 0.8270801311279966}"
+XGB,7,1,"{""colsample_bytree"": 0.899465584480253, ""learning_rate"": 0.020589728197687916, ""max_depth"": 5, ""min_child_weight"": 1, ""n_estimators"": 509, ""reg_lambda"": 3.274455135371413, ""subsample"": 0.6028265220878869}"
